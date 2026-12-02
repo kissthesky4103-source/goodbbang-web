@@ -56,6 +56,14 @@ goodbbang-website/
 - **영상 교체**: `assets/video/goodbbang-promo-30s.mp4` 파일을 같은 이름으로 바꾸고, `assets/img/video-poster.jpg`도 새 대표 이미지로 바꿔 주세요.
 - **색 바꾸기**: `assets/css/style.css` 맨 위 `:root`의 `--brown`, `--amber`, `--cream` 값만 바꿔도 전체 톤이 바뀝니다.
 
+## 지금 공개된 주소 (GitHub Pages)
+
+- **https://kissthesky4103-source.github.io/goodbbang-web/**
+- 저장소: `kissthesky4103-source/goodbbang-web` (Public) / 게시 위치: **`gh-pages` 브랜치** (`/` 루트, HTTPS 적용)
+- 이유: Pickle의 GitHub 연동 권한으로는 저장소 Settings의 Pages 설정을 바꿀 수 없어, `gh-pages` 브랜치를 올렸을 때 자동으로 게시가 켜졌습니다.
+- **수정할 때**: `main` 브랜치에 커밋한 뒤 `git push origin main` 과 `git push origin main:gh-pages` 를 **둘 다** 실행합니다.
+- 저장소 Settings → Pages에서 Source를 `main` / `/ (root)` 로 바꾸면, 그때부터는 `main`만 올리면 되고 `gh-pages` 브랜치는 지워도 됩니다.
+
 ## 확인한 것
 
 - 1280px·390px에서 가로 스크롤 없음, 320~1920px 전 구간 레이아웃 깨짐 없음
