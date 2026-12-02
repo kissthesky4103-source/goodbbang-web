@@ -789,7 +789,7 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 20px); }
   .hero-gallery { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .hero-gallery .shot img { height: auto; }
   .shot-main { grid-row: auto; }
-  .shot-main img { aspect-ratio: 16 / 10; }
+  .shot-main img { aspect-ratio: 16 / 10; object-position: center 26%; }
   .shot-pair { grid-template-columns: 1fr 1fr; grid-template-rows: auto; gap: 10px; }
 
   .brand-sub { display: none; }
