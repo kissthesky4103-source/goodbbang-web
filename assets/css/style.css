@@ -299,12 +299,21 @@ button { font: inherit; color: inherit; }
   gap: 10px;
   margin-top: 34px;
 }
+.hero-note {
+  margin-top: 18px;
+  padding-left: 12px;
+  border-left: 2px solid var(--copper);
+  color: var(--ink-soft);
+  font-size: .90625rem;
+  line-height: 1.6;
+}
+.hero-note b { font-weight: 700; color: var(--ink); }
 
 .hero-facts {
   display: flex;
   flex-wrap: wrap;
   gap: 0;
-  margin-top: 44px;
+  margin-top: 32px;
   padding-top: 22px;
   border-top: 1px solid var(--line);
 }
