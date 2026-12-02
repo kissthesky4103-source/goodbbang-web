@@ -339,7 +339,6 @@ button { font: inherit; color: inherit; }
 .hero-gallery {
   display: grid;
   grid-template-columns: 1.66fr 1fr;
-  align-items: start;
   gap: 14px;
 }
 .shot {
