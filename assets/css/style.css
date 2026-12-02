@@ -269,7 +269,7 @@ button { font: inherit; color: inherit; }
    1. 히어로
    ========================================================= */
 .hero {
-  padding: clamp(56px, 7vw, 104px) 0 clamp(64px, 8vw, 120px);
+  padding: clamp(56px, 7vw, 104px) 0 clamp(48px, 6vw, 88px);
   background:
     linear-gradient(180deg, rgba(243, 238, 229, .55) 0%, rgba(250, 247, 242, 0) 46%),
     var(--cream);
@@ -347,7 +347,7 @@ button { font: inherit; color: inherit; }
   border-radius: var(--radius);
   background: var(--cream-deep);
 }
-.shot img { width: 100%; height: auto; object-fit: cover; }
+.shot img { width: 100%; height: 100%; object-fit: cover; }
 .shot-main { grid-row: span 2; }
 .shot-main img { aspect-ratio: 4 / 5; }
 .shot-pair {
@@ -788,6 +788,7 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 20px); }
   .hero-facts dd { font-size: .875rem; }
 
   .hero-gallery { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .hero-gallery .shot img { height: auto; }
   .shot-main { grid-row: auto; }
   .shot-main img { aspect-ratio: 16 / 10; }
   .shot-pair { grid-template-columns: 1fr 1fr; grid-template-rows: auto; gap: 10px; }
