@@ -1,0 +1,67 @@
+# 굿빵 공식 웹사이트 (첫 시안)
+
+전북 동네 빵집 케이크 예약 플랫폼 **굿빵**의 원페이지 소개 사이트입니다.
+회원가입·로그인·개인정보 입력 폼이 없고, 예약과 주문은 기존 굿빵 앱으로 연결됩니다.
+
+- 만든 날짜: 2026-12-02
+- 기준 화면: 데스크톱 1280px / 모바일 390px (320~1920px 전 구간 확인)
+- 미리보기 이미지: `../downloads/goodbbang_web_preview_desktop.png`, `../downloads/goodbbang_web_preview_mobile.png`
+
+## 구성
+
+| 순서 | 섹션 | 내용 |
+| --- | --- | --- |
+| 1 | 히어로 | 슬로건, '굿빵 앱 바로 열기' 주 버튼, 마스코트 |
+| 2 | 특징 3가지 | 가게 찾기 / 실제 메뉴와 가격 / 줄 서지 않고 픽업 |
+| 3 | 소개 영상 | 홍보영상 v2 (30초, 자막본) + 포스터 이미지 |
+| 4 | 이용 방법 | 홍윤 베이커리 앱 캡처 4장으로 설명하는 4단계 |
+| 5 | 입점 · 제휴 | 사장님 입점 문의 (전화·문자·이메일 링크) |
+| 6 | 푸터 | 브랜드 정보, 개인정보 수집 없음 안내 |
+
+## 폴더 구조
+
+```
+goodbbang-website/
+├─ index.html                  ← 페이지 본문 (문구 수정은 여기서 / 맨 아래 <script>는 모바일 메뉴·영상 버튼)
+├─ README.md
+└─ assets/
+   ├─ css/style.css            ← 색·여백·글자 크기 (맨 위 :root 값)
+   ├─ fonts/PretendardVariable.woff2   ← 한글 폰트(자체 포함)
+   ├─ video/goodbbang-promo-30s.mp4    ← 홍보영상 v2 (9.7MB)
+   └─ img/
+      ├─ brand-card.jpg        ← 히어로 마스코트 (엔딩 카드에서 추출)
+      ├─ char-*.jpg            ← 단계별 마스코트 5종
+      ├─ app-01~04.jpg         ← 홍윤 베이커리 앱 캡처 4장
+      ├─ video-poster.jpg      ← 영상 대표 이미지
+      ├─ og-image.jpg          ← 카톡·SNS 공유 미리보기 (1200×630)
+      └─ favicon.svg
+```
+
+## 올리는 방법 (가비아 호스팅 · goodbread.ai.kr)
+
+1. `goodbbang-website` 폴더 **안의 내용물**(index.html, assets 폴더)을 호스팅의 웹 루트(보통 `www` 또는 `public_html`)에 그대로 업로드합니다.
+2. `index.html`이 `https://내도메인/index.html` 또는 `https://내도메인/` 으로 열리면 완료입니다.
+3. 상대경로로만 연결되어 있어 폴더를 통째로 옮겨도 그대로 동작합니다.
+
+### 도메인 연결 후 바꿀 곳 (index.html 위쪽 `<head>`)
+
+- `link rel="canonical"` → 실제 주소 (예: `https://goodbread.ai.kr/`)
+- `og:image`, `og:url` → 실제 주소 (공유 미리보기는 절대 주소만 인식합니다)
+
+## 자주 고칠 곳
+
+- **연락처**: index.html에서 `연락처: 실제 사용할 번호·메일로` 주석 아래 `tel:`, `sms:`, `mailto:` 세 곳
+  (현재는 `010-2653-4103`, `kissthesky4103@gmail.com`으로 넣어 두었습니다. 게시 전 꼭 확인해 주세요.)
+- **굿빵 앱 주소**: `https://goodbbang.glide.page/dl/97848f` — 검색해서 나오는 4곳 모두 바꾸면 됩니다.
+- **영상 교체**: `assets/video/goodbbang-promo-30s.mp4` 파일을 같은 이름으로 바꾸고, `assets/img/video-poster.jpg`도 새 대표 이미지로 바꿔 주세요.
+- **색 바꾸기**: `assets/css/style.css` 맨 위 `:root`의 `--brown`, `--amber`, `--cream` 값만 바꿔도 전체 톤이 바뀝니다.
+
+## 확인한 것
+
+- 1280px·390px에서 가로 스크롤 없음, 320~1920px 전 구간 레이아웃 깨짐 없음
+- 이미지 10장 모두 로드(깨진 이미지 0), 영상 재생 확인(30.25초, 1920×1080, H.264/AAC · 브라우저 재생 가능)
+- 외부 링크(굿빵 앱)는 모두 새 창(`target="_blank" rel="noopener noreferrer"`)으로 열림, 실제 접속 200 확인
+- 모바일 메뉴 열림/닫힘, 영상 재생 버튼 동작 확인
+- 폼·회원가입·개인정보 수집 요소 없음
+
+> 참고: `index.html`을 더블클릭해 열면(파일 직접 열기) 브라우저 보안 규칙 때문에 Pretendard 폰트만 적용되지 않고 기본 한글 폰트로 보입니다. 이미지·영상은 정상입니다. 웹서버에 올리면 폰트까지 그대로 나옵니다.
