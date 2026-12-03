@@ -336,31 +336,105 @@ button { font: inherit; color: inherit; }
   color: var(--ink);
 }
 
-.hero-gallery {
-  display: grid;
-  grid-template-columns: 1.66fr 1fr;
-  gap: 14px;
+/* 스마트폰 목업: 실제 굿빵 앱 화면을 CSS로 그린 슬림 베젤 프레임에 담습니다 */
+.hero-gallery { display: block; }
+
+.device-stage {
+  position: relative;
+  width: 100%;
+  max-width: 352px;
+  margin-inline: auto;
+  isolation: isolate;
 }
-.shot {
+/* 기기 뒤로 은은하게 깔리는 따뜻한 빛 */
+.device-stage::before {
+  content: "";
+  position: absolute;
+  inset: 8% -9% 2%;
+  z-index: 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(169, 113, 60, .16), rgba(169, 113, 60, .05) 62%, rgba(169, 113, 60, 0) 100%);
+}
+
+.device {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  margin: 0;
+  padding: var(--bezel, 10px);
+  border-radius: var(--frame-r, 46px);
+  background: linear-gradient(152deg, #4b433c 0%, #241d18 26%, #15100d 58%, #362e28 82%, #100c09 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .26),
+    inset 0 0 0 1px rgba(255, 255, 255, .06),
+    0 44px 70px -38px rgba(28, 22, 19, .55),
+    0 18px 34px -24px rgba(28, 22, 19, .45);
+}
+/* 측면 버튼 */
+.device::before,
+.device::after {
+  content: "";
+  position: absolute;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #3a322c, #191410);
+}
+.device::before { left: -2px; top: 21%; height: 8%; }
+.device::after { right: -2px; top: 25%; height: 12%; }
+
+.device-screen {
+  position: relative;
   overflow: hidden;
-  border-radius: var(--radius);
-  background: var(--cream-deep);
+  border-radius: calc(var(--frame-r, 46px) - var(--bezel, 10px));
+  background: #fff;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .5);
 }
-.shot img { width: 100%; height: 100%; object-fit: cover; }
-.shot-main { grid-row: span 2; }
-.shot-main img { aspect-ratio: 4 / 5; }
-.shot-pair {
-  display: grid;
-  grid-template-rows: 1fr 1fr;
-  gap: 14px;
+.device-screen picture { display: block; }
+.device-screen img { display: block; width: 100%; height: auto; }
+
+/* 화면 상단 상태 표시줄(장식) */
+.device-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 2.35em;
+  padding: 0 1.9em 0 1.65em;
+  background: #fff;
+  color: var(--ink);
+  font-size: .6875rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: .01em;
+  font-variant-numeric: tabular-nums;
 }
-.shot-pair .shot img { aspect-ratio: 1 / 1; }
+.device-indicators { display: flex; align-items: center; gap: .45em; }
+.device-indicators svg { display: block; height: .78em; width: auto; }
+.device-indicators svg:nth-child(2) { height: .86em; }
+.device-indicators svg:nth-child(3) { height: .82em; }
+
+/* 화면 하단 홈 인디케이터 */
+.device-home {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 1.85em;
+  background: #fff;
+  font-size: .6875rem;
+}
+.device-home::after {
+  content: "";
+  width: 34%;
+  height: 3px;
+  border-radius: 3px;
+  background: rgba(28, 22, 19, .72);
+}
+
 .gallery-note {
-  grid-column: 1 / -1;
-  margin-top: 2px;
+  margin-top: 14px;
   color: var(--muted);
   font-size: .78125rem;
   letter-spacing: .01em;
+  text-align: center;
 }
 
 /* =========================================================
@@ -998,11 +1072,10 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 20px); }
   .hero-facts > div { padding-right: 18px; margin-right: 18px; }
   .hero-facts dd { font-size: .875rem; }
 
-  .hero-gallery { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-  .hero-gallery .shot img { height: auto; }
-  .shot-main { grid-row: auto; }
-  .shot-main img { aspect-ratio: 16 / 10; object-position: center 26%; }
-  .shot-pair { grid-template-columns: 1fr 1fr; grid-template-rows: auto; gap: 10px; }
+  .device-stage { max-width: 264px; margin-top: 4px; }
+  .device-stage::before { inset: 4% -10% 1%; }
+  .device { --bezel: 8px; --frame-r: 40px; }
+  .gallery-note { margin-top: 12px; }
 
   .brand-sub { display: none; }
   .brand-mark { height: 34px; }
