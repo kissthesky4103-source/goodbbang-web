@@ -364,7 +364,164 @@ button { font: inherit; color: inherit; }
 }
 
 /* =========================================================
-   2. 특징
+   2. 추천 베이커리 롤링 카드
+   ========================================================= */
+.rolling {
+  padding: clamp(38px, 4.6vw, 68px) 0 clamp(44px, 5vw, 72px);
+  background: var(--cream);
+  border-bottom: 1px solid var(--line-soft);
+}
+.rolling-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .78fr);
+  align-items: end;
+  gap: 20px clamp(32px, 5vw, 72px);
+  margin-bottom: clamp(26px, 3.4vw, 40px);
+}
+.rolling-head h2 {
+  font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: -0.042em;
+  line-height: 1.26;
+  color: var(--ink);
+}
+.rolling-lead {
+  color: var(--muted);
+  font-size: .9688rem;
+  line-height: 1.8;
+  padding-bottom: 2px;
+}
+
+.rolling-frame { position: relative; }
+.rolling-viewport { overflow: hidden; }
+.rolling-track {
+  --pv: 1;
+  --gap: 16px;
+  position: relative;
+  display: flex;
+  gap: var(--gap);
+  transition: transform .55s cubic-bezier(.42, 0, .2, 1);
+  will-change: transform;
+}
+.rolling-track.is-instant { transition: none; }
+
+.bcard {
+  flex-grow: 0;
+  flex-shrink: 0;
+  flex-basis: calc((100% - var(--gap) * (var(--pv) - 1)) / var(--pv));
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.bcard-media {
+  display: block;
+  overflow: hidden;
+  background: var(--cream-deep);
+}
+.bcard-media img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform .7s cubic-bezier(.42, 0, .2, 1);
+}
+.bcard:hover .bcard-media img { transform: scale(1.035); }
+
+.bcard-body {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  flex: 1;
+  padding: 20px 22px 20px;
+}
+.bcard-meta {
+  color: var(--copper);
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bcard h3 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.032em;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.bcard-menu {
+  color: var(--muted);
+  font-size: .90625rem;
+  line-height: 1.68;
+}
+.bcard-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--line-soft);
+  color: var(--brown);
+  font-size: .875rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.bcard-link svg { width: 14px; height: 14px; flex: none; transition: transform .2s ease; }
+.bcard-link:hover svg { transform: translate(1px, -1px); }
+
+.rolling-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 22px;
+}
+.rolling-dots { display: flex; align-items: center; gap: 9px; }
+.rolling-dot {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #ddd3c6;
+  cursor: pointer;
+  transition: background-color .2s ease, transform .2s ease;
+}
+.rolling-dot:hover { background: var(--copper-soft); }
+.rolling-dot[aria-current="true"] { background: var(--brown); transform: scale(1.28); }
+
+.rolling-nav { display: flex; gap: 8px; }
+.rolling-btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: border-color .18s ease, color .18s ease, background-color .18s ease;
+}
+.rolling-btn svg { width: 18px; height: 18px; }
+.rolling-btn:hover { border-color: var(--brown); color: var(--brown); background: #fff; }
+.rolling-btn:active { background: var(--cream); }
+
+.rolling-note {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: .8125rem;
+  line-height: 1.6;
+}
+.rolling-note b { color: var(--ink-soft); font-weight: 700; }
+
+/* =========================================================
+   3. 특징
    ========================================================= */
 .benefits {
   padding: clamp(64px, 8vw, 112px) 0;
@@ -412,7 +569,7 @@ button { font: inherit; color: inherit; }
 }
 
 /* =========================================================
-   3. 영상
+   4. 영상
    ========================================================= */
 .video-section {
   padding: clamp(64px, 8vw, 116px) 0;
@@ -480,7 +637,7 @@ button { font: inherit; color: inherit; }
 }
 
 /* =========================================================
-   4. 이용 방법
+   5. 이용 방법
    ========================================================= */
 .how {
   padding: clamp(64px, 8vw, 120px) 0;
@@ -547,7 +704,7 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 20px); }
 }
 
 /* =========================================================
-   5. 입점 · 제휴
+   6. 입점 · 제휴
    ========================================================= */
 .partner {
   position: relative;
@@ -669,7 +826,7 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 20px); }
 }
 
 /* =========================================================
-   6. 푸터
+   7. 푸터
    ========================================================= */
 .site-footer {
   padding: clamp(52px, 6vw, 80px) 0 32px;
@@ -747,6 +904,10 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 20px); }
 /* =========================================================
    반응형
    ========================================================= */
+@media (min-width: 900px) {
+  .rolling-track { --pv: 2; --gap: 20px; }
+}
+
 @media (max-width: 1080px) {
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 44px; }
   .footer-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
@@ -770,6 +931,9 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 20px); }
 
   .partner-grid { grid-template-columns: minmax(0, 1fr); gap: 44px; }
   .partner-side { gap: 24px; }
+
+  .rolling-head { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 14px; }
+  .rolling-lead { max-width: 52ch; }
 }
 
 @media (max-width: 720px) {
@@ -823,6 +987,16 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 20px); }
 
   .video-shell { border-radius: var(--radius); }
   .video-tag { top: 10px; left: 10px; font-size: .6875rem; }
+
+  .rolling { padding-top: 44px; }
+  .rolling-track { --pv: 1; --gap: 0; }
+  .bcard { flex-basis: 100%; }
+  .bcard-body { padding: 18px 18px 18px; }
+  .bcard h3 { font-size: 1.0625rem; }
+  .rolling-foot { margin-top: 18px; }
+  .rolling-dots { gap: 7px; }
+  .rolling-dot { width: 8px; height: 8px; }
+  .rolling-btn { width: 40px; height: 40px; }
 
   .partner-lead { font-size: .9375rem; }
   .contact { gap: 8px; }
