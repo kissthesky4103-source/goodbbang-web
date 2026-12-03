@@ -78,7 +78,8 @@ goodbbang-website/
 
 ## 지금 공개된 주소 (GitHub Pages)
 
-- **https://kissthesky4103-source.github.io/goodbbang-web/**
+- **https://goodbread.ai.kr/** (가비아 보유 도메인, 2026-12-04 연결)
+- https://kissthesky4103-source.github.io/goodbbang-web/
 - 저장소: `kissthesky4103-source/goodbbang-web` (Public) / 게시 위치: **`gh-pages` 브랜치** (`/` 루트, HTTPS 적용)
 - **수정할 때**: `main` 브랜치에 커밋한 뒤 `git push origin main` 과 `git push origin main:gh-pages` 를 **둘 다** 실행합니다.
 
