@@ -12,7 +12,7 @@
 | 순서 | 섹션 | 내용 |
 | --- | --- | --- |
 | 1 | 히어로 | 슬로건, '굿빵 앱 바로 열기' 주 버튼, 케이크 실사 사진 3장, 지역·메뉴·수령 정보 |
-| 2 | 추천 베이커리 | 앱에 케이크를 등록한 전주·군산·정읍 빵집 12곳 롤링 카드 (3.5초 자동 전환, 좌우 버튼, 1 / N 카운터) |
+| 2 | 추천 베이커리 | 굿빵 앱에 등록된 전주·군산·정읍 빵집 14곳 롤링 카드 (3.5초 자동 전환, 좌우 버튼, 1 / N 카운터) |
 | 3 | 왜 굿빵인가 | 매장 탐색 / 실제 메뉴와 가격 / 픽업 예약 3가지 |
 | 4 | 소개 영상 | 홍보영상 v2 (30초, 자막본) + 포스터 이미지 |
 | 5 | 이용 방법 | 홍윤 베이커리 앱 캡처 4장 + 01~04 숫자 스텝 |
@@ -39,9 +39,10 @@ goodbbang-website/
       ├─ cake-hero-01.jpg/.webp    ← 히어로 우측 위 (망고 케이크, 1000×1000)
       ├─ cake-hero-02.jpg/.webp    ← 히어로 우측 아래 (귤 케이크, 1000×1000)
       ├─ store-bread.jpg/.webp     ← 입점 섹션 (매장 소금빵 바구니, 1000×750)
-      ├─ rolling/              ← 추천 베이커리 카드 사진 12곳 (1200×900, webp+jpg)
+      ├─ rolling/              ← 추천 베이커리 카드 사진 14곳 (1200×900, webp+jpg)
       │   ├─ myeongjindang·cheonsa·hanibi·tiffany·songhyeonok·itsbread
-      │   ├─ mozart·jeongcheol·wonbaekdang·hongyun·baguette·amiance
+      │   ├─ mozart·jeongcheol·wonbaekdang·jungwoohyun·kimjingon
+      │   └─ hongyun·baguette·amiance
       ├─ app-01~04.jpg         ← 홍윤 베이커리 앱 캡처 4장
       ├─ video-poster.jpg      ← 영상 대표 이미지
       ├─ og-image.jpg          ← 카톡·SNS 공유 미리보기 (1200×630, 귤 케이크 사진)

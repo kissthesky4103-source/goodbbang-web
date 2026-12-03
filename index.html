@@ -20,7 +20,7 @@
 
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261203-2">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261203-3">
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 바로 가기</a>
@@ -136,7 +136,7 @@
             <h2 id="rolling-title">케이크를 고르기 전에,<br> 빵집부터 만나 보세요</h2>
           </div>
           <p class="rolling-lead">
-            전주·군산·정읍에서 직접 만난 빵집 12곳입니다. 앱에서 메뉴와 가격을 확인하고,
+            전주·군산·정읍에서 직접 만난 빵집 14곳입니다. 앱에서 메뉴와 가격을 확인하고,
             원하는 날짜에 매장 픽업으로 예약하세요.
           </p>
         </div>
@@ -308,6 +308,44 @@
                   <p class="bcard-meta">전주 · 아시아 베이커리명인</p>
                   <h3>전주 원백당</h3>
                   <p class="bcard-menu">순우유 생크림과 초코렛 기리쉬 케이크</p>
+                  <a class="bcard-link" href="https://goodbbang.glide.page/dl/97848f" target="_blank" rel="noopener noreferrer">
+                    굿빵 앱에서 보기
+                    <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M6 14 14 6M8 6h6v6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </a>
+                </div>
+              </li>
+
+              <li class="bcard">
+                <figure class="bcard-media">
+                  <picture>
+                    <source type="image/webp" srcset="assets/img/rolling/jungwoohyun.webp">
+                    <img src="assets/img/rolling/jungwoohyun.jpg" width="1200" height="900" loading="lazy"
+                         alt="은박 포장에 담긴 전주 이중현 제빵소의 선물용 호두과자">
+                  </picture>
+                </figure>
+                <div class="bcard-body">
+                  <p class="bcard-meta">전주 · 제과기능장 · 제과명인</p>
+                  <h3>전주 이중현 제빵소</h3>
+                  <p class="bcard-menu">전주식 선물용 호두과자</p>
+                  <a class="bcard-link" href="https://goodbbang.glide.page/dl/97848f" target="_blank" rel="noopener noreferrer">
+                    굿빵 앱에서 보기
+                    <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M6 14 14 6M8 6h6v6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </a>
+                </div>
+              </li>
+
+              <li class="bcard">
+                <figure class="bcard-media">
+                  <picture>
+                    <source type="image/webp" srcset="assets/img/rolling/kimjingon.webp">
+                    <img src="assets/img/rolling/kimjingon.jpg" width="1200" height="900" loading="lazy"
+                         alt="딸기 생크림과 초코 케이크가 진열된 전주 김진곤 제빵소 매장">
+                  </picture>
+                </figure>
+                <div class="bcard-body">
+                  <p class="bcard-meta">전주 · 동네 빵집</p>
+                  <h3>전주 김진곤 제빵소</h3>
+                  <p class="bcard-menu">케이크는 2일 전까지 예약하고 매장에서 픽업</p>
                   <a class="bcard-link" href="https://goodbbang.glide.page/dl/97848f" target="_blank" rel="noopener noreferrer">
                     굿빵 앱에서 보기
                     <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M6 14 14 6M8 6h6v6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -769,8 +807,8 @@
         pages = Math.max(1, Math.ceil(cards.length / pv));
         if (index > pages - 1) index = pages - 1;
         buildDots();
-        /* 페이지가 많으면 점 대신 숫자 카운터만 보여 준다 (모바일 12장 = 12페이지) */
-        if (dotsBox) dotsBox.classList.toggle("is-hidden", pages > 6);
+        /* 페이지가 많으면 점 대신 숫자 카운터만 보여 준다 (모바일 14장 = 14페이지, 데스크톱 7페이지는 점 유지) */
+        if (dotsBox) dotsBox.classList.toggle("is-hidden", pages > 8);
         move(false);
       };
 
