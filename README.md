@@ -46,7 +46,8 @@ goodbbang-website/
       ├─ app-01~04.jpg         ← 홍윤 베이커리 앱 캡처 4장
       ├─ video-poster.jpg      ← 영상 대표 이미지
       ├─ og-image.jpg          ← 카톡·SNS 공유 미리보기 (1200×630, 귤 케이크 사진)
-      └─ favicon.svg
+      ├─ goodbbang-logo.png    ← 헤더·푸터 굿빵 마스코트 로고 (투명 배경, 원본 93×93)
+      └─ favicon.png(64) · favicon-32.png · favicon-180.png   ← 탭 아이콘(마스코트, 크림 배경 둥근 사각)
 ```
 
 ## 사진 출처
