@@ -910,6 +910,18 @@
         if (timer) { window.clearInterval(timer); timer = null; }
       };
 
+      /* 손을 뗀 뒤에는 잠깐만 기다렸다가 한 장 넘기고 다시 3.5초 간격으로 */
+      var resumeTimer = null;
+      var resumeSoon = function (delay) {
+        stopAuto();
+        window.clearTimeout(resumeTimer);
+        resumeTimer = window.setTimeout(function () {
+          if (!inView || document.hidden) return;
+          next();
+          startAuto();
+        }, delay);
+      };
+
       var measure = function () {
         var pv = perView();
         pages = Math.max(1, Math.ceil(cards.length / pv));
@@ -961,7 +973,8 @@
         if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
           if (dx < 0) next(); else prev();
         }
-        touchHoldUntil = Date.now() + 2000;
+        touchHoldUntil = 0;
+        resumeSoon(2000);
       };
       viewport.addEventListener("touchend", endTouch, { passive: true });
       viewport.addEventListener("touchcancel", endTouch, { passive: true });
