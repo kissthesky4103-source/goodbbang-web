@@ -1,19 +1,19 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>굿빵 | 전북 동네 빵집 케이크 예약 플랫폼</title>
-  <meta name="description" content="전주·군산 등 전북 지역 빵집의 케이크와 빵 메뉴를 앱에서 확인하고, 기다림 없이 픽업 예약하세요. 굿빵은 전북 동네 빵집 케이크 예약 플랫폼입니다.">
   <meta name="theme-color" content="#FAF7F2">
+  <meta name="description" content="전주·군산·정읍의 명인·장인 베이커리 케이크를 굿빵 앱에서 미리 예약하세요. 원하는 날짜에 매장에서 픽업하고 결제합니다.">
+  <title>굿빵 GOODBBANG | 전북 명인 베이커리 케이크 예약</title>
   <link rel="canonical" href="https://kissthesky4103-source.github.io/goodbbang-web/">
 
-  <!-- 공유 미리보기 (GitHub Pages 주소 기준. 도메인을 연결하면 이 세 곳만 바꾸면 됩니다) -->
+  <!-- 공유 미리보기 (도메인을 연결하면 이 네 곳만 바꾸면 됩니다) -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="굿빵">
   <meta property="og:locale" content="ko_KR">
-  <meta property="og:title" content="굿빵 | 전북 동네 빵집 케이크 예약 플랫폼">
-  <meta property="og:description" content="전북 지역 빵집의 케이크와 빵 메뉴를 앱에서 확인하고, 기다림 없이 픽업 예약하세요.">
+  <meta property="og:title" content="굿빵 | 전북 명인 베이커리 케이크 예약">
+  <meta property="og:description" content="전주·군산·정읍의 명인·장인 베이커리 케이크를 굿빵 앱에서 미리 예약하고, 원하는 날짜에 매장에서 픽업하세요.">
   <meta property="og:url" content="https://kissthesky4103-source.github.io/goodbbang-web/">
   <meta property="og:image" content="https://kissthesky4103-source.github.io/goodbbang-web/assets/img/og-image.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -22,996 +22,1511 @@
   <link rel="icon" href="assets/img/favicon.png" type="image/png" sizes="64x64">
   <link rel="apple-touch-icon" href="assets/img/favicon-180.png">
   <link rel="preload" href="assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261203-6">
+  <style>
+    @font-face {
+      font-family: "Pretendard";
+      src: url("assets/fonts/PretendardVariable.woff2") format("woff2-variations");
+      font-weight: 45 920;
+      font-style: normal;
+      font-display: swap;
+    }
+    :root {
+      --paper: #FAF7F2;
+      --white: #FFFFFF;
+      --ink: #1E1A17;
+      --muted: #6B615A;
+      --brown: #3B2A20;
+      --caramel: #B07A4A;
+      --line: #E9E1D7;
+      --soft: #F1EAE1;
+      --on-dark: #E2D7CC;
+      --header-h: 76px;
+      --gutter: clamp(20px, 4.5vw, 64px);
+      --section-y: clamp(96px, 8vw, 120px);
+      --r: 16px;
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      font-synthesis: none;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 20px); }
+    body { margin: 0; font-size: 16px; line-height: 1.65; letter-spacing: -.02em; word-break: keep-all; overflow-wrap: break-word; }
+    h1, h2, h3, p, figure, dl, dd, ol, ul { margin: 0; }
+    ol, ul { list-style: none; padding: 0; }
+    a { color: inherit; text-decoration: none; }
+    button { min-height: 52px; color: inherit; background: transparent; border: 0; padding: 0; cursor: pointer; }
+    a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+    button, input { font: inherit; letter-spacing: inherit; }
+    img, video { display: block; max-width: 100%; }
+    img { background: var(--soft); color: var(--muted); font-size: 13px; }
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 3px solid var(--caramel); outline-offset: 4px; }
+    ::selection { background: #E4D0BC; color: var(--ink); }
+    .wrap { width: min(1200px, calc(100% - 2 * var(--gutter))); margin-inline: auto; }
+    .narrow { width: min(880px, calc(100% - 2 * var(--gutter))); margin-inline: auto; }
+    .section { padding-block: var(--section-y); }
+    .surface { background: var(--white); }
+    .ruled { border-top: 1px solid var(--line); }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+    }
+    .skip {
+      position: fixed; z-index: 100; top: 8px; left: 12px; transform: translateY(-150%);
+      padding: 12px 20px; border-radius: 8px; background: var(--brown); color: var(--white);
+    }
+    .skip:focus { transform: translateY(0); }
+    .icon-library { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
+    .icon {
+      width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor;
+      stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;
+    }
+    .eyebrow, .micro, .folio, .step-no, .counter {
+      font-variant-numeric: tabular-nums; letter-spacing: .1em;
+    }
+    .eyebrow {
+      display: flex; align-items: center; gap: 12px;
+      color: var(--muted); font-size: 12px; font-weight: 700; line-height: 1.5;
+    }
+    .eyebrow::before { content: ""; width: 28px; height: 2px; background: var(--caramel); flex: none; }
+    h2 { margin-top: 13px; font-size: clamp(40px, 3.55vw, 48px); line-height: 1.22; letter-spacing: -.035em; font-weight: 750; }
+    h3 { font-weight: 700; line-height: 1.4; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 32px; margin-bottom: 40px; }
+    .section-head > p { color: var(--muted); max-width: 38ch; }
+    .center-head { text-align: center; margin-bottom: 36px; }
+    .center-head .eyebrow { justify-content: center; }
+    .center-head .eyebrow::before { display: none; }
+    .center-head > p:last-child:not(.eyebrow) { margin-top: 14px; color: var(--muted); }
+    .btn {
+      display: inline-flex; justify-content: center; align-items: center; gap: 10px;
+      min-height: 52px; padding: 12px 22px; border: 1px solid var(--line);
+      border-radius: 10px; font-weight: 700; line-height: 1.4; text-align: center;
+      transition: background .18s, border-color .18s;
+    }
+    .btn-primary { background: var(--brown); border-color: var(--brown); color: var(--white); }
+    .btn-secondary { background: var(--white); color: var(--brown); }
+    .icon-btn {
+      display: inline-grid; width: 52px; height: 52px; flex: none; place-items: center;
+      border: 1px solid var(--line); border-radius: 50%; background: var(--white);
+    }
+    .text-link { display: inline-flex; align-items: center; gap: 8px; min-height: 52px; font-weight: 700; color: var(--brown); }
+    @media (hover: hover) {
+      .btn-primary:hover { background: var(--ink); border-color: var(--ink); }
+      .btn-secondary:hover, .icon-btn:hover { background: var(--paper); border-color: var(--caramel); }
+      .text-link:hover, .foot a:hover, .contacts a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    }
+
+    /* 헤더 */
+    .site-header { position: sticky; top: 0; z-index: 30; background: var(--white); border-bottom: 1px solid var(--line); transition: box-shadow .2s; }
+    .site-header.scrolled { box-shadow: 0 4px 18px rgb(59 42 32 / 7%); }
+    .head-inner { min-height: var(--header-h); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; color: var(--brown); flex: none; }
+    .brand img { width: 40px; height: 40px; object-fit: contain; background: var(--white); border-radius: 8px; }
+    .wordmark { display: grid; gap: 3px; line-height: 1; }
+    .wordmark strong { font-size: 24px; font-weight: 800; letter-spacing: -.06em; }
+    .wordmark small { font-size: 9px; font-weight: 700; letter-spacing: .16em; }
+    .main-nav { display: flex; align-items: center; gap: clamp(20px, 2.7vw, 42px); }
+    .main-nav a { display: flex; align-items: center; min-height: 52px; font-size: 15px; font-weight: 600; }
+    .main-nav a:hover { text-decoration: underline; text-underline-offset: 7px; }
+    .head-actions { display: flex; align-items: center; gap: 8px; }
+    .head-actions .btn { font-size: 14px; padding-inline: 18px; }
+    .menu-btn { display: none; border-radius: 10px; }
+
+    /* 히어로 */
+    .hero { padding-block: var(--section-y); }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: clamp(40px, 5vw, 80px); }
+    .hero-copy, .hero-art, .section-head > *, .partner-grid > * { min-width: 0; }
+    h1 { margin: 23px 0 24px; font-size: clamp(42px, 4.4vw, 66px); font-weight: 800; line-height: 1.19; letter-spacing: -.052em; }
+    h1 span { display: block; }
+    .hero-lead { max-width: 43ch; color: var(--muted); font-size: clamp(17px, 1.45vw, 20px); line-height: 1.8; font-weight: 400; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 32px 0 16px; }
+    .hero-note { font-size: 14px; color: var(--muted); }
+    .hero-art {
+      isolation: isolate; position: relative; display: grid; place-items: center;
+      min-height: 510px; padding: 46px 20px; overflow: hidden;
+      background: #EFE7DC; border: 1px solid #E5DACC; border-radius: 18px;
+    }
+    .hero-art::before, .hero-art::after {
+      content: ""; position: absolute; z-index: -1; width: 84%; aspect-ratio: 1;
+      border: 1px solid rgb(176 122 74 / 22%); border-radius: 50%; transform: scale(1.22);
+    }
+    .hero-art::after { transform: scale(1.48); }
+    .art-label, .art-caption { position: absolute; left: 22px; right: 22px; display: flex; align-items: center; justify-content: space-between; }
+    .art-label { top: 16px; }
+    .art-caption { bottom: 15px; }
+    .micro, .folio { font-size: 10px; font-weight: 700; color: var(--muted); }
+    .art-rule { width: 42px; height: 1px; background: var(--caramel); }
+    .phone {
+      width: min(222px, 78%); padding: 6px; border: 1px solid #4E4138; border-radius: 33px;
+      background: var(--ink); box-shadow: 8px 18px 30px rgb(59 42 32 / 16%), 0 2px 4px rgb(59 42 32 / 10%);
+    }
+    .phone-glass { overflow: hidden; border-radius: 26px; background: var(--white); }
+    .statusbar { position: relative; display: flex; align-items: center; justify-content: space-between; height: 25px; padding: 2px 14px 0; color: var(--ink); }
+    .statusbar b { font-size: 10px; letter-spacing: 0; }
+    .statusbar::before { content: ""; position: absolute; width: 49px; height: 9px; background: var(--ink); border-radius: 10px; left: 50%; transform: translateX(-50%); }
+    .statusbar .icon { width: 27px; height: 14px; }
+    .phone picture, .partner-photo { display: block; }
+    .phone img { width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; object-position: top center; }
+    .home-line { height: 14px; display: grid; place-items: center; }
+    .home-line::after { content: ""; height: 3px; width: 52px; border-radius: 3px; background: var(--ink); }
+
+    /* 신뢰 지표 */
+    .metrics { border-block: 1px solid var(--line); background: var(--white); }
+    .metric-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding-block: 30px; }
+    .metric-grid > div { display: grid; align-content: center; gap: 5px; padding-inline: clamp(12px, 3vw, 48px); border-left: 1px solid var(--line); }
+    .metric-grid > div:first-child { border: 0; padding-left: 0; }
+    .metric-grid dt { color: var(--brown); font-size: clamp(23px, 2.15vw, 32px); font-weight: 750; line-height: 1.3; letter-spacing: -.045em; }
+    .metric-grid dd { color: var(--muted); font-size: 14px; }
+
+    /* 추천 베이커리 */
+    .roll-window { padding: 6px; margin: -6px; overflow: hidden; }
+    .card-track { --cols: 3; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 20px; }
+    .bakery {
+      min-width: 0; display: flex; flex-direction: column; background: var(--white);
+      border: 1px solid var(--line); border-radius: var(--r); overflow: hidden;
+      box-shadow: 0 2px 6px rgb(59 42 32 / 3%);
+    }
+    .bakery > img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+    .card-body { display: flex; flex-direction: column; padding: clamp(20px, 2vw, 28px); flex: 1; }
+    .card-region { margin-bottom: 7px; color: var(--muted); font-size: 13px; font-weight: 600; }
+    .card-body h3 { color: var(--brown); font-size: clamp(21px, 1.85vw, 26px); letter-spacing: -.035em; }
+    .signature { margin-top: 18px; margin-bottom: 20px; }
+    .signature small { display: block; margin-bottom: 3px; color: var(--muted); font-weight: 600; font-size: 12px; }
+    .store-data { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 5px 10px; margin-top: auto; padding-block: 17px; border-top: 1px solid var(--line); font-size: 14px; }
+    .store-data dt { color: var(--muted); }
+    .store-data dd { min-width: 0; }
+    .store-data a:hover { text-decoration: underline; }
+    .card-body .text-link { justify-content: space-between; border-top: 1px solid var(--line); padding-top: 7px; margin-bottom: -6px; font-size: 15px; }
+    .roll-controls { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 25px; }
+    .roll-status, .roll-buttons, .dots { display: flex; align-items: center; }
+    .roll-status { gap: 16px; }
+    .roll-buttons { gap: 7px; }
+    .counter { color: var(--muted); font-size: 13px; white-space: nowrap; }
+    .counter b { color: var(--ink); }
+    .dots { flex-wrap: wrap; }
+    .dot { width: 25px; display: grid; place-items: center; }
+    .dot::after { content: ""; width: 6px; height: 6px; background: #C8BCAE; border-radius: 6px; }
+    .dot[aria-current="true"]::after { width: 19px; background: var(--brown); }
+
+    /* 굿빵 소개 */
+    .why-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 38px; }
+    .why-grid li { border-top: 1px solid var(--line); padding-top: 20px; }
+    .step-no { display: block; color: var(--caramel); font-size: 15px; font-weight: 700; }
+    .why-grid h3 { margin: 26px 0 10px; font-size: 24px; }
+    .why-grid p, .step-copy p { color: var(--muted); }
+    .video-stage {
+      position: relative; aspect-ratio: 16 / 9; background: var(--brown);
+      overflow: hidden; border-radius: var(--r); border: 1px solid var(--line);
+    }
+    .video-stage video { width: 100%; height: 100%; object-fit: contain; }
+    .play-cover {
+      position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+      display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%;
+      background: var(--white); color: var(--brown); box-shadow: 0 4px 18px rgb(30 26 23 / 14%);
+    }
+    .play-cover .icon { width: 30px; height: 30px; }
+    .media-note { margin-top: 12px; text-align: center; color: var(--muted); font-size: 14px; }
+
+    /* 이용 방법 */
+    .how-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+    .step-visual {
+      display: grid; justify-items: center; align-items: start; overflow: hidden;
+      height: clamp(184px, 16.5vw, 224px); padding: 22px 12px 0;
+      border-radius: var(--r); border: 1px solid var(--line); background: var(--paper);
+    }
+    .step-visual img { width: min(178px, 88%); height: auto; aspect-ratio: 9 / 16; object-fit: cover; object-position: top; border: 1px solid var(--line); border-radius: 9px 9px 0 0; }
+    .step-copy { padding-top: 18px; }
+    .step-copy .step-no { font-size: 12px; }
+    .step-copy h3 { margin: 6px 0; font-size: 22px; }
+    .step-copy p { font-size: 15px; }
+
+    /* 자주 묻는 질문 */
+    .faq-list { border-top: 1px solid var(--brown); }
+    .faq-item { border-bottom: 1px solid var(--line); }
+    .faq-item h3 { font-size: 18px; }
+    .faq-toggle {
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+      gap: 24px; padding: 22px 4px; text-align: left; font-weight: 650; line-height: 1.55;
+    }
+    .plus { position: relative; width: 18px; height: 18px; flex: none; }
+    .plus::before, .plus::after { content: ""; position: absolute; left: 1px; top: 8px; width: 16px; height: 1.5px; background: var(--brown); }
+    .plus::after { transform: rotate(90deg); transition: transform .18s; }
+    .faq-toggle[aria-expanded="true"] .plus::after { transform: rotate(0); }
+    .faq-panel { padding: 0 42px 23px 4px; color: var(--muted); }
+    .faq-panel a { text-decoration: underline; text-underline-offset: 3px; }
+
+    /* 입점 문의 및 푸터 */
+    .partner { background: var(--brown); color: var(--white); }
+    .partner-grid { display: grid; grid-template-columns: 1fr .93fr; gap: clamp(40px, 7vw, 100px); align-items: center; }
+    .partner .eyebrow, .partner-lead, .contacts dt { color: var(--on-dark); }
+    .partner h2 { margin-bottom: 18px; }
+    .partner-lead { max-width: 36ch; line-height: 1.8; }
+    .contacts { margin-top: 28px; }
+    .contacts > div { display: grid; grid-template-columns: 64px minmax(0, 1fr); align-items: center; border-top: 1px solid rgb(233 225 215 / 23%); }
+    .contacts > div:last-child { border-bottom: 1px solid rgb(233 225 215 / 23%); }
+    .contacts dt { font-size: 14px; }
+    .contacts a { min-height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-weight: 600; }
+    .contacts a span { overflow-wrap: anywhere; }
+    .contacts .icon { width: 16px; height: 16px; }
+    .partner-photo img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: #554133; color: var(--on-dark); border-radius: var(--r); }
+    .partner-process { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
+    .partner-process li { padding-top: 10px; border-top: 1px solid rgb(233 225 215 / 34%); font-size: 15px; }
+    .partner-process small { display: block; color: var(--on-dark); font-size: 11px; letter-spacing: .1em; }
+    .foot { background: var(--white); color: var(--muted); padding: 56px 0 28px; }
+    .foot-grid { display: grid; grid-template-columns: 1.4fr .8fr 1fr 1.1fr; gap: 32px; }
+    .foot-grid h3 { margin-bottom: 12px; font-size: 15px; color: var(--ink); }
+    .foot-grid p, .foot-grid li { font-size: 14px; line-height: 1.9; }
+    .foot-grid a { overflow-wrap: anywhere; }
+    .foot .foot-brand { color: var(--brown); display: inline-block; font-size: 21px; font-weight: 800; letter-spacing: -.04em; margin-bottom: 9px; }
+    .foot-bottom { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 20px; font-size: 12px; }
+    .business, .legal-links { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 13px; }
+    .business a { overflow-wrap: anywhere; }
+    .legal-links a, .policy-note a { text-decoration: underline; text-underline-offset: 3px; }
+    .policy-note { margin-top: 18px; padding: 16px 20px; border-left: 2px solid var(--caramel); background: var(--paper); font-size: 14px; }
+    .policy-note:not(:target) { display: none; }
+    .policy-note strong { display: block; color: var(--ink); }
+    .bottom-cta { display: none; }
+
+    @media (min-width: 901px) and (max-width: 1100px) {
+      .hero-grid { grid-template-columns: 1.2fr .8fr; gap: 28px; }
+      h1 { font-size: 4.35vw; }
+      .card-track, .how-grid { gap: 14px; }
+      .card-body { padding: 18px; }
+    }
+    @media (max-width: 900px) {
+      :root { --header-h: 66px; --section-y: 72px; }
+      html { scroll-padding-bottom: 92px; }
+      body { padding-bottom: calc(77px + env(safe-area-inset-bottom)); }
+      .head-inner { flex-wrap: wrap; gap: 0 12px; }
+      .head-actions { margin-left: auto; }
+      .main-nav { order: 3; width: 100%; justify-content: space-between; gap: 8px; }
+      .menu-ready .main-nav {
+        display: none; position: absolute; top: 100%; left: 0; right: 0; width: 100%;
+        padding: 8px var(--gutter) 16px; border-block: 1px solid var(--line);
+        background: var(--white); box-shadow: 0 10px 16px rgb(59 42 32 / 6%);
+        max-height: calc(100dvh - 150px); overflow-y: auto;
+      }
+      .menu-ready .main-nav.is-open { display: grid; gap: 0; }
+      .menu-ready .main-nav a + a { border-top: 1px solid var(--line); }
+      .menu-ready .menu-btn { display: inline-grid; }
+      .hero-grid { grid-template-columns: 1.1fr .9fr; gap: 24px; }
+      h1 { font-size: clamp(34px, 4.5vw, 42px); }
+      h2 { font-size: 32px; }
+      .hero-art { min-height: 420px; }
+      .phone { width: 185px; }
+      .hero-actions { gap: 8px; }
+      .hero-actions .btn { font-size: 15px; padding-inline: 15px; }
+      .card-track { --cols: 2; }
+      .why-grid { gap: 22px; }
+      .how-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 18px; }
+      .partner-grid { gap: 30px; }
+      .foot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .bottom-cta {
+        position: fixed; bottom: 0; left: 0; right: 0; z-index: 25; display: block;
+        padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom));
+        border-top: 1px solid var(--line); background: var(--white);
+      }
+      .bottom-cta .btn { width: 100%; }
+    }
+    @media (max-width: 680px) {
+      :root { --section-y: 64px; }
+      .head-actions .btn { display: none; }
+      .head-actions { gap: 0; }
+      .brand { gap: 7px; }
+      .brand img { width: 34px; height: 34px; }
+      .wordmark strong { font-size: 22px; }
+      .main-nav { flex-wrap: wrap; }
+      .hero-grid, .partner-grid { grid-template-columns: minmax(0, 1fr); }
+      .hero-grid { gap: 32px; }
+      h1 { margin: 17px 0; font-size: clamp(30px, 8.4vw, 48px); line-height: 1.23; }
+      h2 { font-size: clamp(28px, 7.7vw, 32px); }
+      .hero-lead { font-size: 17px; }
+      .hero-actions { margin: 24px 0 12px; }
+      .hero-actions .btn { flex: 1 1 auto; }
+      .hero-note { font-size: 13px; }
+      .hero-art { min-height: 0; padding-block: 37px; }
+      .phone { width: 173px; border-radius: 27px; padding: 5px; }
+      .phone-glass { border-radius: 21px; }
+      .art-label, .art-caption { left: 14px; right: 14px; }
+      .art-label { top: 11px; }
+      .art-caption { bottom: 10px; }
+      .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-block: 8px; }
+      .metric-grid > div { margin-block: 12px; padding-inline: 16px; }
+      .metric-grid > div:nth-child(odd) { border-left: 0; padding-left: 0; }
+      .metric-grid dt { font-size: 24px; }
+      .metric-grid dd { font-size: 13px; }
+      .section-head { display: grid; gap: 14px; margin-bottom: 24px; }
+      .section-head > p { max-width: none; }
+      .center-head { margin-bottom: 24px; }
+      .card-track { --cols: 1; }
+      .card-body { padding: 22px; }
+      .card-body h3 { font-size: 24px; }
+      .roll-controls { gap: 6px; margin-top: 16px; }
+      .roll-status { gap: 6px; }
+      .roll-buttons { gap: 4px; }
+      .dot { width: 22px; }
+      .why-grid { grid-template-columns: 1fr; gap: 24px; }
+      .why-grid li { display: grid; grid-template-columns: 38px minmax(0, 1fr); align-items: baseline; gap: 6px 10px; }
+      .why-grid h3 { font-size: 22px; margin: 0; }
+      .why-grid p { grid-column: 2; }
+      .play-cover { width: 60px; height: 60px; }
+      .how-grid { grid-template-columns: 1fr; gap: 0; }
+      .how-grid li { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 18px; align-items: center; padding-block: 18px; border-top: 1px solid var(--line); }
+      .step-visual { height: 132px; padding: 10px 6px 0; border-radius: 14px; }
+      .step-copy { padding: 0; }
+      .step-copy h3 { font-size: 20px; }
+      .faq-item h3 { font-size: 17px; }
+      .faq-toggle { padding-block: 18px; gap: 16px; }
+      .faq-panel { padding-right: 24px; }
+      .partner-grid { gap: 32px; }
+      .contacts { margin-top: 22px; }
+      .foot { padding-top: 38px; }
+      .foot-grid { gap: 26px 16px; }
+      .foot-grid h3 { margin-bottom: 8px; }
+      .foot-bottom { display: grid; }
+    }
+
+    /* 전체 20곳 베이커리 */
+    .region-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .chip { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--white); font-size: 15px; color: var(--muted); }
+    .chip span { font-variant-numeric: tabular-nums; font-size: 13px; color: var(--caramel); }
+    .chip[aria-pressed="true"] { background: var(--brown); border-color: var(--brown); color: var(--white); }
+    .chip[aria-pressed="true"] span { color: var(--on-dark); }
+    .filter-status { font-size: 14px; color: var(--muted); margin-bottom: 22px; }
+    .store-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+    .store-card { display: flex; flex-direction: column; background: var(--white); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+    .store-photo { margin: 0; aspect-ratio: 4 / 3; background: var(--soft); overflow: hidden; }
+    .store-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; }
+    .store-photo.is-empty { display: grid; place-content: center; gap: 6px; text-align: center; padding: 16px; border-bottom: 1px dashed var(--line); background: #F7F1E9; }
+    .empty-mark { font-size: 12px; letter-spacing: .12em; color: var(--caramel); }
+    .empty-name { font-size: 15px; color: var(--muted); }
+    .store-body { display: flex; flex-direction: column; gap: 8px; padding: 16px 18px 18px; }
+    .store-meta { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+    .store-meta .region { padding: 3px 9px; border-radius: 999px; background: var(--soft); color: var(--brown); font-weight: 600; }
+    .badge-app { padding: 3px 9px; border-radius: 999px; border: 1px solid var(--caramel); color: var(--caramel); font-weight: 600; }
+    .store-card h3 { font-size: 19px; line-height: 1.35; }
+    .store-addr { font-size: 14px; color: var(--muted); }
+    .store-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px; margin: 4px 0 0; font-size: 13px; }
+    .store-facts dt { color: var(--muted); font-size: 11px; letter-spacing: .06em; }
+    .store-facts dd { color: var(--ink); }
+    .store-tel { font-size: 14px; font-variant-numeric: tabular-nums; }
+    .store-tel a { text-decoration: underline; text-underline-offset: 3px; }
+    .store-link { margin-top: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--brown); }
+    .legal-note { font-size: 13px; color: var(--muted); }
+    .legal-note a { text-decoration: underline; text-underline-offset: 3px; }
+    @media (max-width: 1100px) { .store-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 860px) {
+      .store-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+      .store-photo { aspect-ratio: 1 / 1; }
+      .store-card h3 { font-size: 17px; }
+      .store-facts { grid-template-columns: 1fr; gap: 6px; }
+      .store-facts div { display: flex; gap: 8px; align-items: baseline; }
+      .store-facts dt { min-width: 74px; }
+    }
+    @media (max-width: 560px) { .store-grid { grid-template-columns: minmax(0, 1fr); } .store-photo { aspect-ratio: 4 / 3; } }
+
+    @media (max-width: 360px) {
+      .roll-controls { flex-wrap: wrap; }
+      .hero-actions .btn { flex-basis: 100%; }
+      .foot-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
 </head>
 <body>
-  <a class="skip-link" href="#main">본문으로 바로 가기</a>
+  <a class="skip" href="#main">본문 바로가기</a>
 
-  <!-- ===== 헤더 ===== -->
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 4 12 8-12 8z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="i-status" viewBox="0 0 32 16"><path d="M2 12V9m4 3V6m4 6V3"/><rect x="16" y="4" width="12" height="8" rx="2"/><path d="M30 7v2m-12-1h7"/></symbol>
+  </svg>
+
   <header class="site-header" id="top">
-    <div class="wrap header-inner">
-      <a class="brand" href="#top" aria-label="굿빵 홈으로">
-        <img class="brand-mark" src="assets/img/goodbbang-logo.png" width="93" height="93" alt="" aria-hidden="true">
-        <span class="brand-text">굿빵</span>
-        <span class="brand-sub">전북 동네 빵집</span>
+    <div class="wrap head-inner">
+      <a class="brand" href="#top" aria-label="굿빵 홈">
+        <img src="assets/img/goodbbang-logo.png" width="80" height="80" alt="">
+        <span class="wordmark"><strong>굿빵</strong><small>GOODBBANG</small></span>
       </a>
-
-      <nav class="nav" aria-label="주요 메뉴">
-        <a href="#bakery">추천 베이커리</a>
-        <a href="#video">소개 영상</a>
+      <nav class="main-nav" id="main-nav" aria-label="주 메뉴">
+        <a href="#bakeries">추천 베이커리</a>
+        <a href="#all-bakeries">전체 20곳</a>
+        <a href="#film">소개 영상</a>
         <a href="#how">이용 방법</a>
-        <a href="#partner">입점 문의</a>
+        <a href="#partners">입점 문의</a>
       </nav>
-
-      <div class="header-actions">
-        <!-- 굿빵 앱 주소: 바뀌면 아래 href 한 곳만 고치면 됩니다 -->
-        <a class="btn btn-primary btn-sm" href="https://goodbbang.glide.page/dl/97848f" target="_blank" rel="noopener noreferrer">
-          굿빵 앱 열기
-          <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M6 14 14 6M8 6h6v6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="head-actions">
+        <a class="btn btn-primary" href="https://goodbbang.glide.page/dl/97848f" target="_blank" rel="noopener noreferrer">
+          굿빵 앱 열기<span class="sr-only"> (새 창)</span><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg>
         </a>
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="메뉴 열기">
-          <span></span><span></span>
+        <button class="icon-btn menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="main-nav">
+          <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
         </button>
       </div>
     </div>
-
-    <div class="mobile-menu" id="mobile-menu" hidden>
-      <a href="#bakery">추천 베이커리</a>
-      <a href="#video">소개 영상</a>
-      <a href="#how">이용 방법</a>
-      <a href="#partner">입점 문의</a>
-      <a class="mobile-menu-cta" href="https://goodbbang.glide.page/dl/97848f" target="_blank" rel="noopener noreferrer">굿빵 앱 열기 ↗</a>
-    </div>
   </header>
 
-  <main id="main">
-    <!-- ===== 1. 히어로 ===== -->
-    <section class="hero">
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow">전북 동네 빵집 케이크 예약 플랫폼</p>
-          <h1><span class="line">전북 동네 빵집 케이크를</span> <span class="line">한눈에 보고, 미리 예약</span></h1>
-          <p class="lead">
-            빵집별 케이크 메뉴와 가격을 앱에서 확인하고, 원하는 날짜에 매장 픽업으로 예약하세요.
-            매장마다 다른 예약 방법을 찾아다닐 필요 없이, 굿빵에서 한 번에 끝납니다.
-          </p>
-
+          <p class="eyebrow">전주 · 군산 · 정읍</p>
+          <h1 id="hero-title"><span>전북 동네 빵집 케이크를 </span><span>한눈에 보고, 미리 예약</span></h1>
+          <p class="hero-lead">매장마다 다른 예약 방법 대신, 굿빵 앱에서 메뉴와 가격을 확인하고 원하는 날짜에 매장 픽업으로 예약하세요.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary btn-lg" href="https://goodbbang.glide.page/dl/97848f" target="_blank" rel="noopener noreferrer">
-              굿빵 앱 바로 열기
-              <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M6 14 14 6M8 6h6v6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <a class="btn btn-primary" href="https://goodbbang.glide.page/dl/97848f" target="_blank" rel="noopener noreferrer">
+              굿빵 앱 바로 열기<span class="sr-only"> (새 창)</span><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg>
             </a>
-            <a class="btn btn-ghost btn-lg" href="#video">
-              <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="8.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8.4 7.2 13.2 10l-4.8 2.8z" fill="currentColor"/></svg>
-              30초 소개 영상 보기
+            <a class="btn btn-secondary" href="#film">
+              <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>30초 소개 영상
             </a>
           </div>
-
-          <p class="hero-note"><b>픽업 최소 2일 전 예약</b> · 결제는 매장에서 픽업할 때 진행됩니다</p>
-
-          <dl class="hero-facts">
-            <div><dt>지역</dt><dd>전주 · 군산</dd></div>
-            <div><dt>메뉴</dt><dd>케이크 · 빵</dd></div>
-            <div><dt>수령</dt><dd>매장 픽업</dd></div>
-          </dl>
+          <p class="hero-note">픽업 최소 2일 전 예약 · 결제는 매장에서 픽업 시</p>
         </div>
-
-        <div class="hero-gallery">
-          <div class="device-stage">
-            <figure class="device">
-              <div class="device-screen">
-                <div class="device-status">
-                  <span class="device-time">9:41</span>
-                  <span class="device-indicators">
-                    <svg viewBox="0 0 18 10" aria-hidden="true" focusable="false"><rect x="0" y="6" width="2.6" height="4" rx=".7" fill="currentColor"/><rect x="4.4" y="4.3" width="2.6" height="5.7" rx=".7" fill="currentColor"/><rect x="8.8" y="2.4" width="2.6" height="7.6" rx=".7" fill="currentColor"/><rect x="13.2" y="0" width="2.6" height="10" rx=".7" fill="currentColor"/></svg>
-                    <svg viewBox="0 0 16 12" aria-hidden="true" focusable="false"><path d="M8 11 5.3 8a4 4 0 0 1 5.4 0L8 11Z" fill="currentColor"/><path d="M3.4 5.8a6.7 6.7 0 0 1 9.2 0M1.2 3.2a10.2 10.2 0 0 1 13.6 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-                    <svg viewBox="0 0 24 12" aria-hidden="true" focusable="false"><rect x="0.6" y="1.5" width="19" height="9" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.1" opacity=".4"/><rect x="2.3" y="3.2" width="14.6" height="5.6" rx="1.5" fill="currentColor"/><path d="M21.5 4.3v3.4c1-.3 1.5-1 1.5-1.7s-.5-1.4-1.5-1.7Z" fill="currentColor" opacity=".4"/></svg>
-                  </span>
-                </div>
-                <picture>
-                  <source type="image/webp" srcset="assets/img/app-screen-home.webp">
-                  <img src="assets/img/app-screen-home.jpg" width="780" height="1688"
-                       alt="굿빵 앱 첫 화면에서 전주·군산·정읍 베이커리 목록과 영업시간, 주소가 한눈에 보이는 모습" fetchpriority="high">
-                </picture>
-                <span class="device-home" aria-hidden="true"></span>
-              </div>
-            </figure>
-          </div>
-          <p class="gallery-note">굿빵 앱 실제 화면 · 베이커리 정보(첫 화면)</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== 2. 추천 베이커리 롤링 카드 ===== -->
-    <section class="rolling" id="bakery" aria-labelledby="rolling-title">
-      <div class="wrap">
-        <div class="rolling-head">
-          <div>
-            <p class="eyebrow">전북 추천 베이커리</p>
-            <h2 id="rolling-title">케이크를 고르기 전에,<br> 빵집부터 만나 보세요</h2>
-          </div>
-          <p class="rolling-lead">
-            전주·군산·정읍에서 직접 만난 빵집 14곳입니다. 앱에서 메뉴와 가격을 확인하고,
-            원하는 날짜에 매장 픽업으로 예약하세요.
-          </p>
-        </div>
-
-        <div class="rolling-frame" data-rolling role="group" aria-roledescription="캐러셀" aria-label="전북 추천 베이커리 카드">
-          <div class="rolling-viewport">
-            <ul class="rolling-track" role="list">
-              <li class="bcard">
-                <figure class="bcard-media">
-                  <picture>
-                    <source type="image/webp" srcset="assets/img/rolling/myeongjindang.webp">
-                    <img src="assets/img/rolling/myeongjindang.jpg" width="1200" height="900" loading="lazy"
-                         alt="샤인머스캣과 블루베리를 가득 올린 전주 명진당 베이커리의 생크림 케이크">
-                  </picture>
-                </figure>
-                <div class="bcard-body">
-                  <h3>전주 명진당 베이커리</h3>
-                  <p class="bcard-meta">전주 · 유럽월드마스터 명장</p>
-                  <p class="bcard-menu">샤인머스캣과 복숭아를 듬뿍 올린 생크림 케이크</p>
-                  <dl class="bcard-info">
-                    <div><dt>주소</dt><dd>전주시 완산구 평화로 137</dd></div>
-                    <div><dt>영업</dt><dd>08:00~22:00</dd></div>
-                    <div><dt>휴무</dt><dd>매주 월요일 휴무</dd></div>
-                    <div><dt>전화</dt><dd><a href="tel:063-229-6800">063)229-6800</a></dd></div>
-                    <div><dt>주차</dt><dd>건물 뒤에 가능</dd></div>
-                  </dl>
-                  <a class="bcard-link" href="https://goodbbang.glide.page/dl/97848f" target="_blank" rel="noopener noreferrer">
-                    굿빵 앱에서 보기
-                    <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M6 14 14 6M8 6h6v6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  </a>
-                </div>
-              </li>
-
-              <li class="bcard">
-                <figure class="bcard-media">
-                  <picture>
-                    <source type="image/webp" srcset="assets/img/rolling/cheonsa.webp">
-                    <img src="assets/img/rolling/cheonsa.jpg" width="1200" height="900" loading="lazy"
-                         alt="망고를 가득 올린 전주 천사의양식 베이커리의 생크림 케이크">
-                  </picture>
-                </figure>
-                <div class="bcard-body">
-                  <h3>전주 천사의양식 베이커리</h3>
-                  <p class="bcard-meta">전주 · 전북 제과·제빵 명인</p>
-                  <p class="bcard-menu">망고와 제철 과일을 올린 생크림 케이크</p>
-                  <dl class="bcard-info">
-                    <div><dt>주소</dt><dd>전주시 덕진구 진북동 1142-20</dd></div>
-                    <div><dt>영업</dt><dd>07:00~22:30</dd></div>
-                    <div><dt>휴무</dt><dd>첫째·셋째 월요일 휴무</dd></div>
-                    <div><dt>전화</dt><dd><a href="tel:063-275-0049">063)275-0049</a></dd></div>
-                    <div><dt>주차</dt><dd>가게 앞 가능</dd></div>
-                  </dl>
-                  <a class="bcard-link" href="https://goodbbang.glide.page/dl/97848f" target="_blank" rel="noopener noreferrer">
-                    굿빵 앱에서 보기
-                    <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M6 14 14 6M8 6h6v6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  </a>
-                </div>
-              </li>
-
-              <li class="bcard">
-                <figure class="bcard-media">
-                  <picture>
-                    <source type="image/webp" srcset="assets/img/rolling/hanibi.webp">
-                    <img src="assets/img/rolling/hanibi.jpg" width="1200" height="900" loading="lazy"
-                         alt="과일을 올린 전주 하니비 베이커리의 생크림 모듬 케이크">
-                  </picture>
-                </figure>
-                <div class="bcard-body">
-                  <h3>전주 하니비 베이커리</h3>
-                  <p class="bcard-meta">전주 · 제과기능장 · 제과명인</p>
-                  <p class="bcard-menu">생크림 모듬과 티라미수, 키리쉬 케이크</p>
-                  <dl class="bcard-info">
-                    <div><dt>주소</dt><dd>전주시 덕진구 정언신로 94</dd></div>
-                    <div><dt>영업</dt><dd>07:00~22:30</dd></div>
-                    <div><dt>휴무</dt><dd>휴무 없음</dd></div>
-                    <div><dt>전화</dt><dd><a href="tel:063-246-0044">063)246-0044</a></dd></div>
-                    <div><dt>주차</dt><dd>가게 앞 가능</dd></div>
-                  </dl>
-                  <a class="bcard-link" href="https://goodbbang.glide.page/dl/97848f" target="_blank" rel="noopener noreferrer">
-                    굿빵 앱에서 보기
-                    <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M6 14 14 6M8 6h6v6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  </a>
-                </div>
-              </li>
-
-              <li class="bcard">
-                <figure class="bcard-media">
-                  <picture>
-                    <source type="image/webp" srcset="assets/img/rolling/tiffany.webp">
-                    <img src="assets/img/rolling/tiffany.jpg" width="1200" height="900" loading="lazy"
-                         alt="과일을 가득 올린 전주 티파니 베이커리의 시루 케이크 세 개">
-                  </picture>
-                </figure>
-                <div class="bcard-body">
-                  <h3>전주 티파니 베이커리</h3>
-                  <p class="bcard-meta">전주 · 제과기능장</p>
-                  <p class="bcard-menu">복숭아와 무화과를 가득 올린 시루 케이크</p>
-                  <dl class="bcard-info">
-                    <div><dt>주소</dt><dd>전주시 완산구 태진로 24</dd></div>
-                    <div><dt>영업</dt><dd>10:00~21:00</dd></div>
-                    <div><dt>휴무</dt><dd>매주 일요일 휴무</dd></div>
-                    <div><dt>전화</dt><dd><a href="tel:063-223-3339">063)223-3339</a></dd></div>
-                    <div><dt>주차</dt><dd>가게 앞 가능</dd></div>
-                  </dl>
-                  <a class="bcard-link" href="https://goodbbang.glide.page/dl/97848f" target="_blank" rel="noopener noreferrer">
-                    굿빵 앱에서 보기
-                    <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M6 14 14 6M8 6h6v6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  </a>
-                </div>
-              </li>
-
-              <li class="bcard">
-                <figure class="bcard-media">
-                  <picture>
-                    <source type="image/webp" srcset="assets/img/rolling/songhyeonok.webp">
-                    <img src="assets/img/rolling/songhyeonok.jpg" width="1200" height="900" loading="lazy"
-                         alt="과일을 올린 전주 송현옥 베이커리의 생크림 케이크">
-                  </picture>
-                </figure>
-                <div class="bcard-body">
-                  <h3>전주 송현옥 베이커리</h3>
-                  <p class="bcard-meta">전주 · 제과기능장</p>
-                  <p class="bcard-menu">생크림·모듬·고구마 케이크</p>
-                  <dl class="bcard-info">
-                    <div><dt>주소</dt><dd>전주시 완산구 평화동 덕적골2길6</dd></div>
-                    <div><dt>영업</dt><dd>08:30~23:00</dd></div>
-                    <div><dt>휴무</dt><dd>매주 일요일 휴무</dd></div>
-                    <div><dt>전화</dt><dd><a href="tel:063-231-3949">063)231-3949</a></dd></div>
-                    <div><dt>주차</dt><dd>가게 앞 20분 주차 가능</dd></div>
-                  </dl>
-                  <a class="bcard-link" href="https://goodbbang.glide.page/dl/97848f" target="_blank" rel="noopener noreferrer">
-                    굿빵 앱에서 보기
-                    <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M6 14 14 6M8 6h6v6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  </a>
-                </div>
-              </li>
-
-              <li class="bcard">
-                <figure class="bcard-media">
-                  <picture>
-                    <source type="image/webp" srcset="assets/img/rolling/itsbread.webp">
-                    <img src="assets/img/rolling/itsbread.jpg" width="1200" height="900" loading="lazy"
-                         alt="블루베리를 가득 올린 전주 잇츠 브레드의 생크림 케이크">
-                  </picture>
-                </figure>
-                <div class="bcard-body">
-                  <h3>전주 잇츠 브레드</h3>
-                  <p class="bcard-meta">전주 · 전북 제과·제빵 명인</p>
-                  <p class="bcard-menu">블루베리와 망고 생크림 케이크</p>
-                  <dl class="bcard-info">
-                    <div><dt>주소</dt><dd>전주시 기린대로 693</dd></div>
-                    <div><dt>영업</dt><dd>08:00~22:30</dd></div>
-                    <div><dt>휴무</dt><dd>매주 월요일 휴무</dd></div>
-                    <div><dt>전화</dt><dd><a href="tel:063-211-6943">063)211-6943</a></dd></div>
-                    <div><dt>주차</dt><dd>주차 불가</dd></div>
-                  </dl>
-                  <a class="bcard-link" href="https://goodbbang.glide.page/dl/97848f" target="_blank" rel="noopener noreferrer">
-                    굿빵 앱에서 보기
-                    <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M6 14 14 6M8 6h6v6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  </a>
-                </div>
-              </li>
-
-              <li class="bcard">
-                <figure class="bcard-media">
-                  <picture>
-                    <source type="image/webp" srcset="assets/img/rolling/mozart.webp">
-                    <img src="assets/img/rolling/mozart.jpg" width="1200" height="900" loading="lazy"
-                         alt="과일을 올린 전주 모짜르트 제과점의 다쿠아즈 생크림 케이크">
-                  </picture>
-                </figure>
-                <div class="bcard-body">
-                  <h3>전주 모짜르트 제과점</h3>
-                  <p class="bcard-meta">전주 · 제과기능장 · 제과명인</p>
-                  <p class="bcard-menu">생크림 케이크와 다쿠아즈 생크림</p>
-                  <dl class="bcard-info">
-                    <div><dt>주소</dt><dd>전주시 완산구 효자동 636-1</dd></div>
-                    <div><dt>영업</dt><dd>08:00~22:30</dd></div>
-                    <div><dt>휴무</dt><dd>휴무 없음</dd></div>
-                    <div><dt>전화</dt><dd><a href="tel:010-3659-4928">010-3659-4928</a></dd></div>
-                    <div><dt>주차</dt><dd>가게 앞</dd></div>
-                  </dl>
-                  <a class="bcard-link" href="https://goodbbang.glide.page/dl/97848f" target="_blank" rel="noopener noreferrer">
-                    굿빵 앱에서 보기
-                    <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M6 14 14 6M8 6h6v6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  </a>
-                </div>
-              </li>
-
-              <li class="bcard">
-                <figure class="bcard-media">
-                  <picture>
-                    <source type="image/webp" srcset="assets/img/rolling/jeongcheol.webp">
-                    <img src="assets/img/rolling/jeongcheol.jpg" width="1200" height="900" loading="lazy"
-                         alt="딸기를 올린 전주 정철브레드의 초코렛 생크림 케이크">
-                  </picture>
-                </figure>
-                <div class="bcard-body">
-                  <h3>전주 정철브레드</h3>
-                  <p class="bcard-meta">전주 · 전북 제과·제빵 명인</p>
-                  <p class="bcard-menu">초코렛 생크림과 생크림 케이크</p>
-                  <dl class="bcard-info">
-                    <div><dt>주소</dt><dd>전주시 덕진구 거북바우3길 5</dd></div>
-                    <div><dt>영업</dt><dd>08:30~23:00</dd></div>
-                    <div><dt>휴무</dt><dd>매주 일요일 휴무</dd></div>
-                    <div><dt>전화</dt><dd><a href="tel:063-255-6306">063)255-6306</a></dd></div>
-                    <div><dt>주차</dt><dd>가게 앞</dd></div>
-                  </dl>
-                  <a class="bcard-link" href="https://goodbbang.glide.page/dl/97848f" target="_blank" rel="noopener noreferrer">
-                    굿빵 앱에서 보기
-                    <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M6 14 14 6M8 6h6v6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  </a>
-                </div>
-              </li>
-
-              <li class="bcard">
-                <figure class="bcard-media">
-                  <picture>
-                    <source type="image/webp" srcset="assets/img/rolling/wonbaekdang.webp">
-                    <img src="assets/img/rolling/wonbaekdang.jpg" width="1200" height="900" loading="lazy"
-                         alt="과일을 올린 전주 원백당의 순우유 생크림 케이크">
-                  </picture>
-                </figure>
-                <div class="bcard-body">
-                  <h3>전주 원백당</h3>
-                  <p class="bcard-meta">전주 · 아시아 베이커리명인</p>
-                  <p class="bcard-menu">순우유 생크림과 초코렛 기리쉬 케이크</p>
-                  <dl class="bcard-info">
-                    <div><dt>주소</dt><dd>전주시 완산구 서곡 1길 13-7</dd></div>
-                    <div><dt>영업</dt><dd>08:30~22:00</dd></div>
-                    <div><dt>휴무</dt><dd>첫째·셋째 일요일 휴무</dd></div>
-                    <div><dt>전화</dt><dd><a href="tel:063-274-0044">063)274-0044</a></dd></div>
-                    <div><dt>주차</dt><dd>가게 앞</dd></div>
-                  </dl>
-                  <a class="bcard-link" href="https://goodbbang.glide.page/dl/97848f" target="_blank" rel="noopener noreferrer">
-                    굿빵 앱에서 보기
-                    <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M6 14 14 6M8 6h6v6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  </a>
-                </div>
-              </li>
-
-              <li class="bcard">
-                <figure class="bcard-media">
-                  <picture>
-                    <source type="image/webp" srcset="assets/img/rolling/jungwoohyun.webp">
-                    <img src="assets/img/rolling/jungwoohyun.jpg" width="1200" height="900" loading="lazy"
-                         alt="은박 포장에 담긴 전주 이중현 제빵소의 선물용 호두과자">
-                  </picture>
-                </figure>
-                <div class="bcard-body">
-                  <h3>전주 이중현 제빵소</h3>
-                  <p class="bcard-meta">전주 · 제과기능장 · 제과명인</p>
-                  <p class="bcard-menu">전주식 선물용 호두과자</p>
-                  <dl class="bcard-info">
-                    <div><dt>주소</dt><dd>전주시 완산구 우전2길 35</dd></div>
-                    <div><dt>영업</dt><dd>08:00~22:30</dd></div>
-                    <div><dt>휴무</dt><dd>매주 일요일 휴무</dd></div>
-                    <div><dt>전화</dt><dd><a href="tel:010-7523-5054">010-7523-5054</a></dd></div>
-                    <div><dt>주차</dt><dd>가게 앞</dd></div>
-                  </dl>
-                  <a class="bcard-link" href="https://goodbbang.glide.page/dl/97848f" target="_blank" rel="noopener noreferrer">
-                    굿빵 앱에서 보기
-                    <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M6 14 14 6M8 6h6v6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  </a>
-                </div>
-              </li>
-
-              <li class="bcard">
-                <figure class="bcard-media">
-                  <picture>
-                    <source type="image/webp" srcset="assets/img/rolling/kimjingon.webp">
-                    <img src="assets/img/rolling/kimjingon.jpg" width="1200" height="900" loading="lazy"
-                         alt="딸기 생크림과 초코 케이크가 진열된 전주 김진곤 제빵소 매장">
-                  </picture>
-                </figure>
-                <div class="bcard-body">
-                  <h3>전주 김진곤 제빵소</h3>
-                  <p class="bcard-meta">전주 · 동네 빵집</p>
-                  <p class="bcard-menu">케이크는 2일 전까지 예약하고 매장에서 픽업</p>
-                  <dl class="bcard-info">
-                    <div><dt>주소</dt><dd>전주시 덕진구 기지로 86</dd></div>
-                    <div><dt>영업</dt><dd>08:00~21:00</dd></div>
-                    <div><dt>휴무</dt><dd>매주 화요일 휴무</dd></div>
-                    <div><dt>전화</dt><dd><a href="tel:063-222-5533">063)222-5533</a></dd></div>
-                    <div><dt>주차</dt><dd>건물 지하</dd></div>
-                  </dl>
-                  <a class="bcard-link" href="https://goodbbang.glide.page/dl/97848f" target="_blank" rel="noopener noreferrer">
-                    굿빵 앱에서 보기
-                    <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M6 14 14 6M8 6h6v6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  </a>
-                </div>
-              </li>
-
-              <li class="bcard">
-                <figure class="bcard-media">
-                  <picture>
-                    <source type="image/webp" srcset="assets/img/rolling/hongyun.webp">
-                    <img src="assets/img/rolling/hongyun.jpg" width="1200" height="900" loading="lazy"
-                         alt="복숭아를 가득 올린 군산 홍윤 베이커리의 복숭아 케이크">
-                  </picture>
-                </figure>
-                <div class="bcard-body">
-                  <h3>군산 홍윤 베이커리</h3>
-                  <p class="bcard-meta">군산 · 제과기능장 · 군산시 명장</p>
-                  <p class="bcard-menu">복숭아와 키리쉬, 두 가지 생크림 케이크</p>
-                  <dl class="bcard-info">
-                    <div><dt>주소</dt><dd>군산시 축동안길 40</dd></div>
-                    <div><dt>영업</dt><dd>09:00~22:00</dd></div>
-                    <div><dt>휴무</dt><dd>둘째·넷째 일요일 휴무</dd></div>
-                    <div><dt>전화</dt><dd><a href="tel:063-461-0445">063)461-0445</a></dd></div>
-                    <div><dt>주차</dt><dd>건물 뒤 골목길 가능</dd></div>
-                  </dl>
-                  <a class="bcard-link" href="https://goodbbang.glide.page/dl/97848f" target="_blank" rel="noopener noreferrer">
-                    굿빵 앱에서 보기
-                    <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M6 14 14 6M8 6h6v6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  </a>
-                </div>
-              </li>
-
-              <li class="bcard">
-                <figure class="bcard-media">
-                  <picture>
-                    <source type="image/webp" srcset="assets/img/rolling/baguette.webp">
-                    <img src="assets/img/rolling/baguette.jpg" width="1200" height="900" loading="lazy"
-                         alt="진열장에 놓인 군산 바게트 과자점의 생크림 케이크">
-                  </picture>
-                </figure>
-                <div class="bcard-body">
-                  <h3>군산 바게트 과자점</h3>
-                  <p class="bcard-meta">군산 · 제과기능장 · 군산시 명장</p>
-                  <p class="bcard-menu">순우유 생크림 케이크와 피스타치오 바게트</p>
-                  <dl class="bcard-info">
-                    <div><dt>주소</dt><dd>군산시 백릉로 46</dd></div>
-                    <div><dt>영업</dt><dd>08:00~22:00</dd></div>
-                    <div><dt>휴무</dt><dd>매주 화요일 휴무</dd></div>
-                    <div><dt>전화</dt><dd><a href="tel:063-445-7803">063)445-7803</a></dd></div>
-                    <div><dt>주차</dt><dd>건물 뒤 자체 주차장</dd></div>
-                  </dl>
-                  <a class="bcard-link" href="https://goodbbang.glide.page/dl/97848f" target="_blank" rel="noopener noreferrer">
-                    굿빵 앱에서 보기
-                    <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M6 14 14 6M8 6h6v6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  </a>
-                </div>
-              </li>
-
-              <li class="bcard">
-                <figure class="bcard-media">
-                  <picture>
-                    <source type="image/webp" srcset="assets/img/rolling/amiance.webp">
-                    <img src="assets/img/rolling/amiance.jpg" width="1200" height="900" loading="lazy"
-                         alt="과일을 올린 정읍 아미앙스 베이커리의 순우유 생크림 케이크">
-                  </picture>
-                </figure>
-                <div class="bcard-body">
-                  <h3>정읍 아미앙스 베이커리</h3>
-                  <p class="bcard-meta">정읍 · 전북 제과·제빵 명인</p>
-                  <p class="bcard-menu">순우유 생크림과 기리쉬 케이크</p>
-                  <dl class="bcard-info">
-                    <div><dt>주소</dt><dd>전북특별자치도 정읍시 중앙로 44</dd></div>
-                    <div><dt>영업</dt><dd>09:00~19:00</dd></div>
-                    <div><dt>휴무</dt><dd>매주 일요일·월요일 휴무</dd></div>
-                    <div><dt>전화</dt><dd><a href="tel:063-537-0484">063)537-0484</a></dd></div>
-                    <div><dt>주차</dt><dd>가게 뒤 무료주차장</dd></div>
-                  </dl>
-                  <a class="bcard-link" href="https://goodbbang.glide.page/dl/97848f" target="_blank" rel="noopener noreferrer">
-                    굿빵 앱에서 보기
-                    <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M6 14 14 6M8 6h6v6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  </a>
-                </div>
-              </li>
-            </ul>
-          </div>
-
-          <div class="rolling-foot">
-            <p class="rolling-count" aria-live="polite"><b>1</b> / <span>6</span></p>
-            <div class="rolling-dots" role="group" aria-label="베이커리 카드 위치"></div>
-            <div class="rolling-nav">
-              <button class="rolling-btn rolling-prev" type="button" aria-label="이전 베이커리">
-                <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M12.5 5 7 10l5.5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </button>
-              <button class="rolling-btn rolling-next" type="button" aria-label="다음 베이커리">
-                <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7.5 5 13 10l-5.5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </button>
+        <figure class="hero-art">
+          <div class="art-label" aria-hidden="true"><span class="micro">GOODBBANG APP</span><span class="art-rule"></span></div>
+          <div class="phone">
+            <div class="phone-glass">
+              <div class="statusbar" aria-hidden="true"><b>9:41</b><svg class="icon"><use href="#i-status"/></svg></div>
+              <picture data-fallback>
+                <source type="image/webp" srcset="assets/img/app-screen-home.webp">
+                <img src="assets/img/app-screen-home.jpg" alt="굿빵 앱에서 전북 베이커리를 둘러보는 홈 화면" width="540" height="960" fetchpriority="high">
+              </picture>
+              <div class="home-line" aria-hidden="true"></div>
             </div>
           </div>
-        </div>
-
-        <p class="rolling-note"><b>픽업 최소 2일 전 예약</b> · 결제는 매장에서 픽업할 때 진행됩니다</p>
-      </div>
-    </section>
-
-    <!-- ===== 3. 왜 굿빵 ===== -->
-    <section class="benefits" aria-labelledby="benefits-title">
-      <div class="wrap">
-        <div class="benefit-head">
-          <p class="eyebrow">왜 굿빵인가</p>
-          <h2 id="benefits-title">케이크를 고르는 일부터<br class="br-pc"> 픽업까지, 한 곳에서</h2>
-        </div>
-
-        <div class="benefit-grid">
-          <article class="benefit">
-            <span class="benefit-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-            </span>
-            <p class="benefit-kicker">매장 탐색</p>
-            <h3>가게 찾기부터 한눈에</h3>
-            <p>전주·군산 동네 빵집의 위치와 영업시간, 휴무일을 앱에서 확인합니다.</p>
-          </article>
-          <article class="benefit">
-            <span class="benefit-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M4 9.5h16M6.5 9.5v9M17.5 9.5v9M4 18.5h16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M6 9.5c0-2.9 2.7-5 6-5s6 2.1 6 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-            </span>
-            <p class="benefit-kicker">메뉴 확인</p>
-            <h3>실제 메뉴와 가격</h3>
-            <p>SNS에서 본 케이크, 앱에서 메뉴와 가격을 미리 확인합니다.</p>
-          </article>
-          <article class="benefit">
-            <span class="benefit-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.5 8V6.5a2.5 2.5 0 0 1 5 0V8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-            </span>
-            <p class="benefit-kicker">픽업 예약</p>
-            <h3>줄 서지 않고 픽업</h3>
-            <p>픽업 최소 2일 전에 예약하고, 결제는 매장에서 픽업할 때 진행합니다.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== 4. 소개 영상 ===== -->
-    <section class="video-section" id="video">
-      <div class="wrap wrap-narrow">
-        <div class="section-head">
-          <p class="eyebrow">소개 영상</p>
-          <h2>굿빵 30초 소개 영상</h2>
-          <p>동네 빵집을 찾아 케이크를 고르고, 픽업 예약까지. 30초로 먼저 만나 보세요.</p>
-        </div>
-
-        <figure class="video-shell">
-          <video controls playsinline preload="metadata"
-                 poster="assets/img/video-poster.jpg"
-                 width="1280" height="720"
-                 aria-label="굿빵 30초 소개 영상 (자막 포함)">
-            <source src="assets/video/goodbbang-promo-30s.mp4" type="video/mp4">
-            브라우저가 동영상을 지원하지 않습니다.
-            <a href="assets/video/goodbbang-promo-30s.mp4">영상 파일 내려받기</a>
-          </video>
-          <span class="video-tag" aria-hidden="true">30초 · 자막 포함</span>
-          <button class="video-play" type="button" aria-label="소개 영상 재생">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6.5 18 12l-9 5.5z" fill="currentColor"/></svg>
-          </button>
+          <figcaption class="art-caption"><span class="micro">케이크 예약 · 매장 픽업</span><span class="folio" aria-hidden="true">APP / 01</span></figcaption>
         </figure>
-        <p class="video-note">영상은 소리와 함께 재생됩니다. 화면의 재생 버튼을 눌러 주세요.</p>
       </div>
     </section>
 
-    <!-- ===== 5. 이용 방법 ===== -->
-    <section class="how" id="how">
+    <section class="metrics" aria-label="굿빵 한눈에 보기">
+      <dl class="wrap metric-grid">
+        <div><dt>20곳</dt><dd>전북 명인·장인 베이커리</dd></div>
+        <div><dt>20년</dt><dd>대표 제과·제빵 현장 경력</dd></div>
+        <div><dt>최소 2일 전</dt><dd>케이크 픽업 예약</dd></div>
+        <div><dt>매장 결제</dt><dd>픽업할 때 매장에서 직접 결제</dd></div>
+      </dl>
+    </section>
+
+    <section class="section" id="bakeries" aria-labelledby="bakery-title">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow">이용 방법</p>
-          <h2>가게 찾기부터 픽업까지, 네 단계</h2>
-          <p>굿빵 앱에서 실제로 이렇게 진행됩니다. 아래 화면은 군산 홍윤 베이커리 예약 화면을 캡처한 것입니다.</p>
+          <div><p class="eyebrow">BAKERY SELECTION</p><h2 id="bakery-title">추천 베이커리</h2></div>
+          <p>어떤 케이크를 고를지 고민이라면,<br>동네 장인의 대표 메뉴부터 살펴보세요.</p>
         </div>
-
-        <ol class="steps">
-          <li class="step">
-            <div class="phone"><img src="assets/img/app-01.jpg" width="922" height="2048" loading="lazy"
-                 alt="굿빵 앱에서 군산 홍윤 베이커리의 주소, 영업시간, 휴무일, 인증 정보를 확인하는 화면"></div>
-            <div class="step-body">
-              <span class="step-num">01</span>
-              <h3>가게 찾기</h3>
-              <p>동네 빵집의 위치와 영업시간, 휴무일을 확인하고 원하는 매장을 고릅니다.</p>
+        <div id="carousel" role="region" aria-roledescription="캐러셀" aria-label="추천 베이커리 매장">
+          <div class="roll-window">
+            <div class="card-track" id="card-track">
+              <article class="bakery" data-bakery="myeongjindang">
+                <img src="assets/img/rolling/myeongjindang.webp" width="800" height="600" loading="lazy" alt="전주 명진당 베이커리 대표 사진">
+                <div class="card-body">
+                  <p class="card-region">전주 · 유럽월드마스터 명장</p>
+                  <h3>전주 명진당 베이커리</h3>
+                  <p class="signature"><small>대표 메뉴</small>샤인머스캣과 복숭아를 듬뿍 올린 생크림 케이크</p>
+                  <dl class="store-data">
+                    <dt>주소</dt><dd>전주시 완산구 평화로 137</dd>
+                    <dt>영업</dt><dd>08:00~22:00</dd>
+                    <dt>휴무</dt><dd>매주 월요일 휴무</dd>
+                    <dt>전화</dt><dd><a href="tel:063-229-6800">063)229-6800</a></dd>
+                    <dt>주차</dt><dd>건물 뒤에 가능</dd>
+                  </dl>
+                  <a class="text-link" href="https://goodbbang.glide.page/dl/97848f" target="_blank" rel="noopener noreferrer">굿빵 앱에서 보기<span class="sr-only"> — 전주 명진당 베이커리, 새 창</span><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
+                </div>
+              </article>
+              <article class="bakery" data-bakery="cheonsa">
+                <img src="assets/img/rolling/cheonsa.webp" width="800" height="600" loading="lazy" alt="전주 천사의양식 베이커리 대표 사진">
+                <div class="card-body">
+                  <p class="card-region">전주 · 전북 제과·제빵 명인</p>
+                  <h3>전주 천사의양식 베이커리</h3>
+                  <p class="signature"><small>대표 메뉴</small>망고와 제철 과일을 올린 생크림 케이크</p>
+                  <dl class="store-data">
+                    <dt>주소</dt><dd>전주시 덕진구 진북동 1142-20</dd>
+                    <dt>영업</dt><dd>07:00~22:30</dd>
+                    <dt>휴무</dt><dd>첫째·셋째 월요일 휴무</dd>
+                    <dt>전화</dt><dd><a href="tel:063-275-0049">063)275-0049</a></dd>
+                    <dt>주차</dt><dd>가게 앞 가능</dd>
+                  </dl>
+                  <a class="text-link" href="https://goodbbang.glide.page/dl/97848f" target="_blank" rel="noopener noreferrer">굿빵 앱에서 보기<span class="sr-only"> — 전주 천사의양식 베이커리, 새 창</span><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
+                </div>
+              </article>
+              <article class="bakery" data-bakery="hanibi">
+                <img src="assets/img/rolling/hanibi.webp" width="800" height="600" loading="lazy" alt="전주 하니비 베이커리 대표 사진">
+                <div class="card-body">
+                  <p class="card-region">전주 · 제과기능장 · 제과명인</p>
+                  <h3>전주 하니비 베이커리</h3>
+                  <p class="signature"><small>대표 메뉴</small>생크림 모듬과 티라미수, 키리쉬 케이크</p>
+                  <dl class="store-data">
+                    <dt>주소</dt><dd>전주시 덕진구 정언신로 94</dd>
+                    <dt>영업</dt><dd>07:00~22:30</dd>
+                    <dt>휴무</dt><dd>휴무 없음</dd>
+                    <dt>전화</dt><dd><a href="tel:063-246-0044">063)246-0044</a></dd>
+                    <dt>주차</dt><dd>가게 앞 가능</dd>
+                  </dl>
+                  <a class="text-link" href="https://goodbbang.glide.page/dl/97848f" target="_blank" rel="noopener noreferrer">굿빵 앱에서 보기<span class="sr-only"> — 전주 하니비 베이커리, 새 창</span><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
+                </div>
+              </article>
+              <article class="bakery" data-bakery="tiffany">
+                <img src="assets/img/rolling/tiffany.webp" width="800" height="600" loading="lazy" alt="과일을 가득 올린 전주 티파니 베이커리의 시루 케이크 세 개">
+                <div class="card-body">
+                  <p class="card-region">전주 · 제과기능장</p>
+                  <h3>전주 티파니 베이커리</h3>
+                  <p class="signature"><small>대표 메뉴</small>복숭아와 무화과를 가득 올린 시루 케이크</p>
+                  <dl class="store-data">
+                    <dt>주소</dt><dd>전주시 완산구 태진로 24</dd>
+                    <dt>영업</dt><dd>10:00~21:00</dd>
+                    <dt>휴무</dt><dd>매주 일요일 휴무</dd>
+                    <dt>전화</dt><dd><a href="tel:063-223-3339">063)223-3339</a></dd>
+                    <dt>주차</dt><dd>가게 앞 가능</dd>
+                  </dl>
+                  <a class="text-link" href="https://goodbbang.glide.page/dl/97848f" target="_blank" rel="noopener noreferrer">굿빵 앱에서 보기<span class="sr-only"> — 전주 티파니 베이커리, 새 창</span><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
+                </div>
+              </article>
+              <article class="bakery" data-bakery="songhyeonok">
+                <img src="assets/img/rolling/songhyeonok.webp" width="800" height="600" loading="lazy" alt="과일을 올린 전주 송현옥 베이커리의 생크림 케이크">
+                <div class="card-body">
+                  <p class="card-region">전주 · 제과기능장</p>
+                  <h3>전주 송현옥 베이커리</h3>
+                  <p class="signature"><small>대표 메뉴</small>생크림·모듬·고구마 케이크</p>
+                  <dl class="store-data">
+                    <dt>주소</dt><dd>전주시 완산구 평화동 덕적골2길6</dd>
+                    <dt>영업</dt><dd>08:30~23:00</dd>
+                    <dt>휴무</dt><dd>매주 일요일 휴무</dd>
+                    <dt>전화</dt><dd><a href="tel:063-231-3949">063)231-3949</a></dd>
+                    <dt>주차</dt><dd>가게 앞 20분 주차 가능</dd>
+                  </dl>
+                  <a class="text-link" href="https://goodbbang.glide.page/dl/97848f" target="_blank" rel="noopener noreferrer">굿빵 앱에서 보기<span class="sr-only"> — 전주 송현옥 베이커리, 새 창</span><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
+                </div>
+              </article>
+              <article class="bakery" data-bakery="itsbread">
+                <img src="assets/img/rolling/itsbread.webp" width="800" height="600" loading="lazy" alt="블루베리를 가득 올린 전주 잇츠 브레드의 생크림 케이크">
+                <div class="card-body">
+                  <p class="card-region">전주 · 전북 제과·제빵 명인</p>
+                  <h3>전주 잇츠 브레드</h3>
+                  <p class="signature"><small>대표 메뉴</small>블루베리와 망고 생크림 케이크</p>
+                  <dl class="store-data">
+                    <dt>주소</dt><dd>전주시 기린대로 693</dd>
+                    <dt>영업</dt><dd>08:00~22:30</dd>
+                    <dt>휴무</dt><dd>매주 월요일 휴무</dd>
+                    <dt>전화</dt><dd><a href="tel:063-211-6943">063)211-6943</a></dd>
+                    <dt>주차</dt><dd>주차 불가</dd>
+                  </dl>
+                  <a class="text-link" href="https://goodbbang.glide.page/dl/97848f" target="_blank" rel="noopener noreferrer">굿빵 앱에서 보기<span class="sr-only"> — 전주 잇츠 브레드, 새 창</span><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
+                </div>
+              </article>
+              <article class="bakery" data-bakery="mozart">
+                <img src="assets/img/rolling/mozart.webp" width="800" height="600" loading="lazy" alt="과일을 올린 전주 모짜르트 제과점의 다쿠아즈 생크림 케이크">
+                <div class="card-body">
+                  <p class="card-region">전주 · 제과기능장 · 제과명인</p>
+                  <h3>전주 모짜르트 제과점</h3>
+                  <p class="signature"><small>대표 메뉴</small>생크림 케이크와 다쿠아즈 생크림</p>
+                  <dl class="store-data">
+                    <dt>주소</dt><dd>전주시 완산구 효자동 636-1</dd>
+                    <dt>영업</dt><dd>08:00~22:30</dd>
+                    <dt>휴무</dt><dd>휴무 없음</dd>
+                    <dt>전화</dt><dd><a href="tel:010-3659-4928">010-3659-4928</a></dd>
+                    <dt>주차</dt><dd>가게 앞</dd>
+                  </dl>
+                  <a class="text-link" href="https://goodbbang.glide.page/dl/97848f" target="_blank" rel="noopener noreferrer">굿빵 앱에서 보기<span class="sr-only"> — 전주 모짜르트 제과점, 새 창</span><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
+                </div>
+              </article>
+              <article class="bakery" data-bakery="jeongcheol">
+                <img src="assets/img/rolling/jeongcheol.webp" width="800" height="600" loading="lazy" alt="딸기를 올린 전주 정철브레드의 초코렛 생크림 케이크">
+                <div class="card-body">
+                  <p class="card-region">전주 · 전북 제과·제빵 명인</p>
+                  <h3>전주 정철브레드</h3>
+                  <p class="signature"><small>대표 메뉴</small>초코렛 생크림과 생크림 케이크</p>
+                  <dl class="store-data">
+                    <dt>주소</dt><dd>전주시 덕진구 거북바우3길 5</dd>
+                    <dt>영업</dt><dd>08:30~23:00</dd>
+                    <dt>휴무</dt><dd>매주 일요일 휴무</dd>
+                    <dt>전화</dt><dd><a href="tel:063-255-6306">063)255-6306</a></dd>
+                    <dt>주차</dt><dd>가게 앞</dd>
+                  </dl>
+                  <a class="text-link" href="https://goodbbang.glide.page/dl/97848f" target="_blank" rel="noopener noreferrer">굿빵 앱에서 보기<span class="sr-only"> — 전주 정철브레드, 새 창</span><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
+                </div>
+              </article>
+              <article class="bakery" data-bakery="wonbaekdang">
+                <img src="assets/img/rolling/wonbaekdang.webp" width="800" height="600" loading="lazy" alt="과일을 올린 전주 원백당의 순우유 생크림 케이크">
+                <div class="card-body">
+                  <p class="card-region">전주 · 아시아 베이커리명인</p>
+                  <h3>전주 원백당</h3>
+                  <p class="signature"><small>대표 메뉴</small>순우유 생크림과 초코렛 기리쉬 케이크</p>
+                  <dl class="store-data">
+                    <dt>주소</dt><dd>전주시 완산구 서곡 1길 13-7</dd>
+                    <dt>영업</dt><dd>08:30~22:00</dd>
+                    <dt>휴무</dt><dd>첫째·셋째 일요일 휴무</dd>
+                    <dt>전화</dt><dd><a href="tel:063-274-0044">063)274-0044</a></dd>
+                    <dt>주차</dt><dd>가게 앞</dd>
+                  </dl>
+                  <a class="text-link" href="https://goodbbang.glide.page/dl/97848f" target="_blank" rel="noopener noreferrer">굿빵 앱에서 보기<span class="sr-only"> — 전주 원백당, 새 창</span><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
+                </div>
+              </article>
+              <article class="bakery" data-bakery="jungwoohyun">
+                <img src="assets/img/rolling/jungwoohyun.webp" width="800" height="600" loading="lazy" alt="은박 포장에 담긴 전주 이중현 제빵소의 선물용 호두과자">
+                <div class="card-body">
+                  <p class="card-region">전주 · 제과기능장 · 제과명인</p>
+                  <h3>전주 이중현 제빵소</h3>
+                  <p class="signature"><small>대표 메뉴</small>전주식 선물용 호두과자</p>
+                  <dl class="store-data">
+                    <dt>주소</dt><dd>전주시 완산구 우전2길 35</dd>
+                    <dt>영업</dt><dd>08:00~22:30</dd>
+                    <dt>휴무</dt><dd>매주 일요일 휴무</dd>
+                    <dt>전화</dt><dd><a href="tel:010-7523-5054">010-7523-5054</a></dd>
+                    <dt>주차</dt><dd>가게 앞</dd>
+                  </dl>
+                  <a class="text-link" href="https://goodbbang.glide.page/dl/97848f" target="_blank" rel="noopener noreferrer">굿빵 앱에서 보기<span class="sr-only"> — 전주 이중현 제빵소, 새 창</span><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
+                </div>
+              </article>
+              <article class="bakery" data-bakery="kimjingon">
+                <img src="assets/img/rolling/kimjingon.webp" width="800" height="600" loading="lazy" alt="딸기 생크림과 초코 케이크가 진열된 전주 김진곤 제빵소 매장">
+                <div class="card-body">
+                  <p class="card-region">전주 · 동네 빵집</p>
+                  <h3>전주 김진곤 제빵소</h3>
+                  <p class="signature"><small>대표 메뉴</small>케이크는 2일 전까지 예약하고 매장에서 픽업</p>
+                  <dl class="store-data">
+                    <dt>주소</dt><dd>전주시 덕진구 기지로 86</dd>
+                    <dt>영업</dt><dd>08:00~21:00</dd>
+                    <dt>휴무</dt><dd>매주 화요일 휴무</dd>
+                    <dt>전화</dt><dd><a href="tel:063-222-5533">063)222-5533</a></dd>
+                    <dt>주차</dt><dd>건물 지하</dd>
+                  </dl>
+                  <a class="text-link" href="https://goodbbang.glide.page/dl/97848f" target="_blank" rel="noopener noreferrer">굿빵 앱에서 보기<span class="sr-only"> — 전주 김진곤 제빵소, 새 창</span><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
+                </div>
+              </article>
+              <article class="bakery" data-bakery="hongyun">
+                <img src="assets/img/rolling/hongyun.webp" width="800" height="600" loading="lazy" alt="복숭아를 가득 올린 군산 홍윤 베이커리의 복숭아 케이크">
+                <div class="card-body">
+                  <p class="card-region">군산 · 제과기능장 · 군산시 명장</p>
+                  <h3>군산 홍윤 베이커리</h3>
+                  <p class="signature"><small>대표 메뉴</small>복숭아와 키리쉬, 두 가지 생크림 케이크</p>
+                  <dl class="store-data">
+                    <dt>주소</dt><dd>군산시 축동안길 40</dd>
+                    <dt>영업</dt><dd>09:00~22:00</dd>
+                    <dt>휴무</dt><dd>둘째·넷째 일요일 휴무</dd>
+                    <dt>전화</dt><dd><a href="tel:063-461-0445">063)461-0445</a></dd>
+                    <dt>주차</dt><dd>건물 뒤 골목길 가능</dd>
+                  </dl>
+                  <a class="text-link" href="https://goodbbang.glide.page/dl/97848f" target="_blank" rel="noopener noreferrer">굿빵 앱에서 보기<span class="sr-only"> — 군산 홍윤 베이커리, 새 창</span><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
+                </div>
+              </article>
+              <article class="bakery" data-bakery="baguette">
+                <img src="assets/img/rolling/baguette.webp" width="800" height="600" loading="lazy" alt="진열장에 놓인 군산 바게트 과자점의 생크림 케이크">
+                <div class="card-body">
+                  <p class="card-region">군산 · 제과기능장 · 군산시 명장</p>
+                  <h3>군산 바게트 과자점</h3>
+                  <p class="signature"><small>대표 메뉴</small>순우유 생크림 케이크와 피스타치오 바게트</p>
+                  <dl class="store-data">
+                    <dt>주소</dt><dd>군산시 백릉로 46</dd>
+                    <dt>영업</dt><dd>08:00~22:00</dd>
+                    <dt>휴무</dt><dd>매주 화요일 휴무</dd>
+                    <dt>전화</dt><dd><a href="tel:063-445-7803">063)445-7803</a></dd>
+                    <dt>주차</dt><dd>건물 뒤 자체 주차장</dd>
+                  </dl>
+                  <a class="text-link" href="https://goodbbang.glide.page/dl/97848f" target="_blank" rel="noopener noreferrer">굿빵 앱에서 보기<span class="sr-only"> — 군산 바게트 과자점, 새 창</span><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
+                </div>
+              </article>
+              <article class="bakery" data-bakery="amiance">
+                <img src="assets/img/rolling/amiance.webp" width="800" height="600" loading="lazy" alt="과일을 올린 정읍 아미앙스 베이커리의 순우유 생크림 케이크">
+                <div class="card-body">
+                  <p class="card-region">정읍 · 전북 제과·제빵 명인</p>
+                  <h3>정읍 아미앙스 베이커리</h3>
+                  <p class="signature"><small>대표 메뉴</small>순우유 생크림과 기리쉬 케이크</p>
+                  <dl class="store-data">
+                    <dt>주소</dt><dd>전북특별자치도 정읍시 중앙로 44</dd>
+                    <dt>영업</dt><dd>09:00~19:00</dd>
+                    <dt>휴무</dt><dd>매주 일요일·월요일 휴무</dd>
+                    <dt>전화</dt><dd><a href="tel:063-537-0484">063)537-0484</a></dd>
+                    <dt>주차</dt><dd>가게 뒤 무료주차장</dd>
+                  </dl>
+                  <a class="text-link" href="https://goodbbang.glide.page/dl/97848f" target="_blank" rel="noopener noreferrer">굿빵 앱에서 보기<span class="sr-only"> — 정읍 아미앙스 베이커리, 새 창</span><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
+                </div>
+              </article>
             </div>
+          </div>
+          <div class="roll-controls" hidden>
+            <div class="roll-status">
+              <span class="counter" aria-hidden="true"><b id="slide-current">01</b> / <span id="slide-total">03</span></span>
+              <div class="dots" role="group" aria-label="첫 번째로 표시할 매장 선택"></div>
+            </div>
+            <div class="roll-buttons">
+              <button type="button" class="icon-btn" id="slide-prev" aria-label="이전 매장" aria-controls="card-track"><svg class="icon" aria-hidden="true"><use href="#i-prev"/></svg></button>
+              <button type="button" class="icon-btn" id="slide-motion" aria-label="자동 전환 정지" aria-controls="card-track"><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg></button>
+              <button type="button" class="icon-btn" id="slide-next" aria-label="다음 매장" aria-controls="card-track"><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></button>
+            </div>
+          </div>
+          <p class="sr-only" id="slide-announcement" role="status" aria-atomic="true"></p>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section ruled" id="all-bakeries" aria-labelledby="all-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="eyebrow">ALL BAKERIES</p><h2 id="all-title">전북 베이커리 20곳</h2></div>
+          <p>굿빵이 전북 4개 시군에서 직접 찾아가 기록한 동네 빵집입니다.<br>이 중 11곳은 굿빵 앱에서 케이크를 예약할 수 있습니다.</p>
+        </div>
+        <div class="region-filter" role="group" aria-label="지역으로 보기">
+          <button type="button" class="chip is-active" data-region="all" aria-pressed="true">전체 <span>20</span></button><button type="button" class="chip" data-region="전주" aria-pressed="false">전주 <span>11</span></button><button type="button" class="chip" data-region="군산" aria-pressed="false">군산 <span>5</span></button><button type="button" class="chip" data-region="익산" aria-pressed="false">익산 <span>2</span></button><button type="button" class="chip" data-region="정읍" aria-pressed="false">정읍 <span>2</span></button>
+        </div>
+        <p class="filter-status" id="filter-status" role="status" aria-live="polite">전체 20곳을 보고 있습니다.</p>
+        <ul class="store-grid" id="store-grid">
+      <li class="store-card" data-region="전주">
+        <figure class="store-photo"><img src="assets/img/bakeries/jungwoohyun.jpg" width="907" height="1613" loading="lazy" alt="이중현제빵소 매장 모습"></figure>
+        <div class="store-body">
+          <p class="store-meta"><span class="region">전주</span><span class="badge-app">앱 예약</span></p>
+          <h3>이중현제빵소</h3>
+          <p class="store-addr">전주시 완산구 우전2길 35</p>
+          <dl class="store-facts">
+            <div><dt>영업</dt><dd>08:00~20:00</dd></div>
+            <div><dt>휴무</dt><dd>매주 일요일</dd></div>
+            <div><dt>주차</dt><dd>가능</dd></div>
+            <div><dt>빵 나오는 시간</dt><dd>08:00</dd></div>
+          </dl>
+          <p class="store-tel"><a href="tel:0632365054">063)236-5054</a></p>
+          <a class="store-link" href="https://goodbbang.glide.page/dl/97848f" target="_blank" rel="noopener noreferrer">앱에서 케이크 보기<span class="sr-only"> — 이중현제빵소 (새 창)</span><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
+        </div>
+      </li>
+      <li class="store-card" data-region="전주">
+        <figure class="store-photo"><img src="assets/img/bakeries/hanibi.jpg" width="907" height="1613" loading="lazy" alt="허니비 베이커리 본점 매장 모습"></figure>
+        <div class="store-body">
+          <p class="store-meta"><span class="region">전주</span><span class="badge-app">앱 예약</span></p>
+          <h3>허니비 베이커리 본점</h3>
+          <p class="store-addr">전주시 덕진구 정언신로 94</p>
+          <dl class="store-facts">
+            <div><dt>영업</dt><dd>07:00~22:30</dd></div>
+            <div><dt>휴무</dt><dd>휴무 없음</dd></div>
+            <div><dt>주차</dt><dd>가능</dd></div>
+            <div><dt>빵 나오는 시간</dt><dd>08:00</dd></div>
+          </dl>
+          <p class="store-tel"><a href="tel:0632460044">063)246-0044</a></p>
+          <a class="store-link" href="https://goodbbang.glide.page/dl/97848f" target="_blank" rel="noopener noreferrer">앱에서 케이크 보기<span class="sr-only"> — 허니비 베이커리 본점 (새 창)</span><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
+        </div>
+      </li>
+      <li class="store-card" data-region="군산">
+        <figure class="store-photo"><img src="assets/img/bakeries/yeongguk.jpg" width="907" height="1613" loading="lazy" alt="군산 영국빵집 매장 모습"></figure>
+        <div class="store-body">
+          <p class="store-meta"><span class="region">군산</span></p>
+          <h3>군산 영국빵집</h3>
+          <p class="store-addr">군산시 대학로 114-1</p>
+          <dl class="store-facts">
+            <div><dt>영업</dt><dd>08:00~21:00</dd></div>
+            <div><dt>휴무</dt><dd>휴무 없음</dd></div>
+            <div><dt>주차</dt><dd>불가</dd></div>
+            <div><dt>빵 나오는 시간</dt><dd>08:00</dd></div>
+          </dl>
+          <p class="store-tel"><a href="tel:0634663477">063)466-3477</a></p>
+          
+        </div>
+      </li>
+      <li class="store-card" data-region="전주">
+        <figure class="store-photo"><img src="assets/img/bakeries/mozart.jpg" width="907" height="1613" loading="lazy" alt="모짜르트 제과점 매장 모습"></figure>
+        <div class="store-body">
+          <p class="store-meta"><span class="region">전주</span><span class="badge-app">앱 예약</span></p>
+          <h3>모짜르트 제과점</h3>
+          <p class="store-addr">전주시 완산구 효자동 636-1</p>
+          <dl class="store-facts">
+            <div><dt>영업</dt><dd>07:30~22:00</dd></div>
+            <div><dt>휴무</dt><dd>휴무 없음</dd></div>
+            <div><dt>주차</dt><dd>가능</dd></div>
+            <div><dt>빵 나오는 시간</dt><dd>08:00</dd></div>
+          </dl>
+          <p class="store-tel"><a href="tel:0632234928">063)223-4928</a></p>
+          <a class="store-link" href="https://goodbbang.glide.page/dl/97848f" target="_blank" rel="noopener noreferrer">앱에서 케이크 보기<span class="sr-only"> — 모짜르트 제과점 (새 창)</span><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
+        </div>
+      </li>
+      <li class="store-card" data-region="군산">
+        <figure class="store-photo"><img src="assets/img/bakeries/bakerlee.jpg" width="907" height="1613" loading="lazy" alt="베이커 리 매장 모습"></figure>
+        <div class="store-body">
+          <p class="store-meta"><span class="region">군산</span></p>
+          <h3>베이커 리</h3>
+          <p class="store-addr">군산시 나운로 40</p>
+          <dl class="store-facts">
+            <div><dt>영업</dt><dd>09:00~22:00</dd></div>
+            <div><dt>휴무</dt><dd>매주 월요일</dd></div>
+            <div><dt>주차</dt><dd>가능</dd></div>
+            <div><dt>빵 나오는 시간</dt><dd>08:00</dd></div>
+          </dl>
+          <p class="store-tel"><a href="tel:0634680444">063)468-0444</a></p>
+          
+        </div>
+      </li>
+      <li class="store-card" data-region="전주">
+        <figure class="store-photo"><img src="assets/img/bakeries/cheonsa.jpg" width="907" height="1613" loading="lazy" alt="천사의양식 매장 모습"></figure>
+        <div class="store-body">
+          <p class="store-meta"><span class="region">전주</span><span class="badge-app">앱 예약</span></p>
+          <h3>천사의양식</h3>
+          <p class="store-addr">전주시 덕진구 진북동 1142-20</p>
+          <dl class="store-facts">
+            <div><dt>영업</dt><dd>07:00~22:30</dd></div>
+            <div><dt>휴무</dt><dd>첫째·셋째 월요일</dd></div>
+            <div><dt>주차</dt><dd>가능</dd></div>
+            <div><dt>빵 나오는 시간</dt><dd>07:00</dd></div>
+          </dl>
+          <p class="store-tel"><a href="tel:0632750049">063)275-0049</a></p>
+          <a class="store-link" href="https://goodbbang.glide.page/dl/97848f" target="_blank" rel="noopener noreferrer">앱에서 케이크 보기<span class="sr-only"> — 천사의양식 (새 창)</span><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
+        </div>
+      </li>
+      <li class="store-card" data-region="전주">
+        <figure class="store-photo"><img src="assets/img/bakeries/gungjeonbyeong.jpg" width="907" height="1613" loading="lazy" alt="궁의전병 매장 모습"></figure>
+        <div class="store-body">
+          <p class="store-meta"><span class="region">전주</span></p>
+          <h3>궁의전병</h3>
+          <p class="store-addr">전주시 덕진구 금암동 팔달로 383</p>
+          <dl class="store-facts">
+            <div><dt>영업</dt><dd>08:00~21:00</dd></div>
+            <div><dt>휴무</dt><dd>매주 일요일</dd></div>
+            <div><dt>주차</dt><dd>가능</dd></div>
+            <div><dt>빵 나오는 시간</dt><dd>09:30</dd></div>
+          </dl>
+          <p class="store-tel"><a href="tel:01057553966">010-5755-3966</a></p>
+          
+        </div>
+      </li>
+      <li class="store-card" data-region="전주">
+        <figure class="store-photo"><img src="assets/img/bakeries/myeongjindang.jpg" width="907" height="1613" loading="lazy" alt="전주 명진당 매장 모습"></figure>
+        <div class="store-body">
+          <p class="store-meta"><span class="region">전주</span><span class="badge-app">앱 예약</span></p>
+          <h3>전주 명진당</h3>
+          <p class="store-addr">전주시 완산구 평화로 137</p>
+          <dl class="store-facts">
+            <div><dt>영업</dt><dd>08:00~22:00</dd></div>
+            <div><dt>휴무</dt><dd>매주 월요일</dd></div>
+            <div><dt>주차</dt><dd>가능</dd></div>
+            <div><dt>빵 나오는 시간</dt><dd>08:00</dd></div>
+          </dl>
+          <p class="store-tel"><a href="tel:0632296800">063)229-6800</a></p>
+          <a class="store-link" href="https://goodbbang.glide.page/dl/97848f" target="_blank" rel="noopener noreferrer">앱에서 케이크 보기<span class="sr-only"> — 전주 명진당 (새 창)</span><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
+        </div>
+      </li>
+      <li class="store-card" data-region="전주">
+        <figure class="store-photo"><img src="assets/img/bakeries/neipclover.jpg" width="907" height="1613" loading="lazy" alt="네잎클로버 카페 매장 모습"></figure>
+        <div class="store-body">
+          <p class="store-meta"><span class="region">전주</span></p>
+          <h3>네잎클로버 카페</h3>
+          <p class="store-addr">전주시 완산구 홍산북로 23-3</p>
+          <dl class="store-facts">
+            <div><dt>영업</dt><dd>10:00~22:00</dd></div>
+            <div><dt>휴무</dt><dd>휴무 없음</dd></div>
+            <div><dt>주차</dt><dd>가능</dd></div>
+            <div><dt>빵 나오는 시간</dt><dd>07:00</dd></div>
+          </dl>
+          <p class="store-tel"><a href="tel:0632214120">063)221-4120</a></p>
+          
+        </div>
+      </li>
+      <li class="store-card" data-region="전주">
+        <figure class="store-photo"><img src="assets/img/bakeries/kimjingon.jpg" width="907" height="1613" loading="lazy" alt="김진곤 제빵소 매장 모습"></figure>
+        <div class="store-body">
+          <p class="store-meta"><span class="region">전주</span><span class="badge-app">앱 예약</span></p>
+          <h3>김진곤 제빵소</h3>
+          <p class="store-addr">전주시 덕진구 기지로 86</p>
+          <dl class="store-facts">
+            <div><dt>영업</dt><dd>08:00~21:00</dd></div>
+            <div><dt>휴무</dt><dd>매주 화요일</dd></div>
+            <div><dt>주차</dt><dd>가능</dd></div>
+            <div><dt>빵 나오는 시간</dt><dd>09:00</dd></div>
+          </dl>
+          <p class="store-tel"><a href="tel:0632225553">063)222-5553</a></p>
+          <a class="store-link" href="https://goodbbang.glide.page/dl/97848f" target="_blank" rel="noopener noreferrer">앱에서 케이크 보기<span class="sr-only"> — 김진곤 제빵소 (새 창)</span><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
+        </div>
+      </li>
+      <li class="store-card" data-region="전주">
+        <figure class="store-photo"><img src="assets/img/bakeries/wonbaekdang.jpg" width="907" height="1613" loading="lazy" alt="원백당 베이커리 매장 모습"></figure>
+        <div class="store-body">
+          <p class="store-meta"><span class="region">전주</span><span class="badge-app">앱 예약</span></p>
+          <h3>원백당 베이커리</h3>
+          <p class="store-addr">전주시 완산구 서곡1길 13-7</p>
+          <dl class="store-facts">
+            <div><dt>영업</dt><dd>08:30~22:00</dd></div>
+            <div><dt>휴무</dt><dd>첫째·셋째 일요일</dd></div>
+            <div><dt>주차</dt><dd>가능</dd></div>
+            <div><dt>빵 나오는 시간</dt><dd>08:30</dd></div>
+          </dl>
+          <p class="store-tel"><a href="tel:0632740044">063)274-0044</a></p>
+          <a class="store-link" href="https://goodbbang.glide.page/dl/97848f" target="_blank" rel="noopener noreferrer">앱에서 케이크 보기<span class="sr-only"> — 원백당 베이커리 (새 창)</span><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
+        </div>
+      </li>
+      <li class="store-card" data-region="군산">
+        <figure class="store-photo"><img src="assets/img/bakeries/hongyun.jpg" width="907" height="1613" loading="lazy" alt="홍윤베이커리 매장 모습"></figure>
+        <div class="store-body">
+          <p class="store-meta"><span class="region">군산</span><span class="badge-app">앱 예약</span></p>
+          <h3>홍윤베이커리</h3>
+          <p class="store-addr">군산시 축동안길 40</p>
+          <dl class="store-facts">
+            <div><dt>영업</dt><dd>09:00~22:00</dd></div>
+            <div><dt>휴무</dt><dd>둘째·넷째 일요일</dd></div>
+            <div><dt>주차</dt><dd>가능</dd></div>
+            <div><dt>빵 나오는 시간</dt><dd>09:00</dd></div>
+          </dl>
+          <p class="store-tel"><a href="tel:0634610445">063)461-0445</a></p>
+          <a class="store-link" href="https://goodbbang.glide.page/dl/97848f" target="_blank" rel="noopener noreferrer">앱에서 케이크 보기<span class="sr-only"> — 홍윤베이커리 (새 창)</span><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
+        </div>
+      </li>
+      <li class="store-card" data-region="군산">
+        <figure class="store-photo"><img src="assets/img/bakeries/baguette.jpg" width="907" height="1613" loading="lazy" alt="바게뜨 베이커리 매장 모습"></figure>
+        <div class="store-body">
+          <p class="store-meta"><span class="region">군산</span><span class="badge-app">앱 예약</span></p>
+          <h3>바게뜨 베이커리</h3>
+          <p class="store-addr">군산시 백릉로 46</p>
+          <dl class="store-facts">
+            <div><dt>영업</dt><dd>08:00~22:00</dd></div>
+            <div><dt>휴무</dt><dd>매주 화요일</dd></div>
+            <div><dt>주차</dt><dd>가능</dd></div>
+            <div><dt>빵 나오는 시간</dt><dd>09:00</dd></div>
+          </dl>
+          <p class="store-tel"><a href="tel:0634457803">063)445-7803</a></p>
+          <a class="store-link" href="https://goodbbang.glide.page/dl/97848f" target="_blank" rel="noopener noreferrer">앱에서 케이크 보기<span class="sr-only"> — 바게뜨 베이커리 (새 창)</span><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
+        </div>
+      </li>
+      <li class="store-card" data-region="전주">
+        <figure class="store-photo"><img src="assets/img/bakeries/yeongtak.jpg" width="907" height="1613" loading="lazy" alt="영탁 제빵소 매장 모습"></figure>
+        <div class="store-body">
+          <p class="store-meta"><span class="region">전주</span></p>
+          <h3>영탁 제빵소</h3>
+          <p class="store-addr">전주시 완산구 따박골로 12</p>
+          <dl class="store-facts">
+            <div><dt>영업</dt><dd>08:00~21:00</dd></div>
+            <div><dt>휴무</dt><dd>매주 일요일</dd></div>
+            <div><dt>주차</dt><dd>가능</dd></div>
+            <div><dt>빵 나오는 시간</dt><dd>08:00</dd></div>
+          </dl>
+          <p class="store-tel"><a href="tel:0632211350">063)221-1350</a></p>
+          
+        </div>
+      </li>
+      <li class="store-card" data-region="군산">
+        <figure class="store-photo"><img src="assets/img/bakeries/neurimbo.jpg" width="907" height="1613" loading="lazy" alt="느림보베이커리 매장 모습"></figure>
+        <div class="store-body">
+          <p class="store-meta"><span class="region">군산</span></p>
+          <h3>느림보베이커리</h3>
+          <p class="store-addr">군산시 수송동 188</p>
+          <dl class="store-facts">
+            <div><dt>영업</dt><dd>08:00~20:00</dd></div>
+            <div><dt>휴무</dt><dd>휴무 일정 없음</dd></div>
+            <div><dt>주차</dt><dd>불가</dd></div>
+            <div><dt>빵 나오는 시간</dt><dd>08:00</dd></div>
+          </dl>
+          <p class="store-tel"><a href="tel:0634620455">063)462-0455</a></p>
+          
+        </div>
+      </li>
+      <li class="store-card" data-region="전주">
+        <figure class="store-photo"><img src="assets/img/bakeries/tiffany.jpg" width="907" height="1613" loading="lazy" alt="티파니 베이커리 매장 모습"></figure>
+        <div class="store-body">
+          <p class="store-meta"><span class="region">전주</span><span class="badge-app">앱 예약</span></p>
+          <h3>티파니 베이커리</h3>
+          <p class="store-addr">전주시 완산구 태진로 24</p>
+          <dl class="store-facts">
+            <div><dt>영업</dt><dd>10:00~21:00</dd></div>
+            <div><dt>휴무</dt><dd>매주 일요일</dd></div>
+            <div><dt>주차</dt><dd>가능</dd></div>
+            <div><dt>빵 나오는 시간</dt><dd>11:00</dd></div>
+          </dl>
+          <p class="store-tel"><a href="tel:0632233339">063)223-3339</a></p>
+          <a class="store-link" href="https://goodbbang.glide.page/dl/97848f" target="_blank" rel="noopener noreferrer">앱에서 케이크 보기<span class="sr-only"> — 티파니 베이커리 (새 창)</span><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
+        </div>
+      </li>
+      <li class="store-card" data-region="익산">
+        <figure class="store-photo"><img src="assets/img/bakeries/pungseong.jpg" width="907" height="1613" loading="lazy" alt="풍성제과 매장 모습"></figure>
+        <div class="store-body">
+          <p class="store-meta"><span class="region">익산</span></p>
+          <h3>풍성제과</h3>
+          <p class="store-addr">익산시 서동로 103</p>
+          <dl class="store-facts">
+            <div><dt>영업</dt><dd>08:00~22:00</dd></div>
+            <div><dt>휴무</dt><dd>첫째·셋째 월요일</dd></div>
+            <div><dt>주차</dt><dd>가능</dd></div>
+            <div><dt>빵 나오는 시간</dt><dd>09:00</dd></div>
+          </dl>
+          <p class="store-tel"><a href="tel:0638568408">063)856-8408</a></p>
+          
+        </div>
+      </li>
+      <li class="store-card" data-region="익산">
+        <figure class="store-photo"><img src="assets/img/bakeries/myeongjegwa.jpg" width="907" height="1613" loading="lazy" alt="명 제과점 매장 모습"></figure>
+        <div class="store-body">
+          <p class="store-meta"><span class="region">익산</span></p>
+          <h3>명 제과점</h3>
+          <p class="store-addr">익산시 부송1로 128</p>
+          <dl class="store-facts">
+            <div><dt>영업</dt><dd>06:00~23:00</dd></div>
+            <div><dt>휴무</dt><dd>첫째·셋째 일요일</dd></div>
+            <div><dt>주차</dt><dd>가능</dd></div>
+            <div><dt>빵 나오는 시간</dt><dd>08:00</dd></div>
+          </dl>
+          <p class="store-tel"><a href="tel:0638322316">063)832-2316</a></p>
+          
+        </div>
+      </li>
+      <li class="store-card" data-region="정읍">
+        <figure class="store-photo"><img src="assets/img/bakeries/amiance.jpg" width="907" height="1613" loading="lazy" alt="아미앙스 베이커리 매장 모습"></figure>
+        <div class="store-body">
+          <p class="store-meta"><span class="region">정읍</span><span class="badge-app">앱 예약</span></p>
+          <h3>아미앙스 베이커리</h3>
+          <p class="store-addr">정읍시 중앙로 44</p>
+          <dl class="store-facts">
+            <div><dt>영업</dt><dd>09:00~19:00</dd></div>
+            <div><dt>휴무</dt><dd>매주 일·월요일</dd></div>
+            <div><dt>주차</dt><dd>가능</dd></div>
+            <div><dt>빵 나오는 시간</dt><dd>09:00</dd></div>
+          </dl>
+          <p class="store-tel"><a href="tel:0635370484">063)537-0484</a></p>
+          <a class="store-link" href="https://goodbbang.glide.page/dl/97848f" target="_blank" rel="noopener noreferrer">앱에서 케이크 보기<span class="sr-only"> — 아미앙스 베이커리 (새 창)</span><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
+        </div>
+      </li>
+      <li class="store-card" data-region="정읍">
+        <figure class="store-photo"><img src="assets/img/bakeries/hanaro.jpg" width="907" height="1613" loading="lazy" alt="하나로베이커리 매장 모습"></figure>
+        <div class="store-body">
+          <p class="store-meta"><span class="region">정읍</span></p>
+          <h3>하나로베이커리</h3>
+          <p class="store-addr">정읍시 시기1길 3</p>
+          <dl class="store-facts">
+            <div><dt>영업</dt><dd>08:00~21:00</dd></div>
+            <div><dt>휴무</dt><dd>휴무 없음</dd></div>
+            <div><dt>주차</dt><dd>가능</dd></div>
+            <div><dt>빵 나오는 시간</dt><dd>08:00</dd></div>
+          </dl>
+          <p class="store-tel"><a href="tel:0635373512">063)537-3512</a></p>
+          
+        </div>
+      </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section surface ruled" aria-labelledby="why-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="eyebrow">WHY GOODBBANG</p><h2 id="why-title">왜 굿빵인가요?</h2></div>
+        </div>
+        <ol class="why-grid">
+          <li><span class="step-no" aria-hidden="true">01</span><h3>동네 장인의 케이크</h3><p>전주·군산·정읍에서 만나는 명인·장인 베이커리. 매장마다 다른 대표 케이크를 한곳에서 살펴보세요.</p></li>
+          <li><span class="step-no" aria-hidden="true">02</span><h3>가격을 보고 미리 예약</h3><p>매장에 일일이 전화하지 않아도 앱에서 메뉴와 가격을 확인하고 원하는 픽업 날짜로 예약할 수 있어요.</p></li>
+          <li><span class="step-no" aria-hidden="true">03</span><h3>만든 곳에서 직접 픽업</h3><p>예약한 날, 케이크를 만든 매장을 방문하세요. 결제도 케이크를 받는 자리에서 합니다.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section ruled" id="film" aria-labelledby="film-title">
+      <div class="narrow">
+        <div class="center-head">
+          <p class="eyebrow">BRAND FILM</p><h2 id="film-title">30초로 만나는 굿빵</h2>
+          <p>케이크를 고르는 순간부터 매장에서 받기까지.</p>
+        </div>
+        <div class="video-stage">
+          <video id="promo" width="1280" height="720" controls playsinline preload="none" poster="assets/img/video-poster.jpg" aria-label="굿빵 30초 소개 영상">
+            <source src="assets/video/goodbbang-promo-30s.mp4" type="video/mp4">
+            브라우저에서 영상을 재생할 수 없습니다. 아래 이용 방법에서 예약 절차를 확인해 주세요.
+          </video>
+          <button class="play-cover" id="play-film" type="button" aria-label="굿빵 30초 소개 영상 재생" aria-controls="promo" hidden>
+            <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>
+          </button>
+        </div>
+        <p class="media-note" id="film-message" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="section surface ruled" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="eyebrow">HOW TO PICK UP</p><h2 id="how-title">굿빵 이용 방법</h2></div>
+          <p>예약은 앱에서, 결제는 매장에서.</p>
+        </div>
+        <ol class="how-grid">
+          <li>
+            <div class="step-visual"><img src="assets/img/app-01.jpg" width="360" height="640" loading="lazy" alt="굿빵 앱의 베이커리 선택 화면"></div>
+            <div class="step-copy"><span class="step-no">STEP 01</span><h3>베이커리 찾기</h3><p>픽업할 지역의 베이커리를 선택하세요.</p></div>
           </li>
-
-          <li class="step">
-            <div class="phone"><img src="assets/img/app-02.jpg" width="922" height="2048" loading="lazy"
-                 alt="케이크 사진과 가격이 격자로 보이고, 아래에 매장 위치 지도가 함께 나오는 메뉴 화면"></div>
-            <div class="step-body">
-              <span class="step-num">02</span>
-              <h3>케이크 · 빵 확인</h3>
-              <p>사진과 가격이 함께 나오는 메뉴에서 원하는 케이크와 빵을 살펴봅니다.</p>
-            </div>
+          <li>
+            <div class="step-visual"><img src="assets/img/app-02.jpg" width="360" height="640" loading="lazy" alt="케이크 메뉴와 가격을 살펴보는 앱 화면"></div>
+            <div class="step-copy"><span class="step-no">STEP 02</span><h3>케이크 고르기</h3><p>메뉴와 가격을 보고 케이크를 고르세요.</p></div>
           </li>
-
-          <li class="step">
-            <div class="phone"><img src="assets/img/app-03.jpg" width="922" height="2048" loading="lazy"
-                 alt="생크림 케이크 상세 화면과 케이크 주문 및 예약하기 버튼"></div>
-            <div class="step-body">
-              <span class="step-num">03</span>
-              <h3>예약 신청</h3>
-              <p>마음에 드는 케이크를 고르고 픽업 날짜와 시간, 연락처를 남겨 예약합니다.</p>
-            </div>
+          <li>
+            <div class="step-visual"><img src="assets/img/app-03.jpg" width="360" height="640" loading="lazy" alt="매장 픽업을 예약하는 앱 화면"></div>
+            <div class="step-copy"><span class="step-no">STEP 03</span><h3>픽업 날짜 예약</h3><p>원하는 픽업일보다 최소 2일 전에 예약하세요.</p></div>
           </li>
-
-          <li class="step">
-            <div class="phone"><img src="assets/img/app-04.jpg" width="922" height="2048" loading="lazy"
-                 alt="픽업 날짜와 시간, 주문자 이름과 연락처를 적는 예약하기 화면"></div>
-            <div class="step-body">
-              <span class="step-num">04</span>
-              <h3>매장 픽업</h3>
-              <p>예약한 날짜에 매장에서 받아 갑니다. 결제는 매장에서 픽업할 때 진행합니다.</p>
-            </div>
+          <li>
+            <div class="step-visual"><img src="assets/img/app-04.jpg" width="360" height="640" loading="lazy" alt="매장 방문 전 확인하는 굿빵 앱 화면"></div>
+            <div class="step-copy"><span class="step-no">STEP 04</span><h3>매장에서 픽업</h3><p>예약한 날 매장에서 결제하고 케이크를 받으세요.</p></div>
           </li>
         </ol>
-
-        <p class="steps-note">예약은 픽업 최소 2일 전에 진행해 주세요. 예약 내용은 매장 확인을 거쳐 준비되며, 결제는 온라인 결제가 아니라 매장에서 픽업할 때 진행됩니다.</p>
       </div>
     </section>
 
-    <!-- ===== 6. 입점 · 제휴 ===== -->
-    <section class="partner" id="partner">
-      <div class="wrap partner-grid">
-        <div class="partner-copy">
-          <p class="eyebrow eyebrow-light">입점 · 제휴 문의</p>
-          <h2>동네 빵집 사장님께</h2>
-          <p class="partner-lead">
-            굿빵은 전북 지역 빵집의 케이크와 빵을 소개하고, 손님이 앱에서 픽업 예약을 남길 수 있게 돕는 플랫폼입니다.
-            매장 정보와 메뉴를 앱에 소개하고, 예약 주문을 받아 보세요.
-          </p>
-          <ul class="partner-list">
-            <li>매장 정보와 케이크·빵 메뉴를 앱에 소개</li>
-            <li>손님의 픽업 예약 접수</li>
-            <li>입점 절차와 조건은 상담으로 안내</li>
-          </ul>
-
-          <!-- 연락처: 실제 사용할 번호·메일로 바꿔 주세요 (tel/sms/mailto 세 곳) -->
-          <div class="contact">
-            <a class="contact-btn" href="tel:+821026534103">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h3l1.5 4-2 1.5a11 11 0 0 0 5 5L16 12.5 20 14v3a2 2 0 0 1-2.2 2A15 15 0 0 1 5 6.2 2 2 0 0 1 7 4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
-              <span><b>전화</b> 010-2653-4103</span>
-            </a>
-            <a class="contact-btn" href="sms:+821026534103">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v10H9l-5 4V6Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
-              <span><b>문자</b> 편하게 보내 주세요</span>
-            </a>
-            <a class="contact-btn" href="mailto:kissthesky4103@gmail.com">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m4.5 7 7.5 6 7.5-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-              <span><b>이메일</b> kissthesky4103@gmail.com</span>
-            </a>
+    <section class="section ruled" id="faq" aria-labelledby="faq-title">
+      <div class="narrow">
+        <div class="section-head">
+          <div><p class="eyebrow">CUSTOMER GUIDE</p><h2 id="faq-title">자주 묻는 질문</h2></div>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3><button type="button" class="faq-toggle" id="q1" aria-expanded="true" aria-controls="a1">케이크 가격은 어디서 확인하나요?<span class="plus" aria-hidden="true"></span></button></h3>
+            <div class="faq-panel" id="a1" role="region" aria-labelledby="q1"><p><a href="https://goodbbang.glide.page/dl/97848f" target="_blank" rel="noopener noreferrer">굿빵 앱<span class="sr-only"> (새 창)</span></a>에서 원하는 베이커리를 선택하면 케이크 메뉴와 가격을 확인할 수 있습니다.</p></div>
+          </div>
+          <div class="faq-item">
+            <h3><button type="button" class="faq-toggle" id="q2" aria-expanded="true" aria-controls="a2">결제는 어떻게 하나요?<span class="plus" aria-hidden="true"></span></button></h3>
+            <div class="faq-panel" id="a2" role="region" aria-labelledby="q2"><p>앱에서는 픽업을 예약합니다. 케이크 금액은 예약한 매장에서 픽업할 때 직접 결제합니다.</p></div>
+          </div>
+          <div class="faq-item">
+            <h3><button type="button" class="faq-toggle" id="q3" aria-expanded="true" aria-controls="a3">왜 2일 전에 예약하나요? 취소·변경도 가능한가요?<span class="plus" aria-hidden="true"></span></button></h3>
+            <div class="faq-panel" id="a3" role="region" aria-labelledby="q3"><p>매장이 픽업 날짜에 맞춰 케이크를 준비할 수 있도록 최소 2일 전에 예약해 주세요. 취소나 변경이 필요하면 예약한 매장에 가능 여부와 방법을 확인해 주세요.</p></div>
+          </div>
+          <div class="faq-item">
+            <h3><button type="button" class="faq-toggle" id="q4" aria-expanded="true" aria-controls="a4">어느 지역의 매장을 이용할 수 있나요?<span class="plus" aria-hidden="true"></span></button></h3>
+            <div class="faq-panel" id="a4" role="region" aria-labelledby="q4"><p>전북 전주·군산·정읍의 입점 베이커리를 이용할 수 있습니다. 매장별 메뉴와 위치는 굿빵 앱에서 확인해 주세요.</p></div>
+          </div>
+          <div class="faq-item">
+            <h3><button type="button" class="faq-toggle" id="q5" aria-expanded="true" aria-controls="a5">베이커리 입점 문의는 어떻게 하나요?<span class="plus" aria-hidden="true"></span></button></h3>
+            <div class="faq-panel" id="a5" role="region" aria-labelledby="q5"><p>전화 또는 문자 <a href="tel:010-2653-4103">010-2653-4103</a>, 이메일 <a href="mailto:kissthesky4103@gmail.com">kissthesky4103@gmail.com</a>으로 문의해 주세요.</p></div>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="partner-side">
-          <figure class="partner-visual">
-            <picture>
-              <source type="image/webp" srcset="assets/img/store-bread.webp">
-              <img src="assets/img/store-bread.jpg" width="1000" height="750" loading="lazy"
-                   alt="매장에서 갓 구운 소금빵을 담은 바구니">
-            </picture>
-          </figure>
-
-          <ol class="process">
-            <li>
-              <span class="process-num">01</span>
-              <div><b>상담</b><p>매장 상황과 메뉴를 듣고 입점 조건을 안내합니다.</p></div>
-            </li>
-            <li>
-              <span class="process-num">02</span>
-              <div><b>매장 · 메뉴 등록</b><p>매장 정보와 케이크·빵 메뉴를 앱에 소개합니다.</p></div>
-            </li>
-            <li>
-              <span class="process-num">03</span>
-              <div><b>예약 접수</b><p>손님이 앱에서 남긴 픽업 예약을 받아 준비합니다.</p></div>
-            </li>
+    <section class="section partner" id="partners" aria-labelledby="partner-title">
+      <div class="wrap partner-grid">
+        <div>
+          <p class="eyebrow">BAKERY PARTNERS</p>
+          <h2 id="partner-title">우리 가게의 케이크를<br>굿빵에서 소개하세요.</h2>
+          <p class="partner-lead">입점을 검토 중인 베이커리 사장님께서는 편한 방법으로 연락해 주세요.</p>
+          <dl class="contacts">
+            <div><dt>전화</dt><dd><a href="tel:010-2653-4103"><span>010-2653-4103</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></dd></div>
+            <div><dt>이메일</dt><dd><a href="mailto:kissthesky4103@gmail.com"><span>kissthesky4103@gmail.com</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></dd></div>
+            <div><dt>문자</dt><dd><a href="sms:010-2653-4103"><span>입점 문의 문자 보내기</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></dd></div>
+          </dl>
+        </div>
+        <div>
+          <picture class="partner-photo" data-fallback>
+            <source type="image/webp" srcset="assets/img/cake-hero-02.webp">
+            <img src="assets/img/cake-hero-02.jpg" width="1000" height="1000" loading="lazy" alt="동네 베이커리에서 만든 과일 생크림 케이크">
+          </picture>
+          <ol class="partner-process" aria-label="입점 진행 단계">
+            <li><small>01</small>입점 문의</li>
+            <li><small>02</small>매장·메뉴 확인</li>
+            <li><small>03</small>입점 안내</li>
           </ol>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- ===== 7. 푸터 ===== -->
-  <footer class="site-footer">
-    <div class="wrap footer-grid">
-      <div class="footer-brand">
-        <p class="footer-logo"><img src="assets/img/goodbbang-logo.png" width="93" height="93" alt="" aria-hidden="true"><span>굿빵</span></p>
-        <p class="footer-tagline">전북 동네 빵집 케이크 예약 플랫폼</p>
-        <p class="footer-desc">전주 · 군산의 동네 빵집을 소개하고, 앱에서 픽업 예약을 돕습니다.</p>
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <a class="foot-brand" href="#top" aria-label="굿빵, 페이지 처음으로">굿빵 GOODBBANG</a>
+          <p>전북 명인·장인 베이커리의<br>케이크 예약·픽업 플랫폼</p>
+        </div>
+        <nav aria-label="푸터 바로가기">
+          <h3>바로가기</h3>
+          <ul><li><a href="#bakeries">추천 베이커리</a></li><li><a href="#film">소개 영상</a></li><li><a href="https://goodbbang.glide.page/dl/97848f" target="_blank" rel="noopener noreferrer">굿빵 앱 열기<span class="sr-only"> (새 창)</span></a></li></ul>
+        </nav>
+        <div>
+          <h3>고객 안내</h3>
+          <ul><li><a href="#how">예약·픽업 이용 방법</a></li><li><a href="#faq">자주 묻는 질문</a></li><li>픽업 최소 2일 전 예약</li></ul>
+        </div>
+        <div>
+          <h3>입점 문의</h3>
+          <ul><li><a href="tel:010-2653-4103">010-2653-4103</a></li><li><a href="mailto:kissthesky4103@gmail.com">kissthesky4103@gmail.com</a></li><li><a href="sms:010-2653-4103">문자로 문의하기</a></li></ul>
+        </div>
       </div>
-
-      <nav class="footer-nav" aria-label="바로가기">
-        <h2>바로가기</h2>
-        <a href="#bakery">추천 베이커리</a>
-        <a href="#video">소개 영상</a>
-        <a href="#how">이용 방법</a>
-        <a href="#partner">입점 문의</a>
-        <a href="https://goodbbang.glide.page/dl/97848f" target="_blank" rel="noopener noreferrer">굿빵 앱 열기 ↗</a>
-      </nav>
-
-      <div class="footer-notice">
-        <h2>안내</h2>
-        <p>이 페이지는 굿빵을 소개하는 안내 페이지입니다. 회원가입·로그인 기능이 없고, 방문자의 개인정보를 수집하지 않습니다.</p>
-        <p>케이크 예약과 주문은 굿빵 앱에서 진행됩니다. 예약은 픽업 최소 2일 전에, 결제는 매장에서 픽업할 때 진행됩니다.</p>
+      <div class="foot-bottom">
+        <p class="business"><span>대표 황국진</span><a href="mailto:kissthesky4103@gmail.com">이메일 kissthesky4103@gmail.com</a><a href="tel:010-2653-4103">연락처 010-2653-4103</a><span>© 2026 굿빵</span></p>
+        <p class="legal-note">이용약관·개인정보처리방침은 준비 중입니다. 궁금한 점은 <a href="mailto:kissthesky4103@gmail.com">kissthesky4103@gmail.com</a>으로 문의해 주세요.</p>
       </div>
-    </div>
-
-    <div class="wrap footer-bottom">
-      <p>© <span id="year">2026</span> 굿빵. All rights reserved.</p>
-      <p class="footer-region">전북특별자치도 전주시</p>
     </div>
   </footer>
 
-  <!-- 모바일 하단 고정 버튼 -->
-  <div class="mobile-cta">
-    <a class="btn btn-primary" href="https://goodbbang.glide.page/dl/97848f" target="_blank" rel="noopener noreferrer">
-      굿빵 앱 바로 열기
-      <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M6 14 14 6M8 6h6v6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </a>
+  <div class="bottom-cta">
+    <a class="btn btn-primary" href="https://goodbbang.glide.page/dl/97848f" target="_blank" rel="noopener noreferrer">굿빵 앱에서 케이크 예약하기<span class="sr-only"> (새 창)</span><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
   </div>
 
-  <!-- Gmail이 .js가 든 압축파일을 차단해, 스크립트를 페이지 안에 넣었습니다 (동작 동일) -->
   <script>
-/* 굿빵 소개 페이지 — 최소 스크립트 */
-(function () {
-  "use strict";
+    (() => {
+      'use strict';
 
-  /* 1. 모바일 메뉴 */
-  var toggle = document.querySelector(".nav-toggle");
-  var menu = document.getElementById("mobile-menu");
+      const $ = (selector, root = document) => root.querySelector(selector);
+      const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+      const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+      const compactHeader = matchMedia('(max-width: 900px)');
 
-  if (toggle && menu) {
-    var setMenu = function (open) {
-      toggle.setAttribute("aria-expanded", open ? "true" : "false");
-      toggle.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
-      menu.hidden = !open;
-      menu.classList.toggle("is-open", open);
-    };
+      // WebP 형식 미지원뿐 아니라 WebP 파일 자체의 로딩 실패에도 JPG로 전환합니다.
+      $$('picture[data-fallback]').forEach(picture => {
+        const img = $('img', picture);
+        function useFallback() {
+          const source = $('source', picture);
+          if (!source) return;
+          source.remove();
+          img.src = img.getAttribute('src');
+        }
+        img.addEventListener('error', useFallback);
+        if (img.complete && img.naturalWidth === 0) useFallback();
+      });
 
-    toggle.addEventListener("click", function () {
-      setMenu(toggle.getAttribute("aria-expanded") !== "true");
-    });
-
-    menu.addEventListener("click", function (e) {
-      if (e.target.closest("a")) setMenu(false);
-    });
-
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+      // 모바일 메뉴: 접힌 메뉴의 링크는 탭 순서에서도 제외됩니다.
+      const header = $('.site-header');
+      const nav = $('#main-nav');
+      const menuButton = $('.menu-btn');
+      function setMenu(open, restoreFocus = false) {
+        nav.classList.toggle('is-open', open);
+        menuButton.setAttribute('aria-expanded', String(open));
+        menuButton.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+        $('use', menuButton).setAttribute('href', open ? '#i-close' : '#i-menu');
+        if (restoreFocus && compactHeader.matches) menuButton.focus();
+      }
+      header.classList.add('menu-ready');
+      menuButton.addEventListener('click', () => setMenu(!nav.classList.contains('is-open')));
+      nav.addEventListener('click', event => {
+        const link = event.target.closest('a[href^="#"]');
+        if (!link || !compactHeader.matches) return;
         setMenu(false);
-        toggle.focus();
-      }
-    });
-
-    window.addEventListener("resize", function () {
-      if (window.innerWidth > 900) setMenu(false);
-    });
-  }
-
-  /* 2. 영상 재생 버튼 (재생 중에는 버튼을 숨깁니다) */
-  var shell = document.querySelector(".video-shell");
-  var video = shell && shell.querySelector("video");
-  var playBtn = shell && shell.querySelector(".video-play");
-
-  if (video && playBtn) {
-    playBtn.addEventListener("click", function () {
-      var playing = video.play();
-      if (playing && typeof playing.catch === "function") playing.catch(function () {});
-    });
-    video.addEventListener("play", function () { playBtn.classList.add("is-hidden"); });
-    video.addEventListener("pause", function () { playBtn.classList.remove("is-hidden"); });
-    video.addEventListener("ended", function () {
-      playBtn.classList.remove("is-hidden");
-      video.currentTime = 0;
-    });
-  }
-
-  /* 3. 연도 */
-  var year = document.getElementById("year");
-  if (year) year.textContent = String(new Date().getFullYear());
-
-  /* 4. 스크롤 시 헤더 선명도 */
-  var header = document.querySelector(".site-header");
-  if (header) {
-    var onScroll = function () {
-      header.classList.toggle("is-scrolled", window.scrollY > 8);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-  }
-
-  /* 5. 추천 베이커리 롤링 카드 (3.5초 자동 전환 · 호버/터치 일시정지 · 좌우 버튼 · 인디케이터 · 스와이프) */
-  var frame = document.querySelector("[data-rolling]");
-  if (frame) {
-    var viewport = frame.querySelector(".rolling-viewport");
-    var track = frame.querySelector(".rolling-track");
-    var cards = track ? Array.prototype.slice.call(track.children) : [];
-    var dotsBox = frame.querySelector(".rolling-dots");
-    var countNow = frame.querySelector(".rolling-count b");
-    var countTotal = frame.querySelector(".rolling-count span");
-    var prevBtn = frame.querySelector(".rolling-prev");
-    var nextBtn = frame.querySelector(".rolling-next");
-    var INTERVAL = 3500;
-    var index = 0;
-    var pages = 1;
-    var timer = null;
-    var hoverPause = false;
-    var focusPause = false;
-    var touchHoldUntil = 0;
-    var inView = false;
-    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    if (cards.length) {
-      var perView = function () {
-        var v = parseInt(window.getComputedStyle(track).getPropertyValue("--pv"), 10);
-        return v > 0 ? v : 1;
-      };
-
-      var buildDots = function () {
-        if (!dotsBox) return;
-        dotsBox.innerHTML = "";
-        for (var i = 0; i < pages; i++) {
-          var b = document.createElement("button");
-          b.type = "button";
-          b.className = "rolling-dot";
-          b.setAttribute("aria-label", (i + 1) + "번째 베이커리 카드");
-          b.addEventListener("click", function (n) {
-            return function () { go(n); };
-          }(i));
-          dotsBox.appendChild(b);
+        const section = document.getElementById(link.hash.slice(1));
+        if (section) {
+          section.tabIndex = -1;
+          section.focus({ preventScroll: true });
         }
-      };
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && nav.classList.contains('is-open')) setMenu(false, true);
+      });
+      document.addEventListener('pointerdown', event => {
+        if (!header.contains(event.target)) setMenu(false);
+      });
+      header.addEventListener('focusout', event => {
+        if (event.relatedTarget && !header.contains(event.relatedTarget)) setMenu(false);
+      });
+      compactHeader.addEventListener('change', () => setMenu(false));
+      const shadeHeader = () => header.classList.toggle('scrolled', window.scrollY > 2);
+      shadeHeader();
+      window.addEventListener('scroll', shadeHeader, { passive: true });
 
-      var paintDots = function () {
-        if (dotsBox) {
-          var items = dotsBox.children;
-          for (var i = 0; i < items.length; i++) {
-            if (i === index) items[i].setAttribute("aria-current", "true");
-            else items[i].removeAttribute("aria-current");
+      // 카드 복제 없이 실제 노드의 순서를 바꿔 시각적 순서와 키보드 탐색 순서를 일치시킵니다.
+      const carousel = $('#carousel');
+      const track = $('#card-track');
+      const cards = $$('.bakery', track);
+      const total = cards.length;
+      if (total) {
+        const dotsBox = $('.dots', carousel);
+        const controls = $('.roll-controls', carousel);
+        const motionButton = $('#slide-motion');
+        const announcement = $('#slide-announcement');
+        const format = value => String(value).padStart(2, '0');
+        const columns = () => Math.min(total, parseInt(getComputedStyle(track).getPropertyValue('--cols'), 10) || 1);
+        let start = 0;
+        let visible = columns();
+        let paused = reducedMotion.matches;
+        let hovered = false;
+        let inView = true;
+        let timer = 0;
+
+        const dots = cards.map((card, i) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'dot';
+          b.setAttribute('aria-label', `${i + 1}번째 매장, ${$('h3', card).textContent} 먼저 보기`);
+          b.setAttribute('aria-controls', 'card-track');
+          b.addEventListener('click', () => show(i, true));
+          dotsBox.append(b);
+          return b;
+        });
+        $('#slide-total').textContent = format(total);
+
+        function schedule() {
+          clearTimeout(timer);
+          if (total < 2 || paused || hovered || !inView || document.hidden || carousel.contains(document.activeElement)) return;
+          timer = window.setTimeout(() => show(start + 1), 3500);
+        }
+        function syncMotionButton() {
+          const label = paused ? '자동 전환 시작' : '자동 전환 정지';
+          motionButton.setAttribute('aria-label', label);
+          motionButton.title = label;
+          $('use', motionButton).setAttribute('href', paused ? '#i-play' : '#i-pause');
+        }
+        function show(requested, manual = false, quiet = false) {
+          const next = ((requested % total) + total) % total;
+          const dir = requested < start ? -1 : 1;
+          const oldRects = new Map();
+          const animate = !quiet && next !== start && !reducedMotion.matches && typeof track.animate === 'function';
+          if (animate) {
+            cards.forEach(card => {
+              card.getAnimations().forEach(animation => animation.cancel());
+              if (!card.hidden) oldRects.set(card, card.getBoundingClientRect().left);
+            });
           }
+          start = next;
+          const fragment = document.createDocumentFragment();
+          for (let slot = 0; slot < total; slot++) {
+            const card = cards[(start + slot) % total];
+            card.hidden = slot >= visible;
+            fragment.append(card);
+          }
+          track.append(fragment);
+          if (animate) {
+            for (const card of cards.filter(card => !card.hidden)) {
+              const box = card.getBoundingClientRect();
+              const old = oldRects.get(card);
+              const offset = old === undefined ? NaN : old - box.left;
+              const slidesAcross = Number.isFinite(offset) && offset * dir > 0 && Math.abs(offset) < box.width * 1.6;
+              const x = slidesAcross ? offset : dir * Math.min(60, box.width * .16);
+              card.animate(
+                [{ transform: `translateX(${x}px)`, opacity: slidesAcross ? 1 : .3 }, { transform: 'translateX(0)', opacity: 1 }],
+                { duration: 300, easing: 'cubic-bezier(.2,.7,.25,1)' }
+              );
+            }
+          }
+          $('#slide-current').textContent = format(start + 1);
+          dots.forEach((dot, i) => {
+            if (i === start) dot.setAttribute('aria-current', 'true');
+            else dot.removeAttribute('aria-current');
+          });
+          if (manual) announcement.textContent = `${total}곳 중 ${start + 1}번째, ${$('h3', cards[start]).textContent}부터 표시합니다.`;
+          schedule();
         }
-        if (countNow) countNow.textContent = String(index + 1);
-        if (countTotal) countTotal.textContent = String(pages);
-      };
 
-      var move = function (animate) {
-        var first = cards[Math.min(index * perView(), cards.length - 1)];
-        if (!first) return;
-        track.classList.toggle("is-instant", animate === false);
-        track.style.transform = "translate3d(" + (-first.offsetLeft) + "px, 0, 0)";
-        if (animate === false) {
-          /* 다음 프레임에 트랜지션 복구 */
-          window.requestAnimationFrame(function () { track.classList.remove("is-instant"); });
+        $('#slide-prev').addEventListener('click', () => show(start - 1, true));
+        $('#slide-next').addEventListener('click', () => show(start + 1, true));
+        motionButton.addEventListener('click', () => {
+          paused = !paused;
+          syncMotionButton();
+          announcement.textContent = paused ? '자동 전환을 정지했습니다.' : '자동 전환을 켰습니다. 포인터와 키보드 초점이 영역을 벗어나면 이어집니다.';
+          schedule();
+        });
+        controls.addEventListener('keydown', event => {
+          if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+          event.preventDefault();
+          show(start + (event.key === 'ArrowLeft' ? -1 : 1), true);
+          if (dotsBox.contains(event.target)) dots[start].focus();
+        });
+        carousel.addEventListener('pointerenter', event => {
+          if (event.pointerType !== 'touch') { hovered = true; schedule(); }
+        });
+        carousel.addEventListener('pointerleave', () => { hovered = false; schedule(); });
+        carousel.addEventListener('focusin', () => clearTimeout(timer));
+        carousel.addEventListener('focusout', () => setTimeout(schedule, 0));
+        document.addEventListener('visibilitychange', schedule);
+        reducedMotion.addEventListener('change', event => {
+          if (event.matches) paused = true;
+          syncMotionButton();
+          schedule();
+        });
+        if ('IntersectionObserver' in window) {
+          const observer = new IntersectionObserver(([entry]) => {
+            inView = entry.isIntersecting;
+            schedule();
+          });
+          observer.observe(carousel);
         }
-        paintDots();
-      };
-
-      var go = function (n) {
-        index = (n % pages + pages) % pages;
-        /* 움직임 최소화 설정에서는 슬라이드 없이 바로 바꾼다 (자동 전환 자체는 계속) */
-        move(!reduce);
-        /* 직접 넘겼을 때는 남은 시간과 상관없이 3.5초를 다시 센다 */
-        if (timer) startAuto();
-      };
-
-      var next = function () { go(index + 1); };
-      var prev = function () { go(index - 1); };
-
-      /* 일시정지 조건: 탭 숨김 · 마우스 호버 · 키보드 포커스 · 손가락이 닿아 있는 동안(시간 제한) */
-      var held = function () {
-        if (document.hidden) return true;
-        if (hoverPause || focusPause) return true;
-        return Date.now() < touchHoldUntil;
-      };
-
-      var startAuto = function () {
-        stopAuto();
-        if (pages < 2) return;
-        timer = window.setInterval(function () {
-          if (!held()) next();
-        }, INTERVAL);
-      };
-      var stopAuto = function () {
-        if (timer) { window.clearInterval(timer); timer = null; }
-      };
-
-      /* 손을 뗀 뒤에는 잠깐만 기다렸다가 한 장 넘기고 다시 3.5초 간격으로 */
-      var resumeTimer = null;
-      var resumeSoon = function (delay) {
-        stopAuto();
-        window.clearTimeout(resumeTimer);
-        resumeTimer = window.setTimeout(function () {
-          if (!inView || document.hidden) return;
-          next();
-          startAuto();
-        }, delay);
-      };
-
-      var measure = function () {
-        var pv = perView();
-        pages = Math.max(1, Math.ceil(cards.length / pv));
-        if (index > pages - 1) index = pages - 1;
-        buildDots();
-        /* 페이지가 많으면 점 대신 숫자 카운터만 보여 준다 (모바일 14장 = 14페이지, 데스크톱 7페이지는 점 유지) */
-        if (dotsBox) dotsBox.classList.toggle("is-hidden", pages > 8);
-        move(false);
-      };
-
-      if (nextBtn) nextBtn.addEventListener("click", function () { next(); });
-      if (prevBtn) prevBtn.addEventListener("click", function () { prev(); });
-
-      /* 마우스 호버 / 키보드 포커스 시 일시정지 */
-      frame.addEventListener("pointerenter", function (e) {
-        if (e.pointerType === "mouse") hoverPause = true;
-      });
-      frame.addEventListener("pointerleave", function (e) {
-        if (e.pointerType === "mouse") hoverPause = false;
-      });
-      frame.addEventListener("focusin", function () { focusPause = true; });
-      frame.addEventListener("focusout", function () { focusPause = false; });
-
-      /* 휴대폰: 탭·스와이프로 포커스가 남아도 자동 전환이 멈춰 있지 않게 */
-      document.addEventListener("pointerdown", function (e) {
-        if (!frame.contains(e.target)) focusPause = false;
-      }, { passive: true });
-
-      /* 터치 스와이프 + 터치 중 일시정지 (손을 떼지 못해도 시간이 지나면 재개) */
-      var startX = 0, startY = 0, touching = false;
-      viewport.addEventListener("touchstart", function (e) {
-        var t = e.changedTouches[0];
-        startX = t.clientX; startY = t.clientY; touching = true;
-        touchHoldUntil = Date.now() + INTERVAL + 2000;
-      }, { passive: true });
-
-      viewport.addEventListener("touchmove", function (e) {
-        if (!touching) return;
-        touchHoldUntil = Date.now() + INTERVAL + 2000;
-      }, { passive: true });
-
-      var endTouch = function (e) {
-        if (!touching) return;
-        touching = false;
-        var t = e.changedTouches[0];
-        var dx = t.clientX - startX;
-        var dy = t.clientY - startY;
-        /* 가로로 끌었을 때만 카드를 넘긴다 (세로 스크롤은 그대로) */
-        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
-          if (dx < 0) next(); else prev();
-        }
-        touchHoldUntil = 0;
-        resumeSoon(2000);
-      };
-      viewport.addEventListener("touchend", endTouch, { passive: true });
-      viewport.addEventListener("touchcancel", endTouch, { passive: true });
-
-      /* 화면에 보일 때만 자동 전환 */
-      var syncAuto = function () {
-        if (inView) startAuto();
-        else stopAuto();
-      };
-
-      /* 창 크기 변화 대응 */
-      var onResize = function () {
-        window.clearTimeout(frame._resizeTou);
-        frame._resizeTou = window.setTimeout(measure, 120);
-      };
-      window.addEventListener("resize", onResize);
-
-      /* 탭이 가려지거나 섹션이 화면 밖으로 나가면 멈춤 */
-      document.addEventListener("visibilitychange", function () {
-        if (!document.hidden) { focusPause = false; hoverPause = false; }
-        syncAuto();
-      });
-      window.addEventListener("pageshow", function () { focusPause = false; syncAuto(); });
-
-      /* 카드 영역이 조금이라도 보이면 바로 시작 (threshold 0) */
-      if ("IntersectionObserver" in window) {
-        new IntersectionObserver(function (entries) {
-          inView = entries[0].isIntersecting || entries[0].intersectionRatio > 0;
-          syncAuto();
-        }, { threshold: 0, rootMargin: "0px 0px -6% 0px" }).observe(viewport);
-      } else {
-        inView = true;
-        syncAuto();
+        window.addEventListener('resize', () => {
+          const count = columns();
+          if (count === visible) return;
+          const focused = document.activeElement;
+          const focusedCard = cards.find(card => card.contains(focused));
+          visible = count;
+          show(focusedCard ? cards.indexOf(focusedCard) : start, false, true);
+          if (focusedCard) focused.focus({ preventScroll: true });
+        }, { passive: true });
+        controls.hidden = total < 2;
+        syncMotionButton();
+        show(0, false, true);
       }
 
-      measure();
-      syncAuto();
-    }
-  }
-})();
+      // 스크립트 없이도 답변을 읽을 수 있으며, 초기화 후 첫 번째 항목만 열립니다.
+      const questions = $$('.faq-toggle');
+      function setAnswer(button, open) {
+        button.setAttribute('aria-expanded', String(open));
+        document.getElementById(button.getAttribute('aria-controls')).hidden = !open;
+      }
+      questions.forEach((button, index) => {
+        setAnswer(button, index === 0);
+        button.addEventListener('click', () => {
+          const open = button.getAttribute('aria-expanded') !== 'true';
+          questions.forEach(other => setAnswer(other, open && other === button));
+        });
+      });
+
+      // 사용자 요청으로만 재생하고 재생 중에는 브라우저의 기본 컨트롤을 제공합니다.
+      const video = $('#promo');
+      const play = $('#play-film');
+      const note = $('#film-message');
+      play.hidden = false;
+      video.controls = false;
+
+      function mediaUnavailable() {
+        note.textContent = '영상을 불러올 수 없습니다. 아래 이용 방법에서 예약·픽업 절차를 확인해 주세요.';
+        play.hidden = true;
+        video.controls = true;
+      }
+      play.addEventListener('click', async () => {
+        play.disabled = true;
+        note.textContent = '';
+        try {
+          video.controls = true;
+          await video.play();
+          play.hidden = true;
+          video.tabIndex = 0;
+          video.focus({ preventScroll: true });
+        } catch (error) {
+          if (error.name === 'NotAllowedError') {
+            play.hidden = true;
+            video.controls = true;
+            note.textContent = '영상의 기본 재생 버튼을 눌러 주세요.';
+          } else {
+            mediaUnavailable();
+          }
+        } finally {
+          play.disabled = false;
+        }
+      });
+      video.addEventListener('playing', () => { play.hidden = true; video.controls = true; note.textContent = ''; });
+      video.addEventListener('error', mediaUnavailable);
+      $('source', video).addEventListener('error', mediaUnavailable);
+      video.addEventListener('ended', () => {
+        video.controls = false;
+        video.currentTime = 0;
+        play.hidden = false;
+        play.setAttribute('aria-label', '굿빵 30초 소개 영상 다시 재생');
+        if (document.activeElement === video) play.focus({ preventScroll: true });
+      });
+    })();
+  </script>
+  <script>
+    (() => {
+      const grid = document.getElementById('store-grid');
+      const chips = Array.from(document.querySelectorAll('.region-filter .chip'));
+      const status = document.getElementById('filter-status');
+      if (!grid || !chips.length) return;
+      const cards = Array.from(grid.querySelectorAll('.store-card'));
+      const apply = (region, label) => {
+        let shown = 0;
+        cards.forEach((card) => {
+          const on = region === 'all' || card.dataset.region === region;
+          card.hidden = !on;
+          if (on) shown += 1;
+        });
+        chips.forEach((chip) => chip.setAttribute('aria-pressed', String(chip.dataset.region === region)));
+        if (status) status.textContent = (region === 'all' ? `전체 ${shown}곳을 보고 있습니다.` : `${label} ${shown}곳을 보고 있습니다.`);
+      };
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const region = chip.dataset.region;
+          const label = chip.textContent.replace(/[0-9]/g, '').trim();
+          apply(region, label);
+        });
+      });
+    })();
   </script>
 </body>
 </html>

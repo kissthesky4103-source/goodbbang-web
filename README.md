@@ -3,61 +3,59 @@
 전북 동네 빵집 케이크 예약 플랫폼 **굿빵**의 원페이지 소개 사이트입니다.
 회원가입·로그인·개인정보 입력 폼이 없고, 예약과 주문은 기존 굿빵 앱으로 연결됩니다.
 
-- 만든 날짜: 2026-12-02 (기업형 실사 리뉴얼)
-- 기준 화면: 데스크톱 1920px / 모바일 390px, 768px (320~1920px 전 구간 확인)
-- 전체 화면 캡처: `../downloads/goodbbang_github_live.png`
+- 최근 개편: 2026-12-03 (기업형 홈페이지로 전면 교체, 간판 사진이 있는 **베이커리 20곳** 공개)
+- 기준 화면: 데스크톱 1440px / 모바일 390px
+- `index.html` 한 파일에 CSS와 스크립트가 모두 들어 있습니다(외부 `.css`·`.js` 없음 — 메일 첨부용 zip 호환).
 
 ## 구성
 
 | 순서 | 섹션 | 내용 |
 | --- | --- | --- |
-| 1 | 히어로 | 슬로건, '굿빵 앱 바로 열기' 주 버튼, 굿빵 앱 실제 첫 화면(베이커리 정보) 스마트폰 목업, 지역·메뉴·수령 정보 |
-| 2 | 추천 베이커리 | 굿빵 앱에 등록된 전주·군산·정읍 빵집 14곳 롤링 카드 (3.5초 자동 전환, 좌우 버튼, 1 / N 카운터) |
-| 3 | 왜 굿빵인가 | 매장 탐색 / 실제 메뉴와 가격 / 픽업 예약 3가지 |
-| 4 | 소개 영상 | 홍보영상 v2 (30초, 자막본) + 포스터 이미지 |
-| 5 | 이용 방법 | 홍윤 베이커리 앱 캡처 4장 + 01~04 숫자 스텝 |
-| 6 | 입점 · 제휴 | 사장님 입점 문의(전화·문자·이메일) + 입점 절차 3단계, 매장 빵 실사 사진 |
-| 7 | 푸터 | 브랜드 정보, 개인정보 수집 없음 안내 |
+| 1 | 헤더 | 로고, 메뉴(추천 베이커리·전체 20곳·소개 영상·이용 방법·입점 문의), '굿빵 앱 열기' 버튼(모바일에서는 햄버거 메뉴만) |
+| 2 | 히어로 | `전북 동네 빵집 케이크를 한눈에 보고, 미리 예약`, 굿빵 앱 첫 화면 스마트폰 목업 |
+| 3 | 지표 바 | 20곳 · 20년 · 최소 2일 전 · 매장 결제 |
+| 4 | 추천 베이커리 | 굿빵 앱에 등록된 전주·군산·정읍 빵집 14곳 롤링 카드 (3.5초 자동 전환, 좌우 버튼, 1 / N 카운터) |
+| 5 | 전체 베이커리 | 간판 사진이 있는 **20곳** 카드(지역 필터: 전체 20 / 전주 11 / 군산 5 / 익산 2 / 정읍 2), 앱 예약 11곳 배지 |
+| 6 | 왜 굿빵 | 동네 장인의 케이크 / 가격을 보고 미리 예약 / 만든 곳에서 직접 픽업 |
+| 7 | 소개 영상 | 홍보영상 v2 (30초) + 포스터 이미지 |
+| 8 | 이용 방법 | 앱 캡처 4장 + 01~04 숫자 스텝 |
+| 9 | FAQ | 5개 질문 아코디언 |
+| 10 | 입점 문의 | 사장님 입점 문의(전화·문자·이메일) + 케이크 사진 |
+| 11 | 푸터 | 브랜드 정보, 개인정보 수집 없음 안내, 모바일 하단 고정 CTA |
 
 ### 꼭 지켜야 하는 안내 문구
 
-- **픽업 최소 2일 전 예약** — 히어로 안내줄, 특징 3번째 카드, 이용 방법 4단계, 하단 안내, 푸터에 표기
+- **픽업 최소 2일 전 예약** — 히어로 안내줄, 지표 바, 이용 방법, FAQ, 푸터에 표기
 - **결제는 매장에서 픽업할 때** (온라인 결제 아님) — 같은 위치에 표기
 
 ## 폴더 구조
 
 ```
 goodbbang-website/
-├─ index.html                  ← 페이지 본문 (문구 수정은 여기서 / 맨 아래 <script>는 모바일 메뉴·영상 버튼)
+├─ index.html                  ← 페이지 본문 + 내부 CSS + 스크립트(모바일 메뉴·지역 필터·롤링·영상·FAQ)
 ├─ README.md
 └─ assets/
-   ├─ css/style.css            ← 색·여백·글자 크기 (맨 위 :root 값)
    ├─ fonts/PretendardVariable.woff2   ← 한글 폰트(자체 포함)
-   ├─ video/goodbbang-promo-30s.mp4    ← 홍보영상 v2
+   ├─ video/goodbbang-promo-30s.mp4    ← 홍보영상 v2 (30초)
    └─ img/
-      ├─ app-screen-home.jpg/.webp ← 히어로 스마트폰 목업 (굿빵 앱 첫 화면, 780×1688)
-      ├─ cake-hero-main·01·02, app-screen-cake   ← 이전 히어로 이미지 (지금은 쓰지 않음, 보관용)
-      ├─ store-bread.jpg/.webp     ← 입점 섹션 (매장 소금빵 바구니, 1000×750)
-      ├─ rolling/              ← 추천 베이커리 카드 사진 14곳 (1200×900, webp+jpg)
-      │   ├─ myeongjindang·cheonsa·hanibi·tiffany·songhyeonok·itsbread
-      │   ├─ mozart·jeongcheol·wonbaekdang·jungwoohyun·kimjingon
-      │   └─ hongyun·baguette·amiance
-      ├─ app-01~04.jpg         ← 홍윤 베이커리 앱 캡처 4장
-      ├─ video-poster.jpg      ← 영상 대표 이미지
-      ├─ og-image.jpg          ← 카톡·SNS 공유 미리보기 (1200×630, 귤 케이크 사진)
-      ├─ goodbbang-logo.png    ← 헤더·푸터 굿빵 마스코트 로고 (투명 배경, 원본 93×93)
-      └─ favicon.png(64) · favicon-32.png · favicon-180.png   ← 탭 아이콘(마스코트, 크림 배경 둥근 사각)
+      ├─ bakeries/              ← 전체 베이커리 카드 간판·외관 사진 20장 (긴 변 1400px, JPEG q84)
+      ├─ rolling/               ← 추천 베이커리 카드 사진 14곳 (1200×900, WebP)
+      ├─ app-screen-home.jpg/.webp ← 히어로 스마트폰 목업
+      ├─ cake-hero-02.jpg/.webp ← 입점 문의 섹션 케이크 사진
+      ├─ app-01~04.jpg          ← 이용 방법 앱 캡처 4장
+      ├─ video-poster.jpg       ← 영상 대표 이미지
+      ├─ og-image.jpg           ← 카톡·SNS 공유 미리보기 (1200×630)
+      ├─ goodbbang-logo.png     ← 헤더·푸터 굿빵 마스코트 로고
+      └─ favicon.png(64) · favicon-32.png · favicon-180.png   ← 탭 아이콘
 ```
 
 ## 사진 출처
 
-모두 대표님 구글 드라이브(`kissthesky4103@gmail.com`)의 `케이크 폴더`, `빵 폴더`에 있던 실제 매장 케이크·빵 사진입니다.
-전주·군산 매장(홍윤 베이커리, 잇츠 브레드, 리 베이커리) 제품이며, 상호가 드러나는 사진(브랜드 라벨·가격표·진열장 명판)은 사용하지 않았습니다.
-웹용으로 4:5·1:1·4:3 비율로 잘라 1000~1200px로 줄이고, JPEG(quality 88)와 WebP(quality 82) 두 가지로 저장했습니다.
+- `assets/img/bakeries/` 20장: 대표님 구글 드라이브(`kissthesky4103@gmail.com`) `빵 폴더`의 실제 매장 간판·외관 사진을 긴 변 1400px·JPEG(quality 84)로 줄인 것입니다. 파일명은 매장 slug(`myeongjindang.jpg` 등)입니다.
+- `assets/img/rolling/` 14장: 굿빵 앱에 등록된 각 매장의 케이크 사진 원본을 4:3(1200×900) WebP로 저장한 것입니다.
+- 나머지 케이크·빵 사진도 같은 드라이브의 `케이크 폴더`, `빵 폴더` 원본이며, 상호가 드러나는 가격표·명판은 사용하지 않았습니다.
 
-추천 베이커리 카드 사진(`assets/img/rolling/`)은 굿빵 앱에 등록된 각 매장의 케이크 사진 원본을 4:3(1200×900)으로 잘라 JPEG(quality 86)·WebP(quality 82)로 저장한 것입니다. 정철브레드 카드만 앱 원본이 작아(600px) 확대해 쓰고 있습니다.
-
-## 올리는 방법 (가비아 호스팅 · goodbread.ai.kr)
+## 올리는 방법
 
 1. `goodbbang-website` 폴더 **안의 내용물**(index.html, assets 폴더)을 호스팅의 웹 루트(보통 `www` 또는 `public_html`)에 그대로 업로드합니다.
 2. `index.html`이 `https://내도메인/index.html` 또는 `https://내도메인/` 으로 열리면 완료입니다.
@@ -70,28 +68,23 @@ goodbbang-website/
 
 ## 자주 고칠 곳
 
-- **연락처**: index.html에서 `연락처: 실제 사용할 번호·메일로` 주석 아래 `tel:`, `sms:`, `mailto:` 세 곳
-  (현재는 `010-2653-4103`, `kissthesky4103@gmail.com`으로 넣어 두었습니다. 게시 전 꼭 확인해 주세요.)
-- **굿빵 앱 주소**: `https://goodbbang.glide.page/dl/97848f` — 검색해서 나오는 4곳 모두 바꾸면 됩니다.
-- **영상 교체**: `assets/video/goodbbang-promo-30s.mp4` 파일을 같은 이름으로 바꾸고, `assets/img/video-poster.jpg`도 새 대표 이미지로 바꿔 주세요.
-- **사진 교체**: `app-screen-home`(히어로 폰 목업)과 `store-bread`(입점 섹션) 이름으로 jpg와 webp를 함께 바꿔 주세요. (`<picture>`가 webp를 먼저 읽습니다.)
-- **색 바꾸기**: `assets/css/style.css` 맨 위 `:root`의 `--brown`, `--copper`, `--cream` 값만 바꿔도 전체 톤이 바뀝니다.
+- **연락처**: index.html의 `tel:`, `sms:`, `mailto:` (현재 `010-2653-4103`, `kissthesky4103@gmail.com`)
+- **굿빵 앱 주소**: `https://goodbbang.glide.page/dl/97848f` — 검색해서 나오는 곳 모두 바꾸면 됩니다.
+- **영상 교체**: `assets/video/goodbbang-promo-30s.mp4`를 같은 이름으로 바꾸고 `assets/img/video-poster.jpg`도 교체
+- **매장 사진 교체**: `assets/img/bakeries/<매장slug>.jpg`를 같은 이름으로 바꾸면 됩니다. 사진이 준비된 매장을 추가할 때는 카드(`<li class="store-card">`)를 복사해 지역(`data-region`)·상호·주소·영업시간을 고치고, 위쪽 지역 필터 숫자와 `전체 N곳` 표기, 지표 바 숫자를 함께 맞춰 주세요.
+- **색 바꾸기**: `index.html` 맨 위 `<style>`의 `:root`에 있는 `--brown`, `--copper`, `--cream` 값
 
 ## 지금 공개된 주소 (GitHub Pages)
 
 - **https://kissthesky4103-source.github.io/goodbbang-web/**
 - 저장소: `kissthesky4103-source/goodbbang-web` (Public) / 게시 위치: **`gh-pages` 브랜치** (`/` 루트, HTTPS 적용)
-- 이유: Pickle의 GitHub 연동 권한으로는 저장소 Settings의 Pages 설정을 바꿀 수 없어, `gh-pages` 브랜치를 올렸을 때 자동으로 게시가 켜졌습니다.
 - **수정할 때**: `main` 브랜치에 커밋한 뒤 `git push origin main` 과 `git push origin main:gh-pages` 를 **둘 다** 실행합니다.
-- 저장소 Settings → Pages에서 Source를 `main` / `/ (root)` 로 바꾸면, 그때부터는 `main`만 올리면 되고 `gh-pages` 브랜치는 지워도 됩니다.
 
-## 확인한 것 (2026-12-02 리뉴얼)
+## 확인한 것 (2026-12-03, 20곳 반영 후 라이브 재검증)
 
-- 1920px·768px·390px에서 가로 스크롤 없음, 레이아웃 깨짐 없음
-- 이미지 8장 모두 로드(깨진 이미지 0), 영상 재생 확인
-- 외부 링크(굿빵 앱)는 모두 새 창(`target="_blank" rel="noopener noreferrer"`)으로 열림
-- 모바일 메뉴 열림/닫힘, 영상 재생 버튼 동작 확인
-- 폼·회원가입·개인정보 수집 요소 없음
-- 캐릭터·이모지 이미지(`char-*.jpg`, `brand-card.jpg`)는 모두 삭제하고 사진으로 교체
+- 1440px·390px 가로 오버플로 0, 콘솔 오류 0, 실패 요청 0, 깨진 이미지 0
+- 전체 베이커리 카드 20개, '사진 준비 중' 0건, `이상호` 0건
+- 지역 필터: 전체 20 / 전주 11 / 군산 5 / 익산 2 / 정읍 2 — 클릭 시 카드 수와 안내 문구 일치
+- 모바일(390px) 헤더: '굿빵 앱 열기' 숨김, 햄버거 버튼만 노출
 
 > 참고: `index.html`을 더블클릭해 열면(파일 직접 열기) 브라우저 보안 규칙 때문에 Pretendard 폰트만 적용되지 않고 기본 한글 폰트로 보입니다. 이미지·영상은 정상입니다. 웹서버에 올리면 폰트까지 그대로 나옵니다.
