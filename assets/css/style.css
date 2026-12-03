@@ -481,6 +481,17 @@ button { font: inherit; color: inherit; }
   margin-top: 22px;
 }
 .rolling-dots { display: flex; align-items: center; gap: 9px; }
+.rolling-dots.is-hidden { display: none; }
+.rolling-count {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--muted);
+  font-size: .9375rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .01em;
+}
+.rolling-count b { color: var(--ink); font-weight: 700; }
 .rolling-dot {
   width: 9px;
   height: 9px;
