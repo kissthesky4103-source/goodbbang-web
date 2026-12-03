@@ -11,7 +11,7 @@
 
 | 순서 | 섹션 | 내용 |
 | --- | --- | --- |
-| 1 | 히어로 | 슬로건, '굿빵 앱 바로 열기' 주 버튼, 케이크 실사 사진 3장, 지역·메뉴·수령 정보 |
+| 1 | 히어로 | 슬로건, '굿빵 앱 바로 열기' 주 버튼, 굿빵 앱 실제 첫 화면(베이커리 정보) 스마트폰 목업, 지역·메뉴·수령 정보 |
 | 2 | 추천 베이커리 | 굿빵 앱에 등록된 전주·군산·정읍 빵집 14곳 롤링 카드 (3.5초 자동 전환, 좌우 버튼, 1 / N 카운터) |
 | 3 | 왜 굿빵인가 | 매장 탐색 / 실제 메뉴와 가격 / 픽업 예약 3가지 |
 | 4 | 소개 영상 | 홍보영상 v2 (30초, 자막본) + 포스터 이미지 |
@@ -35,9 +35,8 @@ goodbbang-website/
    ├─ fonts/PretendardVariable.woff2   ← 한글 폰트(자체 포함)
    ├─ video/goodbbang-promo-30s.mp4    ← 홍보영상 v2
    └─ img/
-      ├─ cake-hero-main.jpg/.webp  ← 히어로 메인 (복숭아 생크림 케이크, 1200×1500)
-      ├─ cake-hero-01.jpg/.webp    ← 히어로 우측 위 (망고 케이크, 1000×1000)
-      ├─ cake-hero-02.jpg/.webp    ← 히어로 우측 아래 (귤 케이크, 1000×1000)
+      ├─ app-screen-home.jpg/.webp ← 히어로 스마트폰 목업 (굿빵 앱 첫 화면, 780×1688)
+      ├─ cake-hero-main·01·02, app-screen-cake   ← 이전 히어로 이미지 (지금은 쓰지 않음, 보관용)
       ├─ store-bread.jpg/.webp     ← 입점 섹션 (매장 소금빵 바구니, 1000×750)
       ├─ rolling/              ← 추천 베이커리 카드 사진 14곳 (1200×900, webp+jpg)
       │   ├─ myeongjindang·cheonsa·hanibi·tiffany·songhyeonok·itsbread
@@ -75,7 +74,7 @@ goodbbang-website/
   (현재는 `010-2653-4103`, `kissthesky4103@gmail.com`으로 넣어 두었습니다. 게시 전 꼭 확인해 주세요.)
 - **굿빵 앱 주소**: `https://goodbbang.glide.page/dl/97848f` — 검색해서 나오는 4곳 모두 바꾸면 됩니다.
 - **영상 교체**: `assets/video/goodbbang-promo-30s.mp4` 파일을 같은 이름으로 바꾸고, `assets/img/video-poster.jpg`도 새 대표 이미지로 바꿔 주세요.
-- **사진 교체**: `cake-hero-main`, `cake-hero-01`, `cake-hero-02`, `store-bread` 네 이름으로 jpg와 webp를 함께 바꿔 주세요. (`<picture>`가 webp를 먼저 읽습니다.)
+- **사진 교체**: `app-screen-home`(히어로 폰 목업)과 `store-bread`(입점 섹션) 이름으로 jpg와 webp를 함께 바꿔 주세요. (`<picture>`가 webp를 먼저 읽습니다.)
 - **색 바꾸기**: `assets/css/style.css` 맨 위 `:root`의 `--brown`, `--copper`, `--cream` 값만 바꿔도 전체 톤이 바뀝니다.
 
 ## 지금 공개된 주소 (GitHub Pages)
