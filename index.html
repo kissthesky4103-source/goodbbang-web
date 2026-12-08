@@ -496,7 +496,7 @@
               굿빵 앱 바로 열기<span class="sr-only"> (새 창)</span><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg>
             </a>
             <a class="btn btn-secondary" href="#film">
-              <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>30초 소개 영상
+              <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>소개 영상 보기
             </a>
           </div>
           <p class="hero-note">픽업 최소 2일 전 예약 · 결제는 매장에서 픽업 시</p>
@@ -1066,15 +1066,15 @@
     <section class="section ruled" id="film" aria-labelledby="film-title">
       <div class="narrow">
         <div class="center-head">
-          <p class="eyebrow">BRAND FILM</p><h2 id="film-title">30초로 만나는 굿빵</h2>
+          <p class="eyebrow">BRAND FILM</p><h2 id="film-title">영상으로 만나는 굿빵</h2>
           <p>케이크를 고르는 순간부터 매장에서 받기까지.</p>
         </div>
         <div class="video-stage">
-          <video id="promo" width="1280" height="720" controls playsinline preload="none" poster="assets/img/video-poster.jpg" aria-label="굿빵 30초 소개 영상">
-            <source src="assets/video/goodbbang-promo-30s.mp4" type="video/mp4">
+          <video id="promo" width="1920" height="1080" controls playsinline preload="metadata" poster="assets/img/video-poster.jpg" aria-label="굿빵 소개 영상">
+            <source src="assets/video/goodbbang-promo.mp4" type="video/mp4">
             브라우저에서 영상을 재생할 수 없습니다. 아래 이용 방법에서 예약 절차를 확인해 주세요.
           </video>
-          <button class="play-cover" id="play-film" type="button" aria-label="굿빵 30초 소개 영상 재생" aria-controls="promo" hidden>
+          <button class="play-cover" id="play-film" type="button" aria-label="굿빵 소개 영상 재생" aria-controls="promo" hidden>
             <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>
           </button>
         </div>
@@ -1440,7 +1440,7 @@
         video.controls = false;
         video.currentTime = 0;
         play.hidden = false;
-        play.setAttribute('aria-label', '굿빵 30초 소개 영상 다시 재생');
+        play.setAttribute('aria-label', '굿빵 소개 영상 다시 재생');
         if (document.activeElement === video) play.focus({ preventScroll: true });
       });
     })();

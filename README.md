@@ -17,7 +17,7 @@
 | 4 | 추천 베이커리 | 아래 전체 26곳과 같은 명단에서 고른 **12곳** 롤링 카드 (3.5초 자동 전환, 좌우 버튼, 1 / 12 카운터, 카드마다 주소·전화) |
 | 5 | 전체 베이커리 | 간판 사진이 있는 **26곳** 카드(지역 필터: 전체 26 / 전주 15 / 군산 5 / 익산 2 / 정읍 2 / 김제 1 / 완주 1), 앱 예약 10곳 배지, 카드마다 주소·전화(`tel:` 링크) |
 | 6 | 왜 굿빵 | 동네 장인의 케이크 / 가격을 보고 미리 예약 / 만든 곳에서 직접 픽업 |
-| 7 | 소개 영상 | 홍보영상 v2 (30초) + 포스터 이미지 |
+| 7 | 소개 영상 | 브랜드 필름(여성 내레이션, 39초, 1080p) + 포스터 이미지 |
 | 8 | 이용 방법 | 앱 캡처 4장 + 01~04 숫자 스텝 |
 | 9 | FAQ | 5개 질문 아코디언 |
 | 10 | 입점 문의 | 사장님 입점 문의(전화·문자·이메일) + 케이크 사진 |
@@ -37,7 +37,7 @@ goodbbang-website/
 ├─ README.md
 └─ assets/
    ├─ fonts/PretendardVariable.woff2   ← 한글 폰트(자체 포함)
-   ├─ video/goodbbang-promo-30s.mp4    ← 홍보영상 v2 (30초)
+   ├─ video/goodbbang-promo.mp4        ← 브랜드 필름(여성 내레이션 39초, 1080p H.264 faststart 12MB)
    └─ img/
       ├─ bakeries/              ← 전체 베이커리 카드 간판·외관 사진 26장 (긴 변 1200px, JPEG q84)
       ├─ rolling/               ← 추천 베이커리 카드 사진 12곳 (1200×900, WebP) — 쓰지 않는 itsbread·jeongcheol 2장은 보관
@@ -71,7 +71,7 @@ goodbbang-website/
 
 - **연락처**: index.html의 `tel:`, `sms:`, `mailto:` (현재 `010-2653-4103`, `kissthesky4103@gmail.com`)
 - **굿빵 앱 주소**: `https://goodbbang.glide.page/dl/97848f` — 검색해서 나오는 곳 모두 바꾸면 됩니다.
-- **영상 교체**: `assets/video/goodbbang-promo-30s.mp4`를 같은 이름으로 바꾸고 `assets/img/video-poster.jpg`도 교체
+- **영상 교체**: `assets/video/goodbbang-promo.mp4`를 같은 이름으로 바꾸고 `assets/img/video-poster.jpg`도 교체 (권장: 1920×1080 H.264, `-movflags +faststart`, 10~18MB)
 - **매장 사진 교체**: `assets/img/bakeries/<매장slug>.jpg`를 같은 이름으로 바꾸면 됩니다. 사진이 준비된 매장을 추가할 때는 카드(`<li class="store-card">`)를 복사해 지역(`data-region`)·상호·자격·영업시간을 고치고, 위쪽 지역 필터 숫자와 `전체 N곳` 표기, 지표 바 숫자를 함께 맞춰 주세요.
 - **매장 주소·전화**: 26곳 카드의 `<dt>주소</dt>` 값과 `<p class="store-tel">`의 `tel:` 번호, 추천 카드의 `store-data` 값을 함께 고칩니다. 원본은 구글 시트 `굿빵_입점업체DB_통합_RAG포함`의 `AI_RAG_DB_입점순서` 탭입니다.
 - **색 바꾸기**: `index.html` 맨 위 `<style>`의 `:root`에 있는 `--brown`, `--copper`, `--cream` 값
