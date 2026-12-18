@@ -444,7 +444,7 @@
       *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
     }
 
-    /* 굿빵 추천 도우미 (시안) — 서버·외부 API 없이 페이지의 26곳 정보로만 동작 */
+    /* 굿빵 추천 도우미 — 서버·외부 API 없이 페이지의 26곳 정보로만 동작 */
     html.gba-lock, html.gba-lock body { overflow: hidden; }
     .gba-fab {
       position: fixed; right: 24px; bottom: 24px; z-index: 40;
@@ -1330,7 +1330,7 @@
     </div>
   </footer>
 
-  <!-- 굿빵 추천 도우미 (시안): 서버·외부 API 없이 페이지의 26곳 정보로만 동작 -->
+  <!-- 굿빵 추천 도우미: 서버·외부 API 없이 페이지의 26곳 정보로만 동작 -->
   <button type="button" class="gba-fab" id="gba-open" aria-haspopup="dialog" aria-controls="gba-dialog" aria-expanded="false">
     <span class="gba-fab-icon" aria-hidden="true"><svg class="icon"><use href="#i-chat"/></svg></span>
     <span>케이크 추천 도우미</span>
@@ -1637,7 +1637,7 @@
     })();
   </script>
   <script>
-    /* 굿빵 추천 도우미 (시안)
+    /* 굿빵 추천 도우미
        서버·외부 API·추가 비용 없이, 이 페이지에 이미 있는 26곳 베이커리 카드와
        추천 베이커리 12곳의 '대표 메뉴'를 그대로 읽어 클라이언트에서만 동작합니다.
        새로운 매장 정보를 지어내지 않으며, 값이 없는 항목은 '확인 중'으로 표시합니다. */
