@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#FAF7F2">
-  <meta name="description" content="전북 6개 시군 26곳의 명인·장인 베이커리 케이크를 굿빵 앱에서 미리 예약하세요. 원하는 날짜에 매장에서 픽업하고 결제합니다.">
+  <meta name="description" content="전북 6개 시군 27곳의 명인·장인 베이커리 케이크를 굿빵 앱에서 미리 예약하세요. 원하는 날짜에 매장에서 픽업하고 결제합니다.">
   <title>굿빵 GOODBBANG | 전북 명인 베이커리 케이크 예약</title>
   <link rel="canonical" href="https://goodbread.ai.kr/">
   <meta name="naver-site-verification" content="47bf6dd1dfc5eb7f8b3689b6d63a03f37f78c5de" />
@@ -14,7 +14,7 @@
   <meta property="og:site_name" content="굿빵">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:title" content="굿빵 | 전북 명인 베이커리 케이크 예약">
-  <meta property="og:description" content="전북 6개 시군 26곳의 명인·장인 베이커리 케이크를 굿빵 앱에서 미리 예약하고, 원하는 날짜에 매장에서 픽업하세요.">
+  <meta property="og:description" content="전북 6개 시군 27곳의 명인·장인 베이커리 케이크를 굿빵 앱에서 미리 예약하고, 원하는 날짜에 매장에서 픽업하세요.">
   <meta property="og:url" content="https://goodbread.ai.kr/">
   <meta property="og:image" content="https://goodbread.ai.kr/assets/img/og-image.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -194,6 +194,7 @@
     .card-region { margin-bottom: 7px; color: var(--muted); font-size: 13px; font-weight: 600; }
     .card-body h3 { color: var(--brown); font-size: clamp(21px, 1.85vw, 26px); letter-spacing: -.035em; }
     .signature { margin-top: 18px; margin-bottom: 20px; }
+    .roll-deal { display: inline-flex; align-self: flex-start; margin: -8px 0 0; padding: 4px 11px; border-radius: 999px; background: var(--caramel); color: var(--white); font-size: 13px; font-weight: 700; }
     .signature small { display: block; margin-bottom: 3px; color: var(--muted); font-weight: 600; font-size: 12px; }
     .store-data { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 5px 10px; margin-top: auto; padding-block: 17px; border-top: 1px solid var(--line); font-size: 14px; }
     .store-data dt { color: var(--muted); }
@@ -391,7 +392,7 @@
       .foot-bottom { display: grid; }
     }
 
-    /* 전체 26곳 베이커리 */
+    /* 전체 27곳 베이커리 */
     .region-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .chip { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--white); font-size: 15px; color: var(--muted); }
     .chip span { font-variant-numeric: tabular-nums; font-size: 13px; color: var(--caramel); }
@@ -409,6 +410,7 @@
     .store-meta { display: flex; align-items: center; gap: 8px; font-size: 12px; }
     .store-meta .region { padding: 3px 9px; border-radius: 999px; background: var(--soft); color: var(--brown); font-weight: 600; }
     .badge-app { padding: 3px 9px; border-radius: 999px; border: 1px solid var(--caramel); color: var(--caramel); font-weight: 600; }
+    .badge-deal { padding: 3px 9px; border-radius: 999px; background: var(--caramel); color: var(--white); font-weight: 700; }
     .store-card h3 { font-size: 19px; line-height: 1.35; }
     .store-qual { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
     .store-qual span { padding: 3px 9px; border-radius: 999px; background: var(--soft); font-size: 11.5px; line-height: 1.5; color: var(--brown); font-weight: 600; }
@@ -444,7 +446,7 @@
       *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
     }
 
-    /* 굿빵 추천 도우미 — 서버·외부 API 없이 페이지의 26곳 정보로만 동작 */
+    /* 굿빵 추천 도우미 — 서버·외부 API 없이 페이지의 27곳 정보로만 동작 */
     html.gba-lock, html.gba-lock body { overflow: hidden; }
     .gba-fab {
       position: fixed; right: 24px; bottom: 24px; z-index: 40;
@@ -521,6 +523,7 @@
     .gba-name { margin: 0; font-size: 16px; font-weight: 800; line-height: 1.35; letter-spacing: -.03em; color: var(--ink); }
     .gba-qual { font-size: 11.5px; font-weight: 600; line-height: 1.5; color: var(--brown); }
     .gba-award { font-size: 11.5px; line-height: 1.5; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+    .gba-deal { justify-self: start; padding: 2px 8px; border-radius: 999px; background: var(--caramel); color: var(--white); font-size: 11px; font-weight: 700; line-height: 1.5; }
     .gba-reason { display: flex; align-items: flex-start; gap: 8px; padding: 7px 10px; border-radius: 10px; background: #FBF4EC; font-size: 12.5px; font-weight: 600; line-height: 1.55; color: var(--brown); }
     .gba-reason b { flex: none; font-weight: 800; color: var(--caramel); }
     .gba-facts { display: grid; gap: 3px; margin: 0; }
@@ -605,7 +608,7 @@
       </a>
       <nav class="main-nav" id="main-nav" aria-label="주 메뉴">
         <a href="#bakeries">추천 베이커리</a>
-        <a href="#all-bakeries">전체 26곳</a>
+        <a href="#all-bakeries">전체 27곳</a>
         <a href="#film">소개 영상</a>
         <a href="#how">이용 방법</a>
         <a href="#partners">입점 문의</a>
@@ -657,7 +660,7 @@
 
     <section class="metrics" aria-label="굿빵 한눈에 보기">
       <dl class="wrap metric-grid">
-        <div><dt>26곳</dt><dd>전북 명인·장인 베이커리</dd></div>
+        <div><dt>27곳</dt><dd>전북 명인·장인 베이커리</dd></div>
         <div><dt>30년 이상</dt><dd>대표 제과·제빵 현장 경력</dd></div>
         <div><dt>최소 2일 전</dt><dd>케이크 픽업 예약</dd></div>
         <div><dt>매장 결제</dt><dd>픽업할 때 매장에서 직접 결제</dd></div>
@@ -867,11 +870,28 @@
                   <a class="text-link" href="https://goodbbang.glide.page/dl/97848f" target="_blank" rel="noopener noreferrer">굿빵 앱에서 보기<span class="sr-only"> — 정읍 아미앙스 베이커리, 새 창</span><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
                 </div>
               </article>
+              <article class="bakery" data-bakery="itsbread">
+                <img src="assets/img/rolling/itsbread.webp" width="800" height="600" loading="lazy" alt="블루베리를 가득 올린 잇츠브레드의 블루베리 케이크">
+                <div class="card-body">
+                  <p class="card-region">전주 · 제과제빵 명인 · 전북명인</p>
+                  <h3>전주 잇츠 브레드</h3>
+                  <p class="signature"><small>대표 메뉴</small>블루베리·망고·딸기 생크림 케이크와 유산균 발효빵</p>
+                  <p class="roll-deal">굿빵 회원 전품목 5% 할인</p>
+                  <dl class="store-data">
+                    <dt>주소</dt><dd>전북특별자치도 전주시 기린대로 693</dd>
+                    <dt>영업</dt><dd>09:00~21:00</dd>
+                    <dt>휴무</dt><dd>매주 월요일</dd>
+                    <dt>전화</dt><dd><a href="tel:063-211-6943">063)211-6943</a></dd>
+                    <dt>주차</dt><dd>불가</dd>
+                  </dl>
+                  <a class="text-link" href="https://goodbbang.glide.page/dl/97848f" target="_blank" rel="noopener noreferrer">굿빵 앱에서 보기<span class="sr-only"> — 전주 잇츠 브레드, 새 창</span><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
+                </div>
+              </article>
             </div>
           </div>
           <div class="roll-controls" hidden>
             <div class="roll-status">
-              <span class="counter" aria-hidden="true"><b id="slide-current">01</b> / <span id="slide-total">12</span></span>
+              <span class="counter" aria-hidden="true"><b id="slide-current">01</b> / <span id="slide-total">13</span></span>
               <div class="dots" role="group" aria-label="첫 번째로 표시할 매장 선택"></div>
             </div>
             <div class="roll-buttons">
@@ -889,14 +909,25 @@
     <section class="section ruled" id="all-bakeries" aria-labelledby="all-title">
       <div class="wrap">
         <div class="section-head">
-          <div><p class="eyebrow">ALL BAKERIES</p><h2 id="all-title">전북 베이커리 26곳</h2></div>
-          <p>굿빵이 전북 6개 시군에서 직접 찾아가 기록한 동네 빵집입니다.<br>이 중 10곳은 굿빵 앱에서 케이크를 예약할 수 있습니다.</p>
+          <div><p class="eyebrow">ALL BAKERIES</p><h2 id="all-title">전북 베이커리 27곳</h2></div>
+          <p>굿빵이 전북 6개 시군에서 직접 찾아가 기록한 동네 빵집입니다.<br>이 중 11곳은 굿빵 앱에서 케이크를 예약할 수 있습니다.</p>
         </div>
         <div class="region-filter" role="group" aria-label="지역으로 보기">
-          <button type="button" class="chip is-active" data-region="all" aria-pressed="true">전체 <span>26</span></button><button type="button" class="chip" data-region="전주" aria-pressed="false">전주 <span>15</span></button><button type="button" class="chip" data-region="군산" aria-pressed="false">군산 <span>5</span></button><button type="button" class="chip" data-region="익산" aria-pressed="false">익산 <span>2</span></button><button type="button" class="chip" data-region="정읍" aria-pressed="false">정읍 <span>2</span></button><button type="button" class="chip" data-region="김제" aria-pressed="false">김제 <span>1</span></button><button type="button" class="chip" data-region="완주" aria-pressed="false">완주 <span>1</span></button>
+          <button type="button" class="chip is-active" data-region="all" aria-pressed="true">전체 <span>27</span></button><button type="button" class="chip" data-region="전주" aria-pressed="false">전주 <span>16</span></button><button type="button" class="chip" data-region="군산" aria-pressed="false">군산 <span>5</span></button><button type="button" class="chip" data-region="익산" aria-pressed="false">익산 <span>2</span></button><button type="button" class="chip" data-region="정읍" aria-pressed="false">정읍 <span>2</span></button><button type="button" class="chip" data-region="김제" aria-pressed="false">김제 <span>1</span></button><button type="button" class="chip" data-region="완주" aria-pressed="false">완주 <span>1</span></button>
         </div>
-        <p class="filter-status" id="filter-status" role="status" aria-live="polite">전체 26곳을 보고 있습니다.</p>
+        <p class="filter-status" id="filter-status" role="status" aria-live="polite">전체 27곳을 보고 있습니다.</p>
         <ul class="store-grid" id="store-grid">
+      <li class="store-card" data-region="전주">
+        <figure class="store-photo"><img src="assets/img/bakeries/itsbread.jpg" width="1200" height="900" loading="lazy" alt="잇츠브레드 매장 모습"></figure>
+        <div class="store-body">
+          <p class="store-meta"><span class="region">전주</span><span class="badge-app">앱 예약</span><span class="badge-deal">굿빵 회원 전품목 5% 할인</span></p>
+          <h3>잇츠브레드</h3>
+          <p class="store-qual"><span>제과제빵 명인</span><span>전북명인</span><span>경력 39년</span><span class="q-award" title="2019년 대한제과협회 회장 표창">수상</span></p>
+          <dl class="store-facts"><div class="fact-addr"><dt>주소</dt><dd>전북특별자치도 전주시 기린대로 693</dd></div><div><dt>영업</dt><dd>09:00~21:00</dd></div><div><dt>휴무</dt><dd>매주 월요일</dd></div><div><dt>주차</dt><dd>불가</dd></div><div><dt>빵 나오는 시간</dt><dd>08:00</dd></div></dl>
+          <p class="store-tel"><span>전화</span><a href="tel:063-211-6943">063)211-6943</a></p>
+          <a class="store-link" href="https://goodbbang.glide.page/dl/97848f" target="_blank" rel="noopener noreferrer">앱에서 케이크 보기<span class="sr-only"> — 잇츠브레드 (새 창)</span><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
+        </div>
+      </li>
       <li class="store-card" data-region="전주">
         <figure class="store-photo"><img src="assets/img/bakeries/jungwoohyun.jpg" width="675" height="1200" loading="lazy" alt="이중현제빵소 매장 모습"></figure>
         <div class="store-body">
@@ -1330,7 +1361,7 @@
     </div>
   </footer>
 
-  <!-- 굿빵 추천 도우미: 서버·외부 API 없이 페이지의 26곳 정보로만 동작 -->
+  <!-- 굿빵 추천 도우미: 서버·외부 API 없이 페이지의 27곳 정보로만 동작 -->
   <button type="button" class="gba-fab" id="gba-open" aria-haspopup="dialog" aria-controls="gba-dialog" aria-expanded="false">
     <span class="gba-fab-icon" aria-hidden="true"><svg class="icon"><use href="#i-chat"/></svg></span>
     <span>케이크 추천 도우미</span>
@@ -1343,7 +1374,7 @@
         <span class="gba-avatar" aria-hidden="true"><img src="assets/img/goodbbang-logo.png" width="36" height="36" alt=""></span>
         <div>
           <h2 class="gba-title" id="gba-title">굿빵 추천 도우미</h2>
-          <p class="gba-sub">전북 베이커리 26곳 정보에서 찾아드려요</p>
+          <p class="gba-sub">전북 베이커리 27곳 정보에서 찾아드려요</p>
         </div>
         <button type="button" class="gba-close" data-gba-close aria-label="추천 도우미 닫기"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
       </header>
@@ -1638,8 +1669,8 @@
   </script>
   <script>
     /* 굿빵 추천 도우미
-       서버·외부 API·추가 비용 없이, 이 페이지에 이미 있는 26곳 베이커리 카드와
-       추천 베이커리 12곳의 '대표 메뉴'를 그대로 읽어 클라이언트에서만 동작합니다.
+       서버·외부 API·추가 비용 없이, 이 페이지에 이미 있는 27곳 베이커리 카드와
+       추천 베이커리 13곳의 '대표 메뉴'를 그대로 읽어 클라이언트에서만 동작합니다.
        새로운 매장 정보를 지어내지 않으며, 값이 없는 항목은 '확인 중'으로 표시합니다. */
     (() => {
       'use strict';
@@ -1723,6 +1754,7 @@
             if (dt && dd) facts[dt.textContent.trim()] = dd.textContent.trim();
           });
           const telLink = card.querySelector('.store-tel a');
+          const dealEl = card.querySelector('.badge-deal');
           const roll = rolling.get(slug);
           const parkingRaw = (roll && roll.rollFacts['주차']) || facts['주차'] || '';
           const store = {
@@ -1731,6 +1763,7 @@
             name: nameEl ? nameEl.textContent.trim() : '',
             fullName: roll ? roll.fullName : '',
             app: !!card.querySelector('.badge-app'),
+            deal: dealEl ? dealEl.textContent.trim() : '',
             quals, career, award,
             address: facts['주소'] || '',
             hours: facts['영업'] || '',
@@ -1749,7 +1782,7 @@
           store.menuNorm = norm(store.menu);
           store.nameNorm = norm(store.name + ' ' + store.fullName);
           store.hay = norm([
-            store.name, store.fullName, store.region, store.quals.join(' '), store.award,
+            store.name, store.fullName, store.region, store.quals.join(' '), store.award, store.deal,
             store.address, store.hours, store.closed, store.parking, store.breadTime,
             store.menuLabel, store.menu
           ].join(' '));
@@ -1898,6 +1931,7 @@
           else if (store.nameNorm.indexOf(nk) !== -1) out.push(`상호에 ‘${k}’`);
           else if (norm(store.address).indexOf(nk) !== -1) out.push(`주소에 ‘${k}’`);
           else if (norm(store.quals.join(' ') + ' ' + store.award).indexOf(nk) !== -1) out.push(`자격·수상에 ‘${k}’`);
+          else if (store.deal && norm(store.deal).indexOf(nk) !== -1) out.push(`회원 혜택에 ‘${k}’`);
           else out.push(`매장 정보에 ‘${k}’`);
         });
         if (s.purpose === KIDS) out.push(`빵 나오는 시간 ${store.breadTime || '확인 중'}`);
@@ -1935,6 +1969,7 @@
               <h3 class="gba-name">${esc(store.name)}</h3>
               ${qualLine ? `<p class="gba-qual">${esc(qualLine)}</p>` : ''}
               ${awardLine}
+              ${store.deal ? `<p class="gba-deal">${esc(store.deal)}</p>` : ''}
             </div>
           </div>
           <p class="gba-reason"><b>추천 이유</b><span>${esc(reasons.join(' · '))}</span></p>
@@ -1976,12 +2011,12 @@
         const chips = [];
         let html = '';
         if (unknown.length) {
-          html += `<p>‘${unknown.map(esc).join('’, ‘')}’에 해당하는 정보는 굿빵 26곳 베이커리 정보에서 찾지 못했어요.</p>`;
+          html += `<p>‘${unknown.map(esc).join('’, ‘')}’에 해당하는 정보는 굿빵 27곳 베이커리 정보에서 찾지 못했어요.</p>`;
           const keepRegion = state.region;
           MENU_CHIPS.slice(0, 4).forEach(menu => {
             chips.push(`<button type="button" class="gba-chip" data-gba-kind="fresh" data-gba-value="${menu}"${keepRegion ? ' data-gba-keep-region="1"' : ''}>${keepRegion ? esc(keepRegion) + '에서 ' : ''}‘${menu}’ 찾기</button>`);
           });
-          html += '<p class="gba-lead-sub">대신 지금 등록된 대표 메뉴로 찾아보세요. (메뉴·안내 정보는 12곳만 등록되어 있어요.)</p>';
+          html += '<p class="gba-lead-sub">대신 지금 등록된 대표 메뉴로 찾아보세요. (메뉴·안내 정보는 13곳만 등록되어 있어요.)</p>';
         } else {
           html += `<p>‘${esc(describeState(state))}’ 조건을 모두 만족하는 매장이 없어요.</p>`;
           if (state.purpose === '선물용') html += '<p class="gba-lead-sub">대표 메뉴에 ‘선물용’이 표기된 매장은 전주 이중현제빵소 1곳뿐이에요.</p>';
@@ -2073,11 +2108,11 @@
           lead = `‘${esc(describeState(state))}’ 조건에 맞는 ${total}곳${total > 3 ? ' 가운데 3곳' : ''}을 찾았어요.`;
           if (total > 3) sub = `조건에 맞는 ${total}곳 중 굿빵 앱 예약이 되는 매장과 경력이 긴 매장을 우선해 3곳을 골랐어요.`;
         }
-        const menuNote = usesMenu(state) ? ' · 메뉴·안내 정보는 12곳만 등록되어 있어 그 12곳을 기준으로 찾았어요' : '';
+        const menuNote = usesMenu(state) ? ' · 메뉴·안내 정보는 13곳만 등록되어 있어 그 13곳을 기준으로 찾았어요' : '';
         const row = appendBot(`<div class="gba-result">
           <div class="gba-lead">${lead}${sub ? `<span class="gba-lead-sub">${sub}</span>` : ''}</div>
           <div class="gba-cards">${top.map(store => cardHTML(store, state)).join('')}</div>
-          <p class="gba-foot">굿빵 입점 베이커리 26곳 정보 기준${menuNote}</p>
+          <p class="gba-foot">굿빵 입점 베이커리 27곳 정보 기준${menuNote}</p>
           <div class="gba-follow">
             <p class="gba-follow-title">조건을 더해 좁혀 보기</p>
             <div class="gba-chips">${followHTML(state)}</div>
@@ -2097,7 +2132,7 @@
         window.setTimeout(() => { if (my === turnId) renderAnswer(); }, 420);
       }
 
-      /* ---------- 5. 상세 보기(페이지의 26곳 카드로 이동) ---------- */
+      /* ---------- 5. 상세 보기(페이지의 27곳 카드로 이동) ---------- */
 
       function goToStore(slug) {
         closePanel(false);
@@ -2118,7 +2153,7 @@
       /* ---------- 6. 열기·닫기·입력 ---------- */
 
       function startGreeting() {
-        appendBot(`<div class="gba-bubble"><p class="gba-hello">안녕하세요, <strong>굿빵 추천 도우미</strong>입니다.<br>아래에서 지역·상황·특징을 고르거나 궁금한 메뉴를 입력해 주세요. 전북 베이커리 <strong>26곳</strong> 정보에서 맞는 곳을 최대 3곳 찾아드려요.</p>${pickerHTML()}</div>`);
+        appendBot(`<div class="gba-bubble"><p class="gba-hello">안녕하세요, <strong>굿빵 추천 도우미</strong>입니다.<br>아래에서 지역·상황·특징을 고르거나 궁금한 메뉴를 입력해 주세요. 전북 베이커리 <strong>27곳</strong> 정보에서 맞는 곳을 최대 3곳 찾아드려요.</p>${pickerHTML()}</div>`);
         syncChips();
       }
 
