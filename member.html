@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FAF7F2">
+  <meta name="description" content="이름과 휴대폰 번호만 입력하면 굿빵 디지털 회원증이 바로 발급됩니다. 전주 잇츠브레드 전품목 5% 할인 (빵·케이크 모두).">
+  <title>굿빵 모바일 회원증 | 굿빵 GOODBBANG</title>
+  <link rel="canonical" href="https://goodbread.ai.kr/member.html">
+  <link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/img/favicon.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="assets/img/favicon-180.png">
+  <link rel="preload" href="assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face {
+      font-family: "Pretendard";
+      src: url("assets/fonts/PretendardVariable.woff2") format("woff2-variations");
+      font-weight: 45 920;
+      font-style: normal;
+      font-display: swap;
+    }
+    :root {
+      --paper: #FAF7F2;
+      --white: #FFFFFF;
+      --ink: #1E1A17;
+      --muted: #6B615A;
+      --brown: #3B2A20;
+      --caramel: #B07A4A;
+      --gold: #D8AF77;
+      --line: #E9E1D7;
+      --soft: #F1EAE1;
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      font-synthesis: none;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; min-height: 100dvh; font-size: 16px; line-height: 1.55; letter-spacing: -.02em; word-break: keep-all; overflow-wrap: break-word;
+      background:
+        radial-gradient(720px 420px at 50% -12%, #F2E4D0 0%, rgb(242 228 208 / 0%) 62%),
+        var(--paper);
+    }
+    h1, h2, h3, p, dl, dd, dt, ul { margin: 0; }
+    ul { padding: 0; list-style: none; }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; letter-spacing: inherit; }
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 3px solid var(--caramel); outline-offset: 2px; }
+    ::selection { background: #E4D0BC; color: var(--ink); }
+    .wrap { width: min(440px, calc(100% - 28px)); margin-inline: auto; }
+
+    /* ---------- 상단 ---------- */
+    .m-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 54px; padding: 0 18px; }
+    .m-brand { display: inline-flex; align-items: baseline; gap: 7px; font-size: 18px; font-weight: 850; letter-spacing: -.03em; color: var(--brown); }
+    .m-brand span { font-size: 10.5px; font-weight: 800; letter-spacing: .16em; color: var(--caramel); }
+    .m-home { display: inline-flex; align-items: center; gap: 4px; min-height: 40px; padding: 0 4px; font-size: 13px; font-weight: 700; color: var(--muted); }
+    .m-home:hover { color: var(--brown); }
+
+    /* ---------- 가입 화면 ---------- */
+    .view { padding: 6px 0 34px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 800; letter-spacing: .16em; color: var(--caramel); }
+    .eyebrow::before { content: ""; width: 18px; height: 2px; background: var(--caramel); }
+    .signup h1 { margin-top: 8px; font-size: clamp(28px, 8vw, 34px); line-height: 1.2; letter-spacing: -.04em; font-weight: 850; color: var(--brown); }
+    .signup .lead { margin-top: 8px; font-size: 14.5px; color: var(--muted); }
+    .form-card { margin-top: 18px; padding: 20px 18px 18px; border: 1px solid var(--line); border-radius: 18px; background: var(--white); box-shadow: 0 14px 30px -22px rgb(59 42 32 / .38); }
+    .field { margin-top: 14px; }
+    .field:first-child { margin-top: 0; }
+    .field label { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 800; color: var(--brown); }
+    .field input[type="text"], .field input[type="tel"] {
+      display: block; width: 100%; height: 52px; padding: 0 14px;
+      border: 1px solid #DCD1C3; border-radius: 12px; background: #FFFDF9;
+      font-size: 17px; font-weight: 600; color: var(--ink); letter-spacing: -.01em;
+      -webkit-appearance: none; appearance: none;
+    }
+    .field input::placeholder { color: #B6AA9C; font-weight: 500; }
+    .field input:focus { border-color: var(--caramel); outline: 3px solid rgb(176 122 74 / .2); outline-offset: 0; }
+    .field input[aria-invalid="true"] { border-color: #C2543F; }
+    .field .err { margin-top: 6px; font-size: 12.5px; font-weight: 600; color: #B0452F; }
+    .check { display: flex; align-items: flex-start; gap: 9px; margin-top: 16px; font-size: 13.5px; color: var(--ink); cursor: pointer; }
+    .check input { width: 20px; height: 20px; margin: 1px 0 0; flex: none; accent-color: var(--caramel); }
+    .check em { font-style: normal; color: var(--muted); font-size: 12px; }
+    .privacy { margin-top: 14px; padding: 12px 13px; border-radius: 12px; background: var(--soft); font-size: 12px; line-height: 1.6; color: var(--muted); }
+    .privacy b { display: block; margin-bottom: 4px; font-size: 12px; font-weight: 800; color: var(--brown); }
+    .privacy li { position: relative; padding-left: 9px; }
+    .privacy li::before { content: ""; position: absolute; left: 0; top: .68em; width: 3px; height: 3px; border-radius: 50%; background: var(--caramel); }
+    .btn-submit {
+      display: block; width: 100%; min-height: 56px; margin-top: 18px; padding: 12px 16px;
+      border: 0; border-radius: 14px; cursor: pointer;
+      background: linear-gradient(135deg, #4A3527 0%, #33241B 100%); color: var(--white);
+      font-size: 16.5px; font-weight: 800; letter-spacing: -.02em;
+      box-shadow: 0 12px 22px -14px rgb(59 42 32 / .7);
+      transition: transform .15s, filter .15s;
+    }
+    .btn-submit:hover { filter: brightness(1.08); }
+    .btn-submit:active { transform: scale(.985); }
+    .btn-submit[disabled] { opacity: .7; cursor: default; }
+    .kakao-alt { margin-top: 16px; text-align: center; font-size: 13px; color: var(--muted); }
+    .kakao-alt a { display: inline-block; min-height: 40px; line-height: 40px; font-weight: 800; color: #8A6A22; text-decoration: underline; text-underline-offset: 3px; }
+    .signup-foot { margin-top: 18px; text-align: center; font-size: 11.5px; color: #93877B; }
+
+    /* ---------- 회원증 화면 ---------- */
+    .cardview { padding-top: 8px; }
+    .member-card {
+      position: relative; overflow: hidden; border-radius: 22px;
+      padding: 20px 20px 18px; color: #F8EEE0;
+      background:
+        radial-gradient(120% 90% at 100% 0%, rgb(216 175 119 / .34) 0%, rgb(216 175 119 / 0%) 56%),
+        radial-gradient(100% 80% at 0% 100%, rgb(176 122 74 / .38) 0%, rgb(176 122 74 / 0%) 62%),
+        linear-gradient(152deg, #2B1B12 0%, #3B2A20 50%, #22140D 100%);
+      border: 1px solid rgb(216 175 119 / .62);
+      box-shadow: 0 26px 46px -22px rgb(45 28 18 / .68), inset 0 1px 0 rgb(255 240 214 / .14);
+    }
+    .member-card::before { content: ""; position: absolute; inset: 6px; border: 1px solid rgb(216 175 119 / .24); border-radius: 16px; pointer-events: none; }
+    .mc-scan { position: absolute; top: 0; left: -46%; width: 46%; height: 100%; pointer-events: none;
+      background: linear-gradient(100deg, rgb(255 235 200 / 0%) 0%, rgb(255 235 200 / .10) 45%, rgb(255 240 214 / .26) 50%, rgb(255 235 200 / .10) 55%, rgb(255 235 200 / 0%) 100%);
+      animation: mc-sweep 3.4s linear infinite;
+    }
+    @keyframes mc-sweep { from { transform: translateX(0); } to { transform: translateX(330%); } }
+    .mc-top { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .mc-brand { display: inline-flex; align-items: baseline; gap: 6px; font-size: 17px; font-weight: 850; letter-spacing: -.02em; color: #F6E3C2; }
+    .mc-brand span { font-size: 9.5px; font-weight: 800; letter-spacing: .18em; color: #C8A16C; }
+    .mc-live { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px 5px 9px; border: 1px solid rgb(122 227 160 / .5); border-radius: 999px; background: rgb(20 60 36 / .45); font-size: 11.5px; font-weight: 800; letter-spacing: -.01em; color: #B9F3CC; white-space: nowrap; }
+    .mc-live .dot { width: 8px; height: 8px; border-radius: 50%; background: #63E38E; box-shadow: 0 0 0 0 rgb(99 227 142 / .6); animation: mc-breathe 1.8s ease-in-out infinite; }
+    @keyframes mc-breathe {
+      0%, 100% { opacity: .55; transform: scale(.82); box-shadow: 0 0 0 0 rgb(99 227 142 / .55); }
+      50% { opacity: 1; transform: scale(1.1); box-shadow: 0 0 0 5px rgb(99 227 142 / 0%); }
+    }
+    .mc-deal { position: relative; margin-top: 16px; padding-bottom: 14px; border-bottom: 1px dashed rgb(216 175 119 / .34); }
+    .mc-store { font-size: 13.5px; font-weight: 800; letter-spacing: .04em; color: #D9B27C; }
+    .mc-discount { margin-top: 2px; font-size: clamp(31px, 8.8vw, 38px); line-height: 1.16; font-weight: 900; letter-spacing: -.04em;
+      background: linear-gradient(100deg, #FBECCF 0%, #E6C28B 48%, #F8E1B8 100%);
+      -webkit-background-clip: text; background-clip: text; color: #F1D5A5; -webkit-text-fill-color: transparent;
+    }
+    .mc-deal-sub { margin-top: 4px; font-size: 12px; font-weight: 600; color: #C7AE90; letter-spacing: .01em; }
+    .mc-name-row { position: relative; display: flex; align-items: baseline; gap: 9px; margin-top: 12px; }
+    .mc-label { font-size: 10.5px; font-weight: 800; letter-spacing: .14em; color: #B49874; }
+    .mc-name { font-size: 22px; font-weight: 850; line-height: 1.3; letter-spacing: -.02em; color: #FFF7EA; min-width: 0; overflow-wrap: anywhere; }
+    .mc-info { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 9px 12px; margin-top: 12px; }
+    .mc-info > div:first-child { grid-column: 1 / -1; }
+    .mc-info dt { font-size: 10.5px; font-weight: 700; letter-spacing: .09em; color: #B08F69; }
+    .mc-info dd { margin-top: 1px; font-size: 14.5px; font-weight: 750; letter-spacing: .01em; color: #F7EBD8; font-variant-numeric: tabular-nums; }
+    .mc-clock-wrap { position: relative; margin-top: 14px; padding-top: 12px; border-top: 1px solid rgb(216 175 119 / .28); text-align: center; }
+    .mc-clock { font-size: 22px; font-weight: 800; letter-spacing: .02em; color: #FFE0AC; font-variant-numeric: tabular-nums; white-space: pre; }
+    .mc-note { margin-top: 3px; font-size: 11px; font-weight: 600; letter-spacing: .01em; color: #B59A7A; }
+
+    .card-actions { display: grid; gap: 10px; margin-top: 16px; }
+    .btn-kakao, .btn-home { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 10px 14px; border-radius: 13px; font-size: 15px; font-weight: 800; text-align: center; }
+    .btn-kakao { background: #FEE500; color: #3C1E1E; }
+    .btn-kakao svg { width: 18px; height: 18px; flex: none; fill: currentColor; }
+    .btn-home { border: 1px solid var(--line); background: var(--white); color: var(--brown); }
+    .btn-kakao:hover { background: #F4D900; }
+    .btn-home:hover { background: var(--paper); border-color: var(--caramel); }
+    .btn-reissue { justify-self: center; min-height: 44px; padding: 8px 12px; border: 0; background: transparent; color: var(--muted); font-size: 13px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+    .btn-reissue:hover { color: var(--brown); }
+    .card-foot { margin-top: 8px; text-align: center; font-size: 11.5px; color: #93877B; }
+    .send-warn { margin-top: 10px; padding: 9px 12px; border-radius: 10px; background: #FBEEDA; color: #7A5A22; font-size: 12px; font-weight: 600; text-align: center; }
+
+    @media (max-width: 360px) {
+      .member-card { padding: 18px 16px 16px; }
+      .mc-discount { font-size: 28px; }
+      .mc-clock { font-size: 19px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .mc-scan { display: none; }
+      .mc-live .dot { animation: none; opacity: 1; }
+      .btn-submit { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="m-head">
+    <a class="m-brand" href="./" aria-label="굿빵 홈페이지로">굿빵 <span>GOODBBANG</span></a>
+    <a class="m-home" href="./">홈페이지로 →</a>
+  </header>
+
+  <main class="wrap">
+    <!-- ① 가입 화면 -->
+    <section class="view signup" id="signup-view" aria-labelledby="signup-title">
+      <p class="eyebrow">GOODBBANG MEMBER</p>
+      <h1 id="signup-title">굿빵 무료 회원 가입</h1>
+      <p class="lead">이름과 휴대폰 번호만 입력하면 5% 할인 회원증이 바로 발급돼요.</p>
+
+      <form class="form-card" id="signup-form" novalidate autocomplete="on">
+        <div class="field">
+          <label for="member-name">이름 (또는 별명)</label>
+          <input id="member-name" name="name" type="text" maxlength="20" autocomplete="name" placeholder="예: 홍길동" aria-describedby="name-err" required>
+          <p class="err" id="name-err" role="alert" hidden>이름을 입력해 주세요.</p>
+        </div>
+        <div class="field">
+          <label for="member-phone">휴대폰 번호</label>
+          <input id="member-phone" name="phone" type="tel" inputmode="numeric" maxlength="13" autocomplete="tel" placeholder="010-0000-0000" aria-describedby="phone-err" required>
+          <p class="err" id="phone-err" role="alert" hidden>휴대폰 번호 11자리를 정확히 입력해 주세요.</p>
+        </div>
+
+        <label class="check" for="member-agree">
+          <input id="member-agree" name="agree" type="checkbox">
+          <span>새 빵집·할인 소식 문자 받기 <em>(선택)</em></span>
+        </label>
+
+        <div class="privacy">
+          <b>개인정보 수집·이용 안내</b>
+          <ul>
+            <li>수집 항목: 이름, 휴대폰 번호</li>
+            <li>수집 목적: 굿빵 회원 확인 및 혜택 안내</li>
+            <li>보유 기간: 탈퇴 요청 시까지</li>
+          </ul>
+        </div>
+
+        <button type="submit" class="btn-submit" id="submit-btn">무료 회원 가입하고 회원증 발급</button>
+      </form>
+
+      <p class="kakao-alt">또는 <a href="https://pf.kakao.com/_ixgszX" target="_blank" rel="noopener noreferrer">카카오톡 채널 추가하고 소식 받기</a></p>
+      <p class="signup-foot">굿빵 · 전북 명인 베이커리 케이크 예약 · goodbread.ai.kr</p>
+    </section>
+
+    <!-- ② 발급된 디지털 회원증 화면 -->
+    <section class="view cardview" id="card-view" aria-label="굿빵 디지털 회원증" hidden>
+      <div class="member-card" id="member-card">
+        <span class="mc-scan" aria-hidden="true"></span>
+        <div class="mc-top">
+          <p class="mc-brand">굿빵 <span>GOODBBANG</span></p>
+          <p class="mc-live"><span class="dot" aria-hidden="true"></span>실시간 정회원</p>
+        </div>
+
+        <div class="mc-deal">
+          <p class="mc-store">전주 잇츠브레드</p>
+          <p class="mc-discount">전품목 5% 할인</p>
+          <p class="mc-deal-sub">빵 · 케이크 모두 할인</p>
+        </div>
+
+        <div class="mc-name-row">
+          <span class="mc-label">회원</span>
+          <p class="mc-name" id="card-name">홍길동</p>
+        </div>
+
+        <dl class="mc-info">
+          <div><dt>회원번호</dt><dd id="card-no">GB-000000-0000</dd></div>
+          <div><dt>휴대폰 뒷자리</dt><dd id="card-phone">****-0000</dd></div>
+          <div><dt>가입일</dt><dd id="card-joined">0000.00.00</dd></div>
+        </dl>
+
+        <div class="mc-clock-wrap">
+          <p class="mc-clock" id="live-clock">0000.00.00  00:00:00</p>
+          <p class="mc-note">캡처 화면 사용 불가 · 실시간 화면 확인용</p>
+        </div>
+      </div>
+
+      <p class="send-warn" id="send-warn" role="status" hidden>가입 정보 저장이 지연되고 있어요. 잠시 후 다시 열면 자동으로 다시 전송됩니다.</p>
+
+      <div class="card-actions">
+        <a class="btn-kakao" href="https://pf.kakao.com/_ixgszX" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2c-5.2 0-9.4 3.3-9.4 7.4 0 2.7 1.8 5 4.5 6.4l-1.1 3.6c-.1.4.3.6.6.4l4.2-2.8c.4 0 .8.1 1.2.1 5.2 0 9.4-3.3 9.4-7.4S17.2 3.2 12 3.2Z"/></svg>
+          카톡 채널도 추가하고 소식 받기
+        </a>
+        <a class="btn-home" href="https://goodbread.ai.kr/">굿빵 홈페이지로</a>
+        <button type="button" class="btn-reissue" id="reissue-btn">다른 정보로 재발급</button>
+      </div>
+      <p class="card-foot">손님 화면의 움직이는 시계로 굿빵 회원임을 확인해 주세요.</p>
+    </section>
+
+    <noscript><p class="signup-foot">회원증 발급에는 브라우저의 자바스크립트가 필요합니다.</p></noscript>
+  </main>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* 굿빵 모바일 회원 가입 구글 폼 (kissthesky4103@gmail.com) — 응답은 '굿빵_모바일회원_명단' 시트에 저장됩니다 */
+      const FORM_RESPONSE_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdetMWz-Ju5IwYG8iU49BkOUUysRQd4ZNeYECknhjPWFX_oKg/formResponse';
+      const ENTRY = {
+        name: 'entry.1140070328',
+        phone: 'entry.1852778548',
+        memberNo: 'entry.424732330',
+        agree: 'entry.1109643949'
+      };
+      const STORE_KEY = 'goodbbang_member_v1';
+      const PENDING_KEY = 'goodbbang_member_pending_v1';
+
+      const signupView = document.getElementById('signup-view');
+      const cardView = document.getElementById('card-view');
+      const form = document.getElementById('signup-form');
+      const nameInput = document.getElementById('member-name');
+      const phoneInput = document.getElementById('member-phone');
+      const agreeInput = document.getElementById('member-agree');
+      const nameErr = document.getElementById('name-err');
+      const phoneErr = document.getElementById('phone-err');
+      const submitBtn = document.getElementById('submit-btn');
+      const nameEl = document.getElementById('card-name');
+      const noEl = document.getElementById('card-no');
+      const phoneEl = document.getElementById('card-phone');
+      const joinedEl = document.getElementById('card-joined');
+      const clockEl = document.getElementById('live-clock');
+      const reissueBtn = document.getElementById('reissue-btn');
+      const sendWarn = document.getElementById('send-warn');
+
+      const pad = (n, len = 2) => String(n).padStart(len, '0');
+      const onlyDigits = value => String(value || '').replace(/\D/g, '');
+
+      /* ---------- 휴대폰 번호 자동 하이픈 (010-0000-0000) ---------- */
+      function formatPhone(value) {
+        const d = onlyDigits(value).slice(0, 11);
+        if (d.length < 4) return d;
+        if (d.length < 8) return `${d.slice(0, 3)}-${d.slice(3)}`;
+        if (d.length === 10) return `${d.slice(0, 3)}-${d.slice(3, 6)}-${d.slice(6)}`;
+        return `${d.slice(0, 3)}-${d.slice(3, 7)}-${d.slice(7, 11)}`;
+      }
+      phoneInput.addEventListener('input', () => {
+        const formatted = formatPhone(phoneInput.value);
+        if (phoneInput.value !== formatted) phoneInput.value = formatted;
+        if (phoneErr.hidden === false && /^01\d{9}$/.test(onlyDigits(formatted))) hideError(phoneInput, phoneErr);
+      });
+      nameInput.addEventListener('input', () => { if (nameInput.value.trim()) hideError(nameInput, nameErr); });
+
+      function showError(input, errEl) { input.setAttribute('aria-invalid', 'true'); errEl.hidden = false; }
+      function hideError(input, errEl) { input.removeAttribute('aria-invalid'); errEl.hidden = true; }
+
+      /* ---------- 회원번호 GB-YYMMDD-XXXX ---------- */
+      function makeMemberNo(joined) {
+        const ymd = `${pad(joined.getFullYear() % 100)}${pad(joined.getMonth() + 1)}${pad(joined.getDate())}`;
+        let num = '';
+        if (window.crypto && window.crypto.getRandomValues) {
+          const buf = new Uint32Array(1);
+          window.crypto.getRandomValues(buf);
+          num = buf[0] % 10000;
+        } else {
+          num = Math.floor(Math.random() * 10000);
+        }
+        return `GB-${ymd}-${pad(num, 4)}`;
+      }
+
+      /* ---------- localStorage ---------- */
+      function saveMember(member) {
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(member)); } catch (e) { /* 저장 공간 없음: 화면 표시만 계속 */ }
+      }
+      function readMember() {
+        try {
+          const raw = localStorage.getItem(STORE_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch (e) { return null; }
+      }
+      function clearMember() {
+        try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+      }
+
+      /* ---------- 화면 전환 ---------- */
+      function showSignup() {
+        cardView.hidden = true;
+        signupView.hidden = false;
+        window.scrollTo(0, 0);
+      }
+      function showCard() {
+        signupView.hidden = true;
+        cardView.hidden = false;
+        window.scrollTo(0, 0);
+      }
+
+      function pad2(n) { return pad(n); }
+      function formatJoined(iso) {
+        const d = new Date(iso);
+        if (isNaN(d.getTime())) return '0000.00.00';
+        return `${d.getFullYear()}.${pad2(d.getMonth() + 1)}.${pad2(d.getDate())}`;
+      }
+
+      function renderMember(member) {
+        nameEl.textContent = member.name;
+        noEl.textContent = member.memberNo;
+        const digits = onlyDigits(member.phone);
+        phoneEl.textContent = `****-${digits.slice(-4)}`;
+        joinedEl.textContent = formatJoined(member.joinedAt);
+      }
+
+      /* ---------- 구글 폼으로 전송 (no-cors POST) ---------- */
+      function sendToForm(member) {
+        const fd = new FormData();
+        fd.append(ENTRY.name, member.name);
+        fd.append(ENTRY.phone, member.phone);
+        fd.append(ENTRY.memberNo, member.memberNo);
+        fd.append(ENTRY.agree, member.agree ? '동의' : '미동의');
+        return fetch(FORM_RESPONSE_URL, { method: 'POST', mode: 'no-cors', body: fd });
+      }
+
+      function readPending() {
+        try {
+          const raw = localStorage.getItem(PENDING_KEY);
+          const list = raw ? JSON.parse(raw) : [];
+          return Array.isArray(list) ? list : [];
+        } catch (e) { return []; }
+      }
+      function writePending(list) {
+        try {
+          if (list.length) localStorage.setItem(PENDING_KEY, JSON.stringify(list));
+          else localStorage.removeItem(PENDING_KEY);
+        } catch (e) {}
+      }
+      function flushPending() {
+        const list = readPending();
+        if (!list.length) return;
+        const rest = [];
+        let chain = Promise.resolve();
+        list.forEach(member => {
+          chain = chain.then(() => sendToForm(member).catch(() => { rest.push(member); }));
+        });
+        chain.then(() => { writePending(rest); });
+      }
+
+      /* ---------- 실시간 시계 (1초마다 갱신) ---------- */
+      function tickClock() {
+        const now = new Date();
+        const text = `${now.getFullYear()}.${pad(now.getMonth() + 1)}.${pad(now.getDate())}  ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+        if (clockEl.textContent !== text) clockEl.textContent = text;
+      }
+      tickClock();
+      setInterval(tickClock, 250);
+
+      /* ---------- 제출 ---------- */
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const name = nameInput.value.trim();
+        const digits = onlyDigits(phoneInput.value);
+        let ok = true;
+
+        if (!name) { showError(nameInput, nameErr); ok = false; }
+        if (!/^01\d{9}$/.test(digits)) { showError(phoneInput, phoneErr); ok = false; }
+        if (!ok) {
+          (nameInput.getAttribute('aria-invalid') === 'true' ? nameInput : phoneInput).focus();
+          return;
+        }
+
+        const joined = new Date();
+        const member = {
+          name: name.slice(0, 20),
+          phone: formatPhone(digits),
+          memberNo: makeMemberNo(joined),
+          agree: agreeInput.checked,
+          joinedAt: joined.toISOString()
+        };
+
+        saveMember(member);
+        renderMember(member);
+        showCard();
+
+        submitBtn.disabled = true;
+        sendWarn.hidden = true;
+        sendToForm(member)
+          .then(() => { submitBtn.disabled = false; })
+          .catch(() => {
+            submitBtn.disabled = false;
+            sendWarn.hidden = false;
+            writePending(readPending().concat([member]));
+          });
+      });
+
+      /* ---------- 재발급 ---------- */
+      reissueBtn.addEventListener('click', () => {
+        clearMember();
+        form.reset();
+        hideError(nameInput, nameErr);
+        hideError(phoneInput, phoneErr);
+        sendWarn.hidden = true;
+        showSignup();
+        nameInput.focus();
+      });
+
+      /* ---------- 첫 화면 ---------- */
+      const saved = readMember();
+      if (saved && saved.name && saved.memberNo) {
+        renderMember(saved);
+        showCard();
+      } else {
+        showSignup();
+      }
+      flushPending();
+    })();
+  </script>
+</body>
+</html>
