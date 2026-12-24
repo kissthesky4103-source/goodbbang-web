@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FAF7F2">
+  <meta name="description" content="굿빵 입점 베이커리 모집. 전북 명인·장인 베이커리 27곳과 함께 단골을 넓히세요. 홈페이지·굿빵 앱 무료 노출, 틱톡 홍보 쇼츠 제작 지원, 별도 기기·수수료 없는 실시간 모바일 회원증 확인.">
+  <title>굿빵 입점 베이커리 모집 | 굿빵 GOODBBANG</title>
+  <link rel="canonical" href="https://goodbread.ai.kr/partner.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="굿빵">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="굿빵 입점 베이커리 모집 | 굿빵">
+  <meta property="og:description" content="전북 명인·장인 베이커리 27곳과 함께 단골을 넓히세요. 입점 신청서를 남겨주시면 확인 후 연락드립니다.">
+  <meta property="og:url" content="https://goodbread.ai.kr/partner.html">
+  <meta property="og:image" content="https://goodbread.ai.kr/assets/img/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/img/favicon.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="assets/img/favicon-180.png">
+  <link rel="preload" href="assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face {
+      font-family: "Pretendard";
+      src: url("assets/fonts/PretendardVariable.woff2") format("woff2-variations");
+      font-weight: 45 920;
+      font-style: normal;
+      font-display: swap;
+    }
+    :root {
+      --paper: #FAF7F2;
+      --white: #FFFFFF;
+      --ink: #1E1A17;
+      --muted: #6B615A;
+      --brown: #3B2A20;
+      --caramel: #B07A4A;
+      --gold: #D8AF77;
+      --line: #E9E1D7;
+      --soft: #F1EAE1;
+      --gutter: clamp(16px, 4vw, 40px);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      font-synthesis: none;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+    body { margin: 0; min-height: 100vh; font-size: 16px; line-height: 1.6; letter-spacing: -.02em; word-break: keep-all; overflow-wrap: break-word;
+      background:
+        radial-gradient(900px 480px at 50% -10%, #F2E4D0 0%, rgb(242 228 208 / 0%) 62%),
+        var(--paper);
+    }
+    h1, h2, h3, p, dl, dd, dt, ul, ol, li, figure { margin: 0; }
+    ul, ol { padding: 0; list-style: none; }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font: inherit; letter-spacing: inherit; color: inherit; }
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 3px solid var(--caramel); outline-offset: 2px; }
+    ::selection { background: #E4D0BC; color: var(--ink); }
+    .wrap { width: min(1040px, calc(100% - 2 * var(--gutter))); margin-inline: auto; }
+
+    /* ---------- 상단 ---------- */
+    .p-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 0 var(--gutter); }
+    .p-brand { display: inline-flex; align-items: baseline; gap: 7px; min-height: 44px; padding: 4px 0; font-size: 19px; font-weight: 850; letter-spacing: -.03em; color: var(--brown); }
+    .p-brand span { font-size: 10.5px; font-weight: 800; letter-spacing: .16em; color: var(--caramel); }
+    .p-nav { display: flex; align-items: center; gap: 6px; }
+    .p-nav a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 8px; font-size: 13px; font-weight: 700; color: var(--muted); }
+    .p-nav a:hover { color: var(--brown); }
+    .p-nav .p-nav-apply { padding: 0 14px; border: 1px solid var(--brown); border-radius: 999px; color: var(--brown); }
+
+    /* ---------- 히어로 ---------- */
+    .hero { padding: 26px 0 22px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 800; letter-spacing: .16em; color: var(--caramel); }
+    .eyebrow::before { content: ""; width: 18px; height: 2px; background: var(--caramel); }
+    .hero h1 { margin-top: 8px; font-size: clamp(30px, 6.4vw, 46px); line-height: 1.18; letter-spacing: -.045em; font-weight: 850; color: var(--brown); }
+    .hero .lead { margin-top: 10px; font-size: clamp(15px, 2.4vw, 18px); color: var(--muted); font-weight: 550; }
+    .badge-live {
+      display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; padding: 8px 13px 8px 11px;
+      border: 1px solid #E3CFA9; border-radius: 999px; background: #FBF3E4;
+      font-size: 12.5px; font-weight: 750; color: #74531F; line-height: 1.45;
+    }
+    .badge-live .dot { width: 8px; height: 8px; flex: none; border-radius: 50%; background: #C08A52; box-shadow: 0 0 0 3px rgb(192 138 82 / .2); }
+
+    /* ---------- 본문 2단 ---------- */
+    .content { padding: 10px 0 48px; }
+    .grid { display: grid; gap: 26px; }
+    .side-title { font-size: 15px; font-weight: 850; letter-spacing: -.02em; color: var(--brown); }
+    .benefits { display: grid; gap: 10px; margin-top: 12px; }
+    .benefit {
+      display: flex; align-items: flex-start; gap: 12px; padding: 15px 15px 15px 14px;
+      border: 1px solid var(--line); border-radius: 16px; background: var(--white);
+      box-shadow: 0 12px 26px -22px rgb(59 42 32 / .34);
+    }
+    .benefit .no {
+      display: inline-grid; place-items: center; width: 34px; height: 34px; flex: none;
+      border-radius: 10px; background: linear-gradient(135deg, #4A3527 0%, #33241B 100%); color: #F4DFBF;
+      font-size: 12px; font-weight: 800; letter-spacing: .04em; font-variant-numeric: tabular-nums;
+    }
+    .benefit h3 { font-size: 15px; font-weight: 800; line-height: 1.4; color: var(--brown); letter-spacing: -.025em; }
+    .benefit p { margin-top: 3px; font-size: 12.8px; line-height: 1.55; color: var(--muted); }
+
+    .alt { margin-top: 16px; padding: 16px 15px; border-radius: 16px; background: var(--soft); }
+    .alt b { display: block; font-size: 14px; font-weight: 850; color: var(--brown); letter-spacing: -.02em; }
+    .alt p { margin-top: 4px; font-size: 12.5px; color: var(--muted); }
+    .btn-kakao {
+      display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; margin-top: 12px; padding: 10px 14px;
+      border-radius: 13px; background: #FEE500; color: #3C1E1E; font-size: 15px; font-weight: 800; text-align: center;
+    }
+    .btn-kakao svg { width: 18px; height: 18px; flex: none; fill: currentColor; }
+    .btn-kakao:hover { background: #F4D900; }
+
+    /* ---------- 신청 폼 ---------- */
+    .form-card { padding: 20px 17px 18px; border: 1px solid var(--line); border-radius: 20px; background: var(--white); box-shadow: 0 18px 36px -26px rgb(59 42 32 / .4); }
+    .form-title { font-size: 19px; font-weight: 850; letter-spacing: -.035em; color: var(--brown); line-height: 1.3; }
+    .form-sub { margin-top: 5px; font-size: 12.8px; color: var(--muted); }
+    .req-note { margin-top: 3px; font-size: 11.5px; color: #93877B; }
+    .req-note em { font-style: normal; color: #B0452F; }
+    .field { margin-top: 14px; }
+    .field:first-of-type { margin-top: 16px; }
+    .field > label, .field .legend { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 800; color: var(--brown); }
+    .field .opt { font-weight: 600; color: var(--muted); font-size: 12px; }
+    .field .req { color: #B0452F; font-weight: 800; }
+    .field input[type="text"], .field input[type="tel"], .field textarea {
+      display: block; width: 100%; min-width: 0; padding: 0 14px;
+      border: 1px solid #DCD1C3; border-radius: 12px; background: #FFFDF9;
+      font-size: 16.5px; font-weight: 600; color: var(--ink); letter-spacing: -.01em;
+      -webkit-appearance: none; appearance: none;
+    }
+    .field input[type="text"], .field input[type="tel"] { height: 52px; }
+    .field textarea { min-height: 96px; padding: 12px 14px; line-height: 1.55; resize: vertical; }
+    .field input::placeholder, .field textarea::placeholder { color: #B6AA9C; font-weight: 500; }
+    .field input:focus, .field textarea:focus { border-color: var(--caramel); outline: 3px solid rgb(176 122 74 / .2); outline-offset: 0; }
+    .field input[aria-invalid="true"], .field textarea[aria-invalid="true"] { border-color: #C2543F; }
+    .field .err { margin-top: 6px; font-size: 12.5px; font-weight: 600; color: #B0452F; }
+    .choices { display: grid; gap: 7px; }
+    .choice { display: flex; align-items: center; gap: 9px; min-height: 48px; padding: 6px 12px; border: 1px solid #DCD1C3; border-radius: 12px; background: #FFFDF9; font-size: 14px; font-weight: 600; color: var(--ink); cursor: pointer; }
+    .choice input { width: 20px; height: 20px; margin: 0; flex: none; accent-color: var(--caramel); }
+    .choice:has(input:checked) { border-color: var(--caramel); background: #FBF3E7; }
+    .check { display: flex; align-items: flex-start; gap: 9px; margin-top: 16px; font-size: 13px; line-height: 1.5; color: var(--ink); cursor: pointer; }
+    .check input { width: 20px; height: 20px; margin: 1px 0 0; flex: none; accent-color: var(--caramel); }
+    .privacy { margin-top: 10px; padding: 12px 13px; border-radius: 12px; background: var(--soft); font-size: 12px; line-height: 1.6; color: var(--muted); }
+    .privacy b { display: block; margin-bottom: 4px; font-size: 12px; font-weight: 800; color: var(--brown); }
+    .privacy li { position: relative; padding-left: 9px; }
+    .privacy li::before { content: ""; position: absolute; left: 0; top: .68em; width: 3px; height: 3px; border-radius: 50%; background: var(--caramel); }
+    .btn-submit {
+      display: block; width: 100%; min-height: 56px; margin-top: 18px; padding: 12px 16px;
+      border: 0; border-radius: 14px; cursor: pointer;
+      background: linear-gradient(135deg, #4A3527 0%, #33241B 100%); color: var(--white);
+      font-size: 16.5px; font-weight: 800; letter-spacing: -.02em;
+      box-shadow: 0 12px 22px -14px rgb(59 42 32 / .7);
+      transition: transform .15s, filter .15s;
+    }
+    .btn-submit:hover { filter: brightness(1.08); }
+    .btn-submit:active { transform: scale(.985); }
+    .btn-submit[disabled] { opacity: .7; cursor: default; }
+    .send-warn { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: #FBEEDA; color: #7A5A22; font-size: 12.5px; font-weight: 600; text-align: center; }
+    .form-foot { margin-top: 12px; text-align: center; font-size: 11.5px; color: #93877B; }
+
+    /* ---------- 완료 화면 ---------- */
+    .done-card { padding: 30px 20px 22px; border: 1px solid var(--line); border-radius: 20px; background: var(--white); text-align: center; box-shadow: 0 18px 36px -26px rgb(59 42 32 / .4); }
+    .done-mark { display: inline-grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; background: linear-gradient(135deg, #C08A52, #9C6D40); color: #FFF8EC; }
+    .done-mark svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .done-card h2 { margin-top: 14px; font-size: 23px; font-weight: 850; letter-spacing: -.04em; color: var(--brown); line-height: 1.3; }
+    .done-card p { margin-top: 8px; font-size: 14px; color: var(--muted); }
+    .done-actions { display: grid; gap: 10px; margin-top: 18px; }
+    .btn-home { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 13px; background: var(--white); color: var(--brown); font-size: 15px; font-weight: 800; text-align: center; }
+    .btn-home:hover { background: var(--paper); border-color: var(--caramel); }
+    .done-actions .btn-kakao { margin-top: 0; }
+    .btn-again { justify-self: center; min-height: 44px; padding: 8px 12px; border: 0; background: transparent; color: var(--muted); font-size: 13px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+    .btn-again:hover { color: var(--brown); }
+
+    /* ---------- 푸터 ---------- */
+    .p-foot { padding: 22px var(--gutter) 30px; border-top: 1px solid var(--line); text-align: center; font-size: 11.5px; color: #93877B; }
+    .p-foot b { font-weight: 800; color: var(--muted); }
+
+    /* ---------- 데스크톱 ---------- */
+    @media (min-width: 900px) {
+      .p-head { max-width: 1040px; margin-inline: auto; padding-inline: 0; }
+      .hero { padding: 52px 0 30px; }
+      .grid { grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: 40px; align-items: start; }
+      .side { padding-top: 4px; }
+      .form-card { padding: 26px 24px 22px; }
+      .done-card { padding: 40px 26px 26px; }
+      .benefit { padding: 17px 17px 17px 16px; }
+      .benefit h3 { font-size: 16px; }
+      .benefit p { font-size: 13.3px; }
+    }
+    @media (max-width: 360px) {
+      .field input[type="text"], .field input[type="tel"] { font-size: 16px; }
+      .choice { font-size: 13.5px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .btn-submit { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="p-head">
+    <a class="p-brand" href="./" aria-label="굿빵 홈페이지로">굿빵 <span>GOODBBANG</span></a>
+    <nav class="p-nav" aria-label="페이지 바로가기">
+      <a class="p-nav-apply" href="#apply">입점 신청</a>
+      <a href="./">홈페이지로 →</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="partner-title">
+      <div class="wrap">
+        <p class="eyebrow">BAKERY PARTNERS</p>
+        <h1 id="partner-title">굿빵 입점 베이커리 모집</h1>
+        <p class="lead">전북 명인·장인 베이커리 27곳과 함께 단골을 넓히세요</p>
+        <p class="badge-live"><span class="dot" aria-hidden="true"></span>현재 전주 잇츠브레드(전품목 5% 할인) 운영 중</p>
+      </div>
+    </section>
+
+    <section class="content" id="apply" aria-label="입점 안내 및 신청">
+      <div class="wrap grid">
+        <div class="side">
+          <h2 class="side-title">입점 베이커리 무료 지원</h2>
+          <ol class="benefits">
+            <li class="benefit">
+              <span class="no" aria-hidden="true">01</span>
+              <div>
+                <h3>홈페이지(27곳)·굿빵 앱 무료 노출</h3>
+                <p>굿빵 공식 홈페이지 27곳 목록과 굿빵 앱에 매장 정보를 올려드립니다.</p>
+              </div>
+            </li>
+            <li class="benefit">
+              <span class="no" aria-hidden="true">02</span>
+              <div>
+                <h3>틱톡(@goodbbang) 단독 홍보 쇼츠 제작 지원</h3>
+                <p>틱톡 굿빵 채널에서 매장을 소개하는 단독 홍보 쇼츠 제작을 지원합니다.</p>
+              </div>
+            </li>
+            <li class="benefit">
+              <span class="no" aria-hidden="true">03</span>
+              <div>
+                <h3>별도 기기·수수료 없는 실시간 모바일 회원증 확인</h3>
+                <p>손님 휴대폰의 실시간 모바일 회원증 화면으로 확인합니다. 별도 기기나 수수료가 없습니다.</p>
+              </div>
+            </li>
+          </ol>
+
+          <div class="alt">
+            <b>링크 입력이 번거로우신가요? 카카오톡으로 1분 문의</b>
+            <p>카카오톡 채널 <strong>굿빵</strong>에 "입점 문의" 한 줄만 남겨주세요.</p>
+            <a class="btn-kakao" href="https://pf.kakao.com/_ixgszX" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2c-5.2 0-9.4 3.3-9.4 7.4 0 2.7 1.8 5 4.5 6.4l-1.1 3.6c-.1.4.3.6.6.4l4.2-2.8c.4 0 .8.1 1.2.1 5.2 0 9.4-3.3 9.4-7.4S17.2 3.2 12 3.2Z"/></svg>
+              카카오톡 채널 '굿빵' 바로 열기<span class="sr-only"> (새 창)</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 신청 폼 -->
+        <section class="form-card" id="form-view" aria-labelledby="form-title">
+          <h2 class="form-title" id="form-title">입점 신청서 작성</h2>
+          <p class="form-sub">아래 내용을 남겨주시면 확인 후 빠르게 연락드리겠습니다.</p>
+          <p class="req-note"><em>*</em> 표시는 필수 항목입니다.</p>
+
+          <form id="partner-form" novalidate autocomplete="on">
+            <div class="field">
+              <label for="p-name">베이커리 상호명 <span class="req" aria-hidden="true">*</span></label>
+              <input id="p-name" name="bakery" type="text" maxlength="40" autocomplete="organization" placeholder="예: ○○베이커리" aria-describedby="p-name-err" required>
+              <p class="err" id="p-name-err" role="alert" hidden>베이커리 상호명을 입력해 주세요.</p>
+            </div>
+
+            <div class="field">
+              <label for="p-area">지역/주소 <span class="req" aria-hidden="true">*</span></label>
+              <input id="p-area" name="area" type="text" maxlength="60" autocomplete="street-address" placeholder="예: 전주시 완산구 / 군산시" aria-describedby="p-area-err" required>
+              <p class="err" id="p-area-err" role="alert" hidden>지역/주소를 입력해 주세요.</p>
+            </div>
+
+            <div class="field">
+              <label for="p-owner">대표자(담당자) 성함 <span class="req" aria-hidden="true">*</span></label>
+              <input id="p-owner" name="owner" type="text" maxlength="20" autocomplete="name" placeholder="예: 홍길동" aria-describedby="p-owner-err" required>
+              <p class="err" id="p-owner-err" role="alert" hidden>대표자(담당자) 성함을 입력해 주세요.</p>
+            </div>
+
+            <div class="field">
+              <label for="p-phone">연락처 <span class="req" aria-hidden="true">*</span></label>
+              <input id="p-phone" name="phone" type="tel" inputmode="numeric" maxlength="13" autocomplete="tel" placeholder="휴대폰 또는 매장 전화번호" aria-describedby="p-phone-err" required>
+              <p class="err" id="p-phone-err" role="alert" hidden>연락 가능한 휴대폰 또는 매장 전화번호를 입력해 주세요.</p>
+            </div>
+
+            <fieldset class="field choices-group" id="p-discount-group" style="border:0;padding:0;margin-left:0;margin-right:0;min-width:0;">
+              <legend class="legend">굿빵 회원 할인 참여 의사 <span class="req" aria-hidden="true">*</span></legend>
+              <div class="choices">
+                <label class="choice"><input type="radio" name="discount" value="전품목 10% 할인 참여">전품목 10% 할인 참여</label>
+                <label class="choice"><input type="radio" name="discount" value="할인 비율·시간대 협의 희망">할인 비율·시간대 협의 희망</label>
+                <label class="choice"><input type="radio" name="discount" value="우선 상담 희망">우선 상담 희망</label>
+              </div>
+              <p class="err" id="p-discount-err" role="alert" hidden>할인 참여 의사를 하나 선택해 주세요.</p>
+            </fieldset>
+
+            <div class="field">
+              <label for="p-memo">추가 메모·추천 메뉴 <span class="opt">(선택)</span></label>
+              <textarea id="p-memo" name="memo" maxlength="500" placeholder="추천 메뉴나 궁금한 점을 자유롭게 적어주세요."></textarea>
+            </div>
+
+            <label class="check" for="p-agree">
+              <input id="p-agree" name="agree" type="checkbox" aria-describedby="p-agree-err">
+              <span>개인정보 수집·이용에 동의합니다. <span class="req" aria-hidden="true">*</span></span>
+            </label>
+            <p class="err" id="p-agree-err" role="alert" hidden style="margin-top:6px;font-size:12.5px;font-weight:600;color:#B0452F;">개인정보 수집·이용에 동의해 주세요.</p>
+
+            <div class="privacy">
+              <b>개인정보 수집·이용 안내</b>
+              <ul>
+                <li>수집 항목: 베이커리 상호명, 지역/주소, 대표자(담당자) 성함, 연락처</li>
+                <li>수집 목적: 입점 상담 연락 목적으로만 사용하며, 상담 종료 또는 요청 시 파기합니다.</li>
+              </ul>
+            </div>
+
+            <button type="submit" class="btn-submit" id="submit-btn">굿빵 입점 신청하기</button>
+            <p class="send-warn" id="send-warn" role="status" hidden>신청 전송이 지연되고 있어요. 잠시 후 다시 시도해 주세요.</p>
+          </form>
+          <p class="form-foot">굿빵 · 전북 명인 베이커리 케이크 예약 · goodbread.ai.kr</p>
+        </section>
+
+        <!-- 접수 완료 화면 -->
+        <section class="done-card" id="done-view" aria-labelledby="done-title" hidden>
+          <span class="done-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+          <h2 id="done-title">신청이 접수되었습니다!</h2>
+          <p>확인 후 빠르게 연락드리겠습니다.</p>
+          <div class="done-actions">
+            <a class="btn-kakao" href="https://pf.kakao.com/_ixgszX" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2c-5.2 0-9.4 3.3-9.4 7.4 0 2.7 1.8 5 4.5 6.4l-1.1 3.6c-.1.4.3.6.6.4l4.2-2.8c.4 0 .8.1 1.2.1 5.2 0 9.4-3.3 9.4-7.4S17.2 3.2 12 3.2Z"/></svg>
+              카카오톡 채널 '굿빵' 바로 열기<span class="sr-only"> (새 창)</span>
+            </a>
+            <a class="btn-home" href="./">굿빵 홈으로 돌아가기</a>
+            <button type="button" class="btn-again" id="again-btn">다른 베이커리 추가 신청</button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <noscript><p class="p-foot">입점 신청서 전송에는 브라우저의 자바스크립트가 필요합니다. 카카오톡 채널 '굿빵'으로 문의해 주세요.</p></noscript>
+  </main>
+
+  <footer class="p-foot">
+    <p><b>굿빵 GOODBBANG</b> · 전북 명인·장인 베이커리의 케이크 예약·픽업 플랫폼 · goodbread.ai.kr</p>
+  </footer>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* 굿빵 입점 베이커리 신청 구글 폼 (kissthesky4103@gmail.com) — 응답은 '굿빵_입점신청_명단' 시트에 저장됩니다 */
+      const FORM_RESPONSE_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSe2V5jqerM4gKKnaO25_E_-pW2y-bj1a49dXo1x_cFDdU1XPA/formResponse';
+      const ENTRY = {
+        bakery: 'entry.438277165',
+        area: 'entry.1772260623',
+        owner: 'entry.116721839',
+        phone: 'entry.1961956325',
+        discount: 'entry.669936080',
+        memo: 'entry.842244274',
+        agree: 'entry.1451989017'
+      };
+      const PRIVACY_AGREE_TEXT = '입점 상담 연락 목적으로만 사용하며 상담 종료 또는 요청 시 파기합니다.';
+
+      const form = document.getElementById('partner-form');
+      const formView = document.getElementById('form-view');
+      const doneView = document.getElementById('done-view');
+      const submitBtn = document.getElementById('submit-btn');
+      const againBtn = document.getElementById('again-btn');
+      const sendWarn = document.getElementById('send-warn');
+
+      const bakeryInput = document.getElementById('p-name');
+      const areaInput = document.getElementById('p-area');
+      const ownerInput = document.getElementById('p-owner');
+      const phoneInput = document.getElementById('p-phone');
+      const memoInput = document.getElementById('p-memo');
+      const agreeInput = document.getElementById('p-agree');
+      const discountInputs = Array.from(document.querySelectorAll('input[name="discount"]'));
+
+      const errs = {
+        bakery: document.getElementById('p-name-err'),
+        area: document.getElementById('p-area-err'),
+        owner: document.getElementById('p-owner-err'),
+        phone: document.getElementById('p-phone-err'),
+        discount: document.getElementById('p-discount-err'),
+        agree: document.getElementById('p-agree-err')
+      };
+
+      const onlyDigits = value => String(value || '').replace(/\D/g, '');
+
+      /* ---------- 전화번호 자동 하이픈 (휴대폰 010-0000-0000 / 매장 전화 063-229-6800) ---------- */
+      function formatPhone(value) {
+        let d = onlyDigits(value).slice(0, 11);
+        if (d.length < 4) return d;
+        if (d.startsWith('02')) {
+          if (d.length <= 5) return `02-${d.slice(2)}`;
+          if (d.length <= 9) return `02-${d.slice(2, 5)}-${d.slice(5)}`;
+          return `02-${d.slice(2, 6)}-${d.slice(6, 10)}`;
+        }
+        if (d.length === 10) return `${d.slice(0, 3)}-${d.slice(3, 6)}-${d.slice(6)}`;
+        if (d.length === 11) return `${d.slice(0, 3)}-${d.slice(3, 7)}-${d.slice(7)}`;
+        return `${d.slice(0, 3)}-${d.slice(3)}`;
+      }
+      const isValidPhone = digits => /^0\d{8,10}$/.test(digits);
+
+      function showError(input, errEl) { if (input) input.setAttribute('aria-invalid', 'true'); errEl.hidden = false; }
+      function hideError(input, errEl) { if (input) input.removeAttribute('aria-invalid'); errEl.hidden = true; }
+
+      phoneInput.addEventListener('input', () => {
+        const formatted = formatPhone(phoneInput.value);
+        if (phoneInput.value !== formatted) phoneInput.value = formatted;
+        if (isValidPhone(onlyDigits(formatted))) hideError(phoneInput, errs.phone);
+      });
+      bakeryInput.addEventListener('input', () => { if (bakeryInput.value.trim()) hideError(bakeryInput, errs.bakery); });
+      areaInput.addEventListener('input', () => { if (areaInput.value.trim()) hideError(areaInput, errs.area); });
+      ownerInput.addEventListener('input', () => { if (ownerInput.value.trim()) hideError(ownerInput, errs.owner); });
+      discountInputs.forEach(r => r.addEventListener('change', () => hideError(null, errs.discount)));
+      agreeInput.addEventListener('change', () => { if (agreeInput.checked) hideError(null, errs.agree); });
+
+      /* ---------- 구글 폼으로 전송 (no-cors POST) ---------- */
+      function sendToForm(data) {
+        const fd = new FormData();
+        fd.append(ENTRY.bakery, data.bakery);
+        fd.append(ENTRY.area, data.area);
+        fd.append(ENTRY.owner, data.owner);
+        fd.append(ENTRY.phone, data.phone);
+        fd.append(ENTRY.discount, data.discount);
+        if (data.memo) fd.append(ENTRY.memo, data.memo);
+        fd.append(ENTRY.agree, PRIVACY_AGREE_TEXT);
+        return fetch(FORM_RESPONSE_URL, { method: 'POST', mode: 'no-cors', body: fd });
+      }
+
+      function scrollToBlock(el) {
+        const top = el.getBoundingClientRect().top + window.pageYOffset - 12;
+        window.scrollTo({ top: Math.max(0, top), left: 0, behavior: 'instant' });
+      }
+      function showDone() {
+        formView.hidden = true;
+        doneView.hidden = false;
+        scrollToBlock(doneView);
+      }
+      function showForm() {
+        doneView.hidden = true;
+        formView.hidden = false;
+        scrollToBlock(formView);
+      }
+
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+
+        const bakery = bakeryInput.value.trim();
+        const area = areaInput.value.trim();
+        const owner = ownerInput.value.trim();
+        const phoneDigits = onlyDigits(phoneInput.value);
+        const discount = discountInputs.find(r => r.checked);
+        let ok = true;
+        let firstInvalid = null;
+
+        if (!bakery) { showError(bakeryInput, errs.bakery); ok = false; firstInvalid = firstInvalid || bakeryInput; }
+        if (!area) { showError(areaInput, errs.area); ok = false; firstInvalid = firstInvalid || areaInput; }
+        if (!owner) { showError(ownerInput, errs.owner); ok = false; firstInvalid = firstInvalid || ownerInput; }
+        if (!isValidPhone(phoneDigits)) { showError(phoneInput, errs.phone); ok = false; firstInvalid = firstInvalid || phoneInput; }
+        if (!discount) { showError(null, errs.discount); ok = false; firstInvalid = firstInvalid || discountInputs[0]; }
+        if (!agreeInput.checked) { showError(null, errs.agree); ok = false; firstInvalid = firstInvalid || agreeInput; }
+
+        if (!ok) { if (firstInvalid) firstInvalid.focus(); return; }
+
+        const data = {
+          bakery: bakery.slice(0, 40),
+          area: area.slice(0, 60),
+          owner: owner.slice(0, 20),
+          phone: formatPhone(phoneDigits),
+          discount: discount.value,
+          memo: memoInput.value.trim().slice(0, 500)
+        };
+
+        submitBtn.disabled = true;
+        sendWarn.hidden = true;
+        showDone();
+
+        sendToForm(data)
+          .then(() => { submitBtn.disabled = false; })
+          .catch(() => {
+            submitBtn.disabled = false;
+            sendWarn.hidden = false;
+            showForm();
+          });
+      });
+
+      againBtn.addEventListener('click', () => {
+        form.reset();
+        [ [bakeryInput, errs.bakery], [areaInput, errs.area], [ownerInput, errs.owner], [phoneInput, errs.phone], [null, errs.discount], [null, errs.agree] ]
+          .forEach(([input, errEl]) => hideError(input, errEl));
+        sendWarn.hidden = true;
+        showForm();
+        bakeryInput.focus();
+      });
+    })();
+  </script>
+</body>
+</html>

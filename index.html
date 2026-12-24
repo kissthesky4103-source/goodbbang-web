@@ -119,7 +119,7 @@
       .btn-primary:hover { background: var(--ink); border-color: var(--ink); }
       .btn-secondary:hover, .icon-btn:hover { background: var(--paper); border-color: var(--caramel); }
       .btn-kakao:hover { background: #F4D900; border-color: #F4D900; }
-      .btn-member:hover { filter: brightness(1.07); }
+      .btn-member:hover, .partner-apply:hover { filter: brightness(1.07); }
       .text-link:hover, .foot a:hover, .contacts a:hover { text-decoration: underline; text-underline-offset: 4px; }
     }
 
@@ -271,6 +271,13 @@
     .partner .eyebrow, .partner-lead, .contacts dt { color: var(--on-dark); }
     .partner h2 { margin-bottom: 18px; }
     .partner-lead { max-width: 36ch; line-height: 1.8; }
+    .partner-apply {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 52px; margin-top: 20px; padding: 12px 22px; border: 1px solid #A97444; border-radius: 10px;
+      background: linear-gradient(135deg, #C08A52, #9C6D40); color: var(--white); font-weight: 700; line-height: 1.4;
+      transition: filter .18s;
+    }
+    .partner-apply .icon { width: 18px; height: 18px; }
     .contacts { margin-top: 28px; }
     .contacts > div { display: grid; grid-template-columns: 64px minmax(0, 1fr); align-items: center; border-top: 1px solid rgb(233 225 215 / 23%); }
     .contacts > div:last-child { border-bottom: 1px solid rgb(233 225 215 / 23%); }
@@ -626,6 +633,7 @@
         <a href="#film">소개 영상</a>
         <a href="#how">이용 방법</a>
         <a href="#partners">입점 문의</a>
+        <a href="./partner.html">입점 신청</a>
       </nav>
       <div class="head-actions">
         <a class="btn btn-primary" href="https://goodbbang.glide.page/dl/97848f" target="_blank" rel="noopener noreferrer">
@@ -1333,6 +1341,7 @@
           <p class="eyebrow">BAKERY PARTNERS</p>
           <h2 id="partner-title">우리 가게의 케이크를<br>굿빵에서 소개하세요.</h2>
           <p class="partner-lead">입점을 검토 중인 베이커리 사장님께서는 편한 방법으로 연락해 주세요.</p>
+          <a class="partner-apply" href="./partner.html">입점 신청서 온라인으로 작성하기<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           <dl class="contacts">
             <div><dt>전화</dt><dd><a href="tel:010-2653-4103"><span>010-2653-4103</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></dd></div>
             <div><dt>이메일</dt><dd><a href="mailto:kissthesky4103@gmail.com"><span>kissthesky4103@gmail.com</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></dd></div>
@@ -1363,7 +1372,7 @@
         </div>
         <nav aria-label="푸터 바로가기">
           <h3>바로가기</h3>
-          <ul><li><a href="#bakeries">추천 베이커리</a></li><li><a href="#film">소개 영상</a></li><li><a href="https://goodbbang.glide.page/dl/97848f" target="_blank" rel="noopener noreferrer">굿빵 앱 열기<span class="sr-only"> (새 창)</span></a></li><li><a href="./member.html">모바일 회원증 발급</a></li><li><a href="https://pf.kakao.com/_ixgszX" target="_blank" rel="noopener noreferrer">카톡 채널 추가<span class="sr-only"> (새 창)</span></a></li></ul>
+          <ul><li><a href="#bakeries">추천 베이커리</a></li><li><a href="#film">소개 영상</a></li><li><a href="https://goodbbang.glide.page/dl/97848f" target="_blank" rel="noopener noreferrer">굿빵 앱 열기<span class="sr-only"> (새 창)</span></a></li><li><a href="./member.html">모바일 회원증 발급</a></li><li><a href="./partner.html">입점 베이커리 신청</a></li><li><a href="https://pf.kakao.com/_ixgszX" target="_blank" rel="noopener noreferrer">카톡 채널 추가<span class="sr-only"> (새 창)</span></a></li></ul>
         </nav>
         <div>
           <h3>고객 안내</h3>
