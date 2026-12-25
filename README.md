@@ -157,3 +157,10 @@ goodbbang-website/
 - 원문 메모: `B033` 영업시작 셀 값은 숫자 `730`(07:30으로 표기), 영업종료 `20:30`, 빵나오는 시간 `08:30`. `B014` 전화번호는 `입점업체_DB` 탭에 `010-6325-6905`, `AI_RAG_DB_입점순서` 탭에 `063)715-3399`로 달라 RAG 탭 값(간판 사진의 063.715…와 일치)을 사용.
 - 4곳 모두 `앱 예약` 배지는 넣지 않았습니다(앱 예약 표시는 기존 11곳 그대로). 추천 롤링 13곳·`stores.json`·추천 도우미의 메뉴 데이터(13곳)는 기존 그대로이며, 추천 도우미의 지역 검색에는 새 4곳이 포함됩니다(대표 메뉴는 `확인 중`).
 - `partner.html` 31곳 / `member.html` 해당 문구 없음 / `index.html`·`partner.html`·`member.html`·`README.md`에서 기존 매장 수 표기(27)와 잘못된 자격 표현 잔여 0건.
+
+## 2026-12-25 갱신 — 🔍 GEO(생성형 검색 최적화): `llms.txt` · JSON-LD · `sitemap.xml`
+
+- 새 파일 **`llms.txt`**(루트): 굿빵 소개·공식 링크·회원 혜택·입점 모집 안내·입점 베이커리 31곳(지역별 20/5/2/2/1/1, 자격·경력·수상·주소·전화·영업·휴무·주차·빵 나오는 시간·앱 예약 여부·잇츠브레드 5% 할인)·FAQ 5개 문답. 모든 값은 `index.html`의 31곳 카드와 `#faq`에서만 뽑았습니다.
+- `index.html` `<head>`에 `<script type="application/ld+json">` 추가: `Organization`(굿빵/GOODBBANG, sameAs 틱톡·카톡 채널) · `WebSite` · `FAQPage`(5문항) · `ItemList`(Bakery 31곳, PostalAddress·telephone·description). 본문·CSS·JS는 바꾸지 않았습니다(순수 추가 599줄).
+- `sitemap.xml`: `member.html`·`partner.html` 추가(3개 URL), `lastmod` 2026-12-25.
+- 개인 휴대폰 번호(`010-2653-4103`)는 `llms.txt`·JSON-LD에 넣지 않았습니다(FAQ 입점 문의는 `partner.html`·이메일로 안내). `27곳`·`장인`·`이상호` 0건.
