@@ -719,6 +719,7 @@
       .btn-secondary:hover, .icon-btn:hover { background: var(--paper); border-color: var(--caramel); }
       .btn-kakao:hover { background: #F4D900; border-color: #F4D900; }
       .btn-member:hover, .partner-apply:hover { filter: brightness(1.07); }
+      .lang-link:hover { background: var(--paper); border-color: var(--caramel); }
       .text-link:hover, .foot a:hover, .contacts a:hover { text-decoration: underline; text-underline-offset: 4px; }
     }
 
@@ -736,6 +737,7 @@
     .main-nav a:hover { text-decoration: underline; text-underline-offset: 7px; }
     .head-actions { display: flex; align-items: center; gap: 8px; }
     .head-actions .btn { font-size: 14px; padding-inline: 18px; }
+    .lang-link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 13px; border: 1px solid var(--line); border-radius: 10px; background: var(--white); color: var(--brown); font-size: 13.5px; font-weight: 700; letter-spacing: .04em; white-space: nowrap; transition: background .18s, border-color .18s; }
     .menu-btn { display: none; border-radius: 10px; }
 
     /* 히어로 */
@@ -948,6 +950,7 @@
       :root { --section-y: 64px; }
       .head-actions .btn { display: none; }
       .head-actions { gap: 0; }
+      .lang-link { min-height: 40px; padding-inline: 11px; margin-right: 6px; font-size: 13px; }
       .brand { gap: 7px; }
       .brand img { width: 34px; height: 34px; }
       .wordmark strong { font-size: 22px; }
@@ -1235,6 +1238,7 @@
         <a href="./partner.html">입점 신청</a>
       </nav>
       <div class="head-actions">
+        <a class="lang-link" href="./en.html" hreflang="en" lang="en" aria-label="English visitor guide">EN</a>
         <a class="btn btn-primary" href="https://goodbbang.glide.page/dl/97848f" target="_blank" rel="noopener noreferrer">
           굿빵 앱 열기<span class="sr-only"> (새 창)</span><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg>
         </a>
@@ -2015,7 +2019,7 @@
         </div>
         <nav aria-label="푸터 바로가기">
           <h3>바로가기</h3>
-          <ul><li><a href="#bakeries">추천 베이커리</a></li><li><a href="#film">소개 영상</a></li><li><a href="https://goodbbang.glide.page/dl/97848f" target="_blank" rel="noopener noreferrer">굿빵 앱 열기<span class="sr-only"> (새 창)</span></a></li><li><a href="./member.html">모바일 회원증 발급</a></li><li><a href="./partner.html">입점 베이커리 신청</a></li><li><a href="https://pf.kakao.com/_ixgszX" target="_blank" rel="noopener noreferrer">카톡 채널 추가<span class="sr-only"> (새 창)</span></a></li></ul>
+          <ul><li><a href="#bakeries">추천 베이커리</a></li><li><a href="#film">소개 영상</a></li><li><a href="https://goodbbang.glide.page/dl/97848f" target="_blank" rel="noopener noreferrer">굿빵 앱 열기<span class="sr-only"> (새 창)</span></a></li><li><a href="./member.html">모바일 회원증 발급</a></li><li><a href="./partner.html">입점 베이커리 신청</a></li><li><a href="./en.html" hreflang="en" lang="en">English Guide</a></li><li><a href="https://pf.kakao.com/_ixgszX" target="_blank" rel="noopener noreferrer">카톡 채널 추가<span class="sr-only"> (새 창)</span></a></li></ul>
         </nav>
         <div>
           <h3>고객 안내</h3>

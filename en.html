@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FAF7F2">
+  <title>Jeonbuk Master Bakeries: A Walk-In Guide | GOODBBANG</title>
+  <meta name="description" content="An English guide to master and certified bakeries in Jeonbuk, South Korea — 8 shops to walk into in Jeonju and Gunsan, with what to try, hours, addresses and Google Maps links.">
+  <link rel="icon" href="https://goodbread.ai.kr/assets/img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="https://goodbread.ai.kr/assets/img/favicon-180.png">
+  <style>
+    @font-face {
+      font-family: "Pretendard";
+      src: url("https://goodbread.ai.kr/assets/fonts/PretendardVariable.woff2") format("woff2-variations");
+      font-weight: 45 920;
+      font-style: normal;
+      font-display: swap;
+    }
+    :root {
+      --paper: #FAF7F2;
+      --white: #FFFFFF;
+      --ink: #1E1A17;
+      --muted: #6B615A;
+      --brown: #3B2A20;
+      --deep: #2A1E17;
+      --caramel: #B07A4A;
+      --line: #E9E1D7;
+      --soft: #F1EAE1;
+      --on-dark: #E2D7CC;
+      --gutter: clamp(20px, 4.5vw, 64px);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      font-synthesis: none;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body { margin: 0; font-size: 16px; line-height: 1.65; letter-spacing: -.012em; overflow-wrap: break-word; background: var(--paper); }
+    h1, h2, h3, p, figure, dl, dd, ol, ul { margin: 0; }
+    ol, ul { list-style: none; padding: 0; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    img { background: var(--soft); color: var(--muted); font-size: 13px; }
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 3px solid var(--caramel); outline-offset: 4px; }
+    ::selection { background: #E4D0BC; color: var(--ink); }
+    .wrap { width: min(1180px, calc(100% - 2 * var(--gutter))); margin-inline: auto; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+    .skip { position: fixed; z-index: 100; top: 8px; left: 12px; transform: translateY(-150%); padding: 12px 20px; border-radius: 8px; background: var(--brown); color: var(--white); font-weight: 700; }
+    .skip:focus { transform: translateY(0); }
+    .ic { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+    .eyebrow { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .14em; line-height: 1.5; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 28px; height: 2px; background: var(--caramel); flex: none; }
+    h2 { margin-top: 14px; font-size: clamp(34px, 3.8vw, 52px); line-height: 1.1; letter-spacing: -.035em; font-weight: 780; }
+    .section { padding-block: clamp(72px, 7.5vw, 116px); }
+    .surface { background: var(--white); }
+    .ruled { border-top: 1px solid var(--line); }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 32px; margin-bottom: 40px; }
+    .section-head > p { color: var(--muted); max-width: 46ch; font-size: 15.5px; }
+    .section-head > div { min-width: 0; }
+
+    .btn { display: inline-flex; justify-content: center; align-items: center; gap: 9px; min-height: 52px; padding: 12px 22px; border: 1px solid var(--line); border-radius: 10px; font-weight: 700; line-height: 1.35; text-align: center; transition: background .18s, border-color .18s, color .18s; }
+    .btn-primary { background: var(--brown); border-color: var(--brown); color: var(--white); }
+    .btn-secondary { background: var(--white); color: var(--brown); }
+    @media (hover: hover) {
+      .btn-primary:hover { background: var(--ink); border-color: var(--ink); }
+      .btn-secondary:hover { background: var(--paper); border-color: var(--caramel); }
+      .map-btn:hover { background: var(--ink); }
+      .main-nav a:hover { text-decoration: underline; text-underline-offset: 7px; }
+      .foot a:hover { text-decoration: underline; text-underline-offset: 4px; }
+      a.ko-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+    }
+
+    /* header */
+    .site-header { position: sticky; top: 0; z-index: 30; background: rgba(255,255,255,.94); backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid var(--line); }
+    .head-inner { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; color: var(--brown); flex: none; }
+    .brand img { width: 40px; height: 40px; object-fit: contain; background: var(--white); border-radius: 8px; }
+    .wordmark { display: grid; gap: 4px; line-height: 1; }
+    .wordmark strong { font-size: 19px; font-weight: 850; letter-spacing: .09em; }
+    .wordmark small { font-size: 9.5px; font-weight: 700; letter-spacing: .12em; color: var(--muted); }
+    .main-nav { display: flex; align-items: center; gap: clamp(18px, 2.4vw, 36px); }
+    .main-nav a { display: flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 600; letter-spacing: 0; }
+    .lang-btn { display: inline-flex; align-items: center; gap: 7px; min-height: 42px; padding: 8px 15px; border: 1px solid var(--line); border-radius: 9px; background: var(--white); color: var(--brown); font-size: 13.5px; font-weight: 700; white-space: nowrap; }
+
+    /* hero */
+    .hero { padding-block: clamp(52px, 6.5vw, 92px) clamp(52px, 6vw, 84px); }
+    .hero-grid { display: grid; grid-template-columns: 1.04fr .96fr; align-items: center; gap: clamp(36px, 5vw, 76px); }
+    .hero-copy, .hero-art { min-width: 0; }
+    h1 { margin: 20px 0 24px; font-size: clamp(42px, 5vw, 72px); font-weight: 820; line-height: 1.03; letter-spacing: -.048em; }
+    h1 span { display: block; }
+    h1 .thin { color: var(--caramel); }
+    .lead { max-width: 48ch; color: var(--muted); font-size: clamp(17px, 1.3vw, 19px); line-height: 1.72; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 30px 0 18px; }
+    .hero-notes { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 13.5px; color: var(--muted); }
+    .hero-notes span { display: inline-flex; align-items: center; gap: 8px; }
+    .hero-notes span::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--caramel); flex: none; }
+    .hero-art { display: grid; gap: 12px; }
+    .ha-grid { display: grid; grid-template-columns: 1.02fr .98fr; grid-template-rows: 1fr 1fr; gap: 10px; aspect-ratio: 1 / .92; }
+    .ha-grid img { width: 100%; height: 100%; object-fit: cover; border-radius: 14px; }
+    .ha-main { grid-row: 1 / 3; }
+    .hero-art figcaption { display: flex; justify-content: space-between; gap: 12px; padding-top: 11px; border-top: 1px solid var(--line); font-size: 10.5px; font-weight: 700; letter-spacing: .14em; color: var(--muted); }
+
+    /* metrics */
+    .metrics { background: var(--brown); color: var(--white); }
+    .metric-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .metric-grid > div { padding: 26px 26px 26px 28px; border-left: 1px solid rgba(255,255,255,.14); }
+    .metric-grid > div:first-child { border-left: 0; padding-left: 0; }
+    .metric-grid dt { font-size: clamp(24px, 2.3vw, 32px); font-weight: 800; letter-spacing: -.02em; line-height: 1.2; }
+    .metric-grid dd { margin-top: 5px; color: var(--on-dark); font-size: 13px; line-height: 1.5; }
+
+    /* korean-style */
+    .korean-grid { display: grid; grid-template-columns: 1.04fr .96fr; gap: clamp(36px, 5vw, 76px); align-items: center; }
+    .korean-copy, .korean-photo { min-width: 0; }
+    .korean-lead { margin-top: 20px; font-size: clamp(19px, 1.5vw, 23px); font-weight: 650; line-height: 1.45; letter-spacing: -.025em; }
+    .korean-lead em { font-style: normal; color: var(--caramel); }
+    .korean-p { margin-top: 16px; color: var(--muted); font-size: 16px; line-height: 1.8; max-width: 54ch; }
+    .pillars { margin-top: 28px; border-top: 1px solid var(--line); }
+    .pillar { display: grid; grid-template-columns: 44px 1fr; gap: 10px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+    .pillar small { font-size: 11px; font-weight: 800; letter-spacing: .12em; color: var(--caramel); padding-top: 4px; }
+    .pillar h3 { font-size: 16.5px; font-weight: 750; letter-spacing: -.02em; }
+    .pillar p { margin-top: 2px; font-size: 14px; color: var(--muted); line-height: 1.6; }
+    .korean-photo { display: grid; gap: 12px; }
+    .korean-photo img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 18px; }
+    .korean-photo figcaption { display: flex; justify-content: space-between; gap: 12px; padding-top: 11px; border-top: 1px solid var(--line); font-size: 11px; font-weight: 700; letter-spacing: .1em; color: var(--muted); text-transform: uppercase; }
+
+    /* bakeries */
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .chip { min-height: 42px; display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 99px; background: var(--white); font-size: 13.5px; font-weight: 700; color: var(--muted); cursor: pointer; }
+    .chip b { font-weight: 800; color: var(--ink); }
+    .chip.is-active { background: var(--brown); border-color: var(--brown); color: var(--white); }
+    .chip.is-active b { color: var(--white); }
+    .filter-status { font-size: 12.5px; color: var(--muted); margin-bottom: 24px; }
+    .store-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+    .store { display: flex; flex-direction: column; background: var(--white); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+    .store-photo { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--soft); }
+    .store-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .store-no, .store-tag { position: absolute; top: 14px; padding: 5px 9px; border-radius: 6px; font-size: 10.5px; font-weight: 800; letter-spacing: .12em; line-height: 1.3; }
+    .store-no { left: 14px; background: rgba(30,26,23,.78); color: #fff; }
+    .store-tag { right: 14px; background: rgba(255,255,255,.94); color: var(--brown); }
+    .store-body { display: flex; flex-direction: column; gap: 13px; padding: 24px 26px 26px; flex: 1; }
+    .store-title h3 { font-size: clamp(21px, 1.9vw, 25px); font-weight: 780; letter-spacing: -.03em; line-height: 1.2; }
+    .ko-name { margin-top: 4px; font-size: 13px; font-weight: 600; color: var(--muted); }
+    .creds { font-size: 13px; line-height: 1.55; color: var(--brown); font-weight: 600; }
+    .award { display: flex; gap: 8px; font-size: 12.5px; line-height: 1.55; color: var(--muted); }
+    .award::before { content: ""; width: 2px; background: var(--caramel); flex: none; border-radius: 2px; }
+    .try { background: var(--paper); border-radius: 12px; padding: 14px 16px 15px; }
+    .try small { display: block; font-size: 10px; font-weight: 800; letter-spacing: .15em; color: var(--caramel); }
+    .try p { margin-top: 5px; font-size: 15.5px; font-weight: 650; line-height: 1.45; letter-spacing: -.015em; }
+    .try .ko { display: block; margin-top: 5px; font-size: 12.5px; font-weight: 500; color: var(--muted); }
+    .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 20px; padding-top: 14px; border-top: 1px solid var(--line); }
+    .facts dt { font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+    .facts dd { margin-top: 2px; font-size: 14px; font-weight: 650; line-height: 1.4; }
+    .addr { font-size: 13px; line-height: 1.5; color: var(--ink); font-weight: 600; }
+    .addr small { display: block; margin-bottom: 3px; font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+    .addr b { display: block; font-weight: 500; color: var(--muted); margin-top: 2px; }
+    .store-foot { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); display: flex; }
+    .map-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 10px 17px; border-radius: 9px; background: var(--brown); color: #fff; font-size: 13.5px; font-weight: 700; transition: background .18s; }
+
+    /* all 31 */
+    .all-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(32px, 5vw, 72px); align-items: start; }
+    .all-copy p { margin-top: 16px; color: var(--muted); font-size: 15.5px; line-height: 1.75; max-width: 46ch; }
+    .all-copy .note { margin-top: 18px; padding: 16px 18px; border-left: 2px solid var(--caramel); background: var(--paper); color: var(--ink); font-size: 14px; line-height: 1.65; max-width: 46ch; border-radius: 0 10px 10px 0; }
+    .all-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .regions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .region { background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 18px 18px 20px; }
+    .region-nm { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 14px; font-weight: 700; }
+    .region-nm i { font-style: normal; font-weight: 500; color: var(--muted); font-size: 12.5px; }
+    .region-nm b { font-size: 30px; font-weight: 820; letter-spacing: -.03em; line-height: 1; }
+    .bar { height: 4px; margin-top: 14px; background: var(--soft); border-radius: 99px; overflow: hidden; }
+    .bar i { display: block; height: 100%; background: var(--caramel); border-radius: 99px; }
+
+    /* tips */
+    .tips-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--line); }
+    .tip { padding: 24px 28px 4px 0; border-right: 1px solid var(--line); }
+    .tip:last-child { border-right: 0; padding-right: 0; }
+    .tip + .tip { padding-left: 28px; }
+    .tip small { font-size: 12px; font-weight: 800; letter-spacing: .14em; color: var(--caramel); }
+    .tip h3 { margin-top: 10px; font-size: 20px; font-weight: 760; letter-spacing: -.025em; }
+    .tip p { margin-top: 8px; font-size: 14.5px; color: var(--muted); line-height: 1.7; max-width: 34ch; }
+
+    /* footer */
+    .foot { background: var(--deep); color: #D9CCC0; padding: 56px 0 30px; }
+    .foot-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 32px; }
+    .foot-brand { color: #fff; font-size: 20px; font-weight: 850; letter-spacing: .1em; }
+    .foot h3 { margin-bottom: 12px; font-size: 12px; font-weight: 800; letter-spacing: .14em; color: #fff; text-transform: uppercase; }
+    .foot p, .foot li { font-size: 13.5px; line-height: 1.9; }
+    .foot .tag { max-width: 38ch; margin-top: 10px; color: #BFB0A3; }
+    .foot-bottom { margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.12); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; font-size: 12px; color: #A7978A; }
+
+    @media (max-width: 980px) {
+      .main-nav { display: none; }
+      .hero-grid, .korean-grid, .all-grid { grid-template-columns: 1fr; }
+      .hero-art { max-width: 560px; }
+      .korean-photo { max-width: 560px; order: -1; }
+      .metric-grid { grid-template-columns: 1fr 1fr; }
+      .metric-grid > div { padding: 20px 18px 20px 20px; }
+      .metric-grid > div:nth-child(odd) { border-left: 0; padding-left: 0; }
+      .metric-grid > div:nth-child(n+3) { border-top: 1px solid rgba(255,255,255,.14); }
+      .section-head { flex-direction: column; align-items: flex-start; gap: 14px; }
+      .tips-grid { grid-template-columns: 1fr; }
+      .tip, .tip + .tip { padding: 20px 0; border-right: 0; border-bottom: 1px solid var(--line); }
+      .tip:last-child { border-bottom: 0; }
+      .tip p { max-width: none; }
+    }
+    @media (max-width: 720px) {
+      .store-grid { grid-template-columns: 1fr; gap: 20px; }
+      .regions { grid-template-columns: 1fr 1fr; }
+      .foot-grid { grid-template-columns: 1fr; gap: 26px; }
+      .wordmark small { display: none; }
+      .hero-art figcaption { font-size: 9.5px; }
+    }
+    @media (max-width: 420px) {
+      .store-body { padding: 20px 18px 22px; }
+      .facts { gap: 10px 14px; }
+      .head-inner { gap: 12px; }
+      .lang-btn { padding-inline: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap head-inner">
+      <a class="brand" href="#top" aria-label="GOODBBANG guide home">
+        <img src="https://goodbread.ai.kr/assets/img/goodbbang-logo.png" width="40" height="40" alt="">
+        <span class="wordmark"><strong>GOODBBANG</strong><small>굿빵 · JEONBUK MASTER BAKERIES</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Page sections">
+        <a href="#korean-bread">Korean-style bread</a>
+        <a href="#bakeries">8 bakeries</a>
+        <a href="#all-bakeries">All 31</a>
+        <a href="#tips">Good to know</a>
+      </nav>
+      <div class="head-actions">
+        <a class="lang-btn" href="https://goodbread.ai.kr/" target="_blank" rel="noopener noreferrer">한국어 사이트 <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Jeonbuk, South Korea · Visitor guide</p>
+          <h1 id="hero-title"><span>Master bakeries</span><span>you can <span class="thin">walk into.</span></span></h1>
+          <p class="lead">31 master and certified bakeries across six cities in Jeonbuk. Here are eight to walk into in Jeonju and Gunsan — what to try, when they are open, and how to get there.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#bakeries">See the 8 bakeries</a>
+            <a class="btn btn-secondary" href="#korean-bread">What Korean bakery is like</a>
+          </div>
+          <p class="hero-notes"><span>No booking needed — walk in</span><span>Bread-out time listed per shop</span><span>Jeonju 6 · Gunsan 2</span></p>
+        </div>
+        <figure class="hero-art">
+          <div class="ha-grid">
+            <img class="ha-main" src="https://goodbread.ai.kr/assets/img/bakeries/tiffany.jpg" width="675" height="1200" alt="The glass storefront of Tipani Bakery Cafe in Jeonju">
+            <img src="https://goodbread.ai.kr/assets/img/rolling/myeongjindang.webp" width="800" height="600" alt="Shine Muscat grape fresh cream cake from Myeongjindang Bakery">
+            <img src="https://goodbread.ai.kr/assets/img/rolling/hongyun.webp" width="800" height="600" alt="Peach fresh cream cake from Hongyun Bakery in Gunsan">
+          </div>
+          <figcaption><span>GOODBBANG SELECTION</span><span>JEONJU · GUNSAN</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="metrics" aria-label="Goodbbang at a glance">
+      <dl class="wrap metric-grid">
+        <div><dt>31</dt><dd>bakeries across Jeonbuk, recorded in person</dd></div>
+        <div><dt>6 cities</dt><dd>Jeonju, Gunsan, Iksan, Jeongeup, Gimje, Wanju</dd></div>
+        <div><dt>30+ years</dt><dd>master-baker career behind these shops</dd></div>
+        <div><dt>Walk-in</dt><dd>tray and tongs, no reservation needed</dd></div>
+      </dl>
+    </section>
+
+    <section class="section" id="korean-bread" aria-labelledby="korean-title">
+      <div class="wrap korean-grid">
+        <div class="korean-copy">
+          <p class="eyebrow">Korean-style artisan bread</p>
+          <h2 id="korean-title">Not the crusty table bread of Europe.</h2>
+          <p class="korean-lead">In Korea, bread is <em>soft, tender</em> and a little sweet — made to eat by the slice, as a snack or a gift, not to tear at dinner.</p>
+          <p class="korean-p">Korean bakers have their own idea of what bread should be: a light, yielding crumb, fresh cream and fruit piled high on cakes, and a sweet-and-savory balance that runs through the whole shop. In Jeonbuk, master bakers work with local barley and rice, fresh cream and heritage starters — in bakeries they have run for decades.</p>
+          <div class="pillars">
+            <div class="pillar"><small>01</small><div><h3>Soft &amp; tender</h3><p>Light crumb, fresh cream, seasonal fruit on top.</p></div></div>
+            <div class="pillar"><small>02</small><div><h3>Sweet &amp; savory</h3><p>The balance that sets Korean bakery apart.</p></div></div>
+            <div class="pillar"><small>03</small><div><h3>Local Jeonbuk</h3><p>Barley, rice, fresh cream and heritage starters.</p></div></div>
+          </div>
+        </div>
+        <figure class="korean-photo">
+          <img src="https://goodbread.ai.kr/assets/img/cake-hero-02.jpg" width="1000" height="1000" loading="lazy" alt="A Korean fresh cream cake covered with whole mandarin segments and whipped cream">
+          <figcaption><span>Fresh cream cake, the Korean bakery classic</span><span>KOREA / 01</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section surface ruled" id="bakeries" aria-labelledby="bakeries-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Walk-in selection</p>
+            <h2 id="bakeries-title">8 bakeries to walk into</h2>
+          </div>
+          <p>Six in Jeonju and two in Gunsan. Credentials, signature items, hours and bread-out times are from Goodbbang’s own shop records.</p>
+        </div>
+
+        <div class="filters" role="group" aria-label="Filter by city">
+          <button type="button" class="chip is-active" data-filter="all" aria-pressed="true">All <b>8</b></button>
+          <button type="button" class="chip" data-filter="Jeonju" aria-pressed="false">Jeonju <b>6</b></button>
+          <button type="button" class="chip" data-filter="Gunsan" aria-pressed="false">Gunsan <b>2</b></button>
+        </div>
+        <p class="filter-status" id="filter-status" role="status" aria-live="polite">Showing all 8 bakeries.</p>
+
+        <div class="store-grid" id="store-grid">
+        <article class="store" data-region="Jeonju">
+          <figure class="store-photo">
+            <img src="https://goodbread.ai.kr/assets/img/rolling/myeongjindang.webp" width="800" height="600" loading="lazy" alt="A fresh cream cake covered in green Shine Muscat grapes and blueberries, made by Myeongjindang Bakery">
+            <span class="store-no">01</span>
+            <span class="store-tag">JEONJU</span>
+          </figure>
+          <div class="store-body">
+            <div class="store-title">
+              <h3>Myeongjindang Bakery</h3>
+              <p class="ko-name">전주 명진당 베이커리</p>
+            </div>
+            <p class="creds">Master Baker, Confectionery &amp; Baking · Jeonnam Master · European World Master Confectioner · 35 years</p>
+            <p class="award">2023 Korea International Culinary Contest — Presidential Award · Gold medals, MCC World Contest (Greece) &amp; Türkiye World Culinary Contest · Jeonbuk Governor’s Citation</p>
+            <div class="try">
+              <small>WHAT TO TRY</small>
+              <p>Fresh cream cake piled with Shine Muscat grapes and peaches</p>
+              <span class="ko">샤인머스캣과 복숭아를 듬뿍 올린 생크림 케이크</span>
+            </div>
+            <dl class="facts">
+              <div><dt>Hours</dt><dd>08:00 – 22:00</dd></div>
+              <div><dt>Closed</dt><dd>Mondays</dd></div>
+              <div><dt>Bread out</dt><dd>08:00</dd></div>
+              <div><dt>Parking</dt><dd>Behind the building</dd></div>
+            </dl>
+            <p class="addr"><small>Address</small><span>137 Pyeonghwa-ro, Wansan-gu, Jeonju</span><b>전북특별자치도 완산구 평화로 137</b></p>
+            <div class="store-foot">
+              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%EC%A0%84%EC%A3%BC%20%EB%AA%85%EC%A7%84%EB%8B%B9%20%EB%B2%A0%EC%9D%B4%EC%BB%A4%EB%A6%AC%20%EC%A0%84%EB%B6%81%ED%8A%B9%EB%B3%84%EC%9E%90%EC%B9%98%EB%8F%84%20%EC%99%84%EC%82%B0%EA%B5%AC%20%ED%8F%89%ED%99%94%EB%A1%9C%20137" target="_blank" rel="noopener noreferrer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>Open in Google Maps</a>
+            </div>
+          </div>
+        </article>
+        <article class="store" data-region="Jeonju">
+          <figure class="store-photo">
+            <img src="https://goodbread.ai.kr/assets/img/rolling/tiffany.webp" width="800" height="600" loading="lazy" alt="Three Tipani Bakery Cafe siru cakes layered with cream, peach and yellow fruit">
+            <span class="store-no">02</span>
+            <span class="store-tag">JEONJU</span>
+          </figure>
+          <div class="store-body">
+            <div class="store-title">
+              <h3>Tipani Bakery Cafe</h3>
+              <p class="ko-name">전주 티파니 베이커리</p>
+            </div>
+            <p class="creds">Certified Master, Confectionery &amp; Baking · 30 years</p>
+            <p class="award">Ministerial awards — Ministry of Gender Equality and Family, Ministry of Agriculture, Food and Rural Affairs, Ministry of Oceans and Fisheries · Grand Prize, Korea Food Trend Fair</p>
+            <div class="try">
+              <small>WHAT TO TRY</small>
+              <p>Siru cake heaped with peaches and figs</p>
+              <span class="ko">복숭아와 무화과를 가득 올린 시루 케이크</span>
+            </div>
+            <dl class="facts">
+              <div><dt>Hours</dt><dd>10:00 – 21:00</dd></div>
+              <div><dt>Closed</dt><dd>Sundays</dd></div>
+              <div><dt>Bread out</dt><dd>11:00</dd></div>
+              <div><dt>Parking</dt><dd>In front of the shop</dd></div>
+            </dl>
+            <p class="addr"><small>Address</small><span>24 Taejin-ro, Wansan-gu, Jeonju</span><b>전북특별자치도 완산구 태진로 24</b></p>
+            <div class="store-foot">
+              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%EC%A0%84%EC%A3%BC%20%ED%8B%B0%ED%8C%8C%EB%8B%88%20%EB%B2%A0%EC%9D%B4%EC%BB%A4%EB%A6%AC%20%EC%A0%84%EB%B6%81%ED%8A%B9%EB%B3%84%EC%9E%90%EC%B9%98%EB%8F%84%20%EC%99%84%EC%82%B0%EA%B5%AC%20%ED%83%9C%EC%A7%84%EB%A1%9C%2024" target="_blank" rel="noopener noreferrer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>Open in Google Maps</a>
+            </div>
+          </div>
+        </article>
+        <article class="store" data-region="Jeonju">
+          <figure class="store-photo">
+            <img src="https://goodbread.ai.kr/assets/img/rolling/itsbread.webp" width="800" height="600" loading="lazy" alt="A blueberry cream cake made by It’s Bread, topped with blueberries, cream and mint">
+            <span class="store-no">03</span>
+            <span class="store-tag">JEONJU</span>
+          </figure>
+          <div class="store-body">
+            <div class="store-title">
+              <h3>It’s Bread</h3>
+              <p class="ko-name">잇츠브레드</p>
+            </div>
+            <p class="creds">Master Baker, Confectionery &amp; Baking · Jeonbuk Master · 39 years</p>
+            <p class="award">2019 President’s Commendation, Korea Confectionery Association</p>
+            <div class="try">
+              <small>WHAT TO TRY</small>
+              <p>Blueberry, mango and strawberry fresh cream cakes, plus lacto-fermented bread</p>
+              <span class="ko">블루베리·망고·딸기 생크림 케이크와 유산균 발효빵</span>
+            </div>
+            <dl class="facts">
+              <div><dt>Hours</dt><dd>09:00 – 21:00</dd></div>
+              <div><dt>Closed</dt><dd>Mondays</dd></div>
+              <div><dt>Bread out</dt><dd>08:00</dd></div>
+              <div><dt>Parking</dt><dd>Not available</dd></div>
+            </dl>
+            <p class="addr"><small>Address</small><span>693 Girin-daero, Jeonju</span><b>전북특별자치도 전주시 기린대로 693</b></p>
+            <div class="store-foot">
+              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%EC%9E%87%EC%B8%A0%EB%B8%8C%EB%A0%88%EB%93%9C%20%EC%A0%84%EB%B6%81%ED%8A%B9%EB%B3%84%EC%9E%90%EC%B9%98%EB%8F%84%20%EC%A0%84%EC%A3%BC%EC%8B%9C%20%EA%B8%B0%EB%A6%B0%EB%8C%80%EB%A1%9C%20693" target="_blank" rel="noopener noreferrer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>Open in Google Maps</a>
+            </div>
+          </div>
+        </article>
+        <article class="store" data-region="Jeonju">
+          <figure class="store-photo">
+            <img src="https://goodbread.ai.kr/assets/img/rolling/jungwoohyun.webp" width="800" height="600" loading="lazy" alt="Walnut pastries (hodu-gwaja) arranged on paper, some cut open to show the dark filling">
+            <span class="store-no">04</span>
+            <span class="store-tag">JEONJU</span>
+          </figure>
+          <div class="store-body">
+            <div class="store-title">
+              <h3>Lee Jung-hyun Bakery</h3>
+              <p class="ko-name">전주 이중현 제빵소</p>
+            </div>
+            <p class="creds">Master Baker, Confectionery &amp; Baking · Jeonbuk Master · Certified Master, Korea Confectionery Association · 40 years</p>
+            
+            <div class="try">
+              <small>WHAT TO TRY</small>
+              <p>Jeonju-style walnut pastries (hodu-gwaja), boxed for gifts</p>
+              <span class="ko">전주식 선물용 호두과자</span>
+            </div>
+            <dl class="facts">
+              <div><dt>Hours</dt><dd>08:00 – 20:00</dd></div>
+              <div><dt>Closed</dt><dd>Sundays</dd></div>
+              <div><dt>Bread out</dt><dd>08:00</dd></div>
+              <div><dt>Parking</dt><dd>In front of the shop</dd></div>
+            </dl>
+            <p class="addr"><small>Address</small><span>35 Ujeon 2-gil, Wansan-gu, Jeonju</span><b>전북특별자치도 전주시 완산구 우전2길 35</b></p>
+            <div class="store-foot">
+              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%EC%A0%84%EC%A3%BC%20%EC%9D%B4%EC%A4%91%ED%98%84%20%EC%A0%9C%EB%B9%B5%EC%86%8C%20%EC%A0%84%EB%B6%81%ED%8A%B9%EB%B3%84%EC%9E%90%EC%B9%98%EB%8F%84%20%EC%A0%84%EC%A3%BC%EC%8B%9C%20%EC%99%84%EC%82%B0%EA%B5%AC%20%EC%9A%B0%EC%A0%842%EA%B8%B8%2035" target="_blank" rel="noopener noreferrer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>Open in Google Maps</a>
+            </div>
+          </div>
+        </article>
+        <article class="store" data-region="Jeonju">
+          <figure class="store-photo">
+            <img src="https://goodbread.ai.kr/assets/img/rolling/hanibi.webp" width="800" height="600" loading="lazy" alt="A Honeybee Bakery fresh cream cake covered with kiwi, mango, orange, grapes and cherries">
+            <span class="store-no">05</span>
+            <span class="store-tag">JEONJU</span>
+          </figure>
+          <div class="store-body">
+            <div class="store-title">
+              <h3>Honeybee Bakery</h3>
+              <p class="ko-name">하니비 베이커리</p>
+            </div>
+            <p class="creds">Master Baker, Confectionery &amp; Baking · Jeonbuk Master · Certified Master, Korea Confectionery Association · 41 years</p>
+            <p class="award">World Food Awards — Grand Prize, Master Confectioner</p>
+            <div class="try">
+              <small>WHAT TO TRY</small>
+              <p>Fresh cream mixed-fruit cake, tiramisu and Kiri cream cheese cake</p>
+              <span class="ko">생크림 모듬과 티라미수, 키리쉬 케이크</span>
+            </div>
+            <dl class="facts">
+              <div><dt>Hours</dt><dd>07:00 – 22:30</dd></div>
+              <div><dt>Closed</dt><dd>Open daily</dd></div>
+              <div><dt>Bread out</dt><dd>08:00</dd></div>
+              <div><dt>Parking</dt><dd>In front of the shop</dd></div>
+            </dl>
+            <p class="addr"><small>Address</small><span>94 Jeong-eonsin-ro, Deokjin-gu, Jeonju</span><b>전북특별자치도 전주시 덕진구 정언신로 94</b></p>
+            <div class="store-foot">
+              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%ED%95%98%EB%8B%88%EB%B9%84%20%EB%B2%A0%EC%9D%B4%EC%BB%A4%EB%A6%AC%20%EC%A0%84%EB%B6%81%ED%8A%B9%EB%B3%84%EC%9E%90%EC%B9%98%EB%8F%84%20%EC%A0%84%EC%A3%BC%EC%8B%9C%20%EB%8D%95%EC%A7%84%EA%B5%AC%20%EC%A0%95%EC%96%B8%EC%8B%A0%EB%A1%9C%2094" target="_blank" rel="noopener noreferrer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>Open in Google Maps</a>
+            </div>
+          </div>
+        </article>
+        <article class="store" data-region="Jeonju">
+          <figure class="store-photo">
+            <img src="https://goodbread.ai.kr/assets/img/rolling/mozart.webp" width="800" height="600" loading="lazy" alt="A Mozart Bakery dacquoise cream cake topped with strawberries, grapes, mango and chocolate">
+            <span class="store-no">06</span>
+            <span class="store-tag">JEONJU</span>
+          </figure>
+          <div class="store-body">
+            <div class="store-title">
+              <h3>Mozart Bakery</h3>
+              <p class="ko-name">전주 모짜르트 제과점</p>
+            </div>
+            <p class="creds">Master Baker, Confectionery &amp; Baking · Jeonbuk Master · Certified Master, Korea Confectionery Association · 40 years</p>
+            <p class="award">Presidential Award</p>
+            <div class="try">
+              <small>WHAT TO TRY</small>
+              <p>Fresh cream cake and cream-filled dacquoise</p>
+              <span class="ko">생크림 케이크와 다쿠아즈 생크림</span>
+            </div>
+            <dl class="facts">
+              <div><dt>Hours</dt><dd>07:30 – 22:00</dd></div>
+              <div><dt>Closed</dt><dd>Open daily</dd></div>
+              <div><dt>Bread out</dt><dd>08:00</dd></div>
+              <div><dt>Parking</dt><dd>In front of the shop</dd></div>
+            </dl>
+            <p class="addr"><small>Address</small><span>636-1 Hyoja-dong, Wansan-gu, Jeonju</span><b>전북특별자치도 전주시 완산구 효자동 636-1</b></p>
+            <div class="store-foot">
+              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%EC%A0%84%EC%A3%BC%20%EB%AA%A8%EC%A7%9C%EB%A5%B4%ED%8A%B8%20%EC%A0%9C%EA%B3%BC%EC%A0%90%20%EC%A0%84%EB%B6%81%ED%8A%B9%EB%B3%84%EC%9E%90%EC%B9%98%EB%8F%84%20%EC%A0%84%EC%A3%BC%EC%8B%9C%20%EC%99%84%EC%82%B0%EA%B5%AC%20%ED%9A%A8%EC%9E%90%EB%8F%99%20636-1" target="_blank" rel="noopener noreferrer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>Open in Google Maps</a>
+            </div>
+          </div>
+        </article>
+        <article class="store" data-region="Gunsan">
+          <figure class="store-photo">
+            <img src="https://goodbread.ai.kr/assets/img/rolling/baguette.webp" width="800" height="600" loading="lazy" alt="A white fresh cream cake in a baguette bakery display case">
+            <span class="store-no">07</span>
+            <span class="store-tag">GUNSAN</span>
+          </figure>
+          <div class="store-body">
+            <div class="store-title">
+              <h3>Baguette Bakery</h3>
+              <p class="ko-name">군산 바게트 과자점</p>
+            </div>
+            <p class="creds">Master · Certified Master · Gunsan City Master · 47 years</p>
+            <p class="award">Presidential Award, Korea International Culinary Contest · Gold Medal, Jeonbuk Skills Competition</p>
+            <div class="try">
+              <small>WHAT TO TRY</small>
+              <p>Pure-milk fresh cream cake and pistachio baguette</p>
+              <span class="ko">순우유 생크림 케이크와 피스타치오 바게트</span>
+            </div>
+            <dl class="facts">
+              <div><dt>Hours</dt><dd>08:00 – 22:00</dd></div>
+              <div><dt>Closed</dt><dd>Tuesdays</dd></div>
+              <div><dt>Bread out</dt><dd>09:00</dd></div>
+              <div><dt>Parking</dt><dd>Own lot behind the building</dd></div>
+            </dl>
+            <p class="addr"><small>Address</small><span>46 Baengneung-ro, Gunsan</span><b>전북특별자치도 군산시 백릉로 46</b></p>
+            <div class="store-foot">
+              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%EA%B5%B0%EC%82%B0%20%EB%B0%94%EA%B2%8C%ED%8A%B8%20%EA%B3%BC%EC%9E%90%EC%A0%90%20%EC%A0%84%EB%B6%81%ED%8A%B9%EB%B3%84%EC%9E%90%EC%B9%98%EB%8F%84%20%EA%B5%B0%EC%82%B0%EC%8B%9C%20%EB%B0%B1%EB%A6%89%EB%A1%9C%2046" target="_blank" rel="noopener noreferrer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>Open in Google Maps</a>
+            </div>
+          </div>
+        </article>
+        <article class="store" data-region="Gunsan">
+          <figure class="store-photo">
+            <img src="https://goodbread.ai.kr/assets/img/rolling/hongyun.webp" width="800" height="600" loading="lazy" alt="A Hongyun Bakery fresh cream cake topped with pink peach slices and a chocolate ‘I Love You’ tag">
+            <span class="store-no">08</span>
+            <span class="store-tag">GUNSAN</span>
+          </figure>
+          <div class="store-body">
+            <div class="store-title">
+              <h3>Hongyun Bakery</h3>
+              <p class="ko-name">군산 홍윤 베이커리</p>
+            </div>
+            <p class="creds">Master · Certified Master · Gunsan City Master · 42 years</p>
+            <p class="award">Prime Minister’s Award — Gold Medal, Certified Confectionery Master Craftsman Contest</p>
+            <div class="try">
+              <small>WHAT TO TRY</small>
+              <p>Two fresh cream cakes: peach and Kiri cream cheese</p>
+              <span class="ko">복숭아와 키리쉬, 두 가지 생크림 케이크</span>
+            </div>
+            <dl class="facts">
+              <div><dt>Hours</dt><dd>09:00 – 22:00</dd></div>
+              <div><dt>Closed</dt><dd>2nd &amp; 4th Sundays</dd></div>
+              <div><dt>Bread out</dt><dd>09:00</dd></div>
+              <div><dt>Parking</dt><dd>Alley behind the building</dd></div>
+            </dl>
+            <p class="addr"><small>Address</small><span>40 Chukdong-an-gil, Gunsan</span><b>전북특별자치도 군산시 축동안길 40</b></p>
+            <div class="store-foot">
+              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%EA%B5%B0%EC%82%B0%20%ED%99%8D%EC%9C%A4%20%EB%B2%A0%EC%9D%B4%EC%BB%A4%EB%A6%AC%20%EC%A0%84%EB%B6%81%ED%8A%B9%EB%B3%84%EC%9E%90%EC%B9%98%EB%8F%84%20%EA%B5%B0%EC%82%B0%EC%8B%9C%20%EC%B6%95%EB%8F%99%EC%95%88%EA%B8%B8%2040" target="_blank" rel="noopener noreferrer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>Open in Google Maps</a>
+            </div>
+          </div>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="all-bakeries" aria-labelledby="all-title">
+      <div class="wrap all-grid">
+        <div class="all-copy">
+          <p class="eyebrow">The full directory</p>
+          <h2 id="all-title">31 bakeries across Jeonbuk</h2>
+          <p>Goodbbang has visited and recorded every one of these independent bakeries in person, across six cities of Jeonbuk (Jeollabuk-do).</p>
+          <p class="note">11 of the 31 also take whole-cake pickup reservations through the Goodbbang app — in Korean, booked at least two days ahead and paid at the shop. For a walk-in visit, you do not need it.</p>
+          <div class="all-links">
+            <a class="btn btn-primary" href="https://goodbread.ai.kr/" target="_blank" rel="noopener noreferrer">Goodbbang Korean site <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+            <a class="btn btn-secondary" href="https://goodbbang.glide.page/dl/97848f" target="_blank" rel="noopener noreferrer">Goodbbang app <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          </div>
+        </div>
+        <div>
+          <div class="regions">
+          <div class="region">
+            <p class="region-nm"><span>Jeonju <i>전주</i></span><b>20</b></p>
+            <div class="bar" aria-hidden="true"><i style="width:100%"></i></div>
+          </div>
+          <div class="region">
+            <p class="region-nm"><span>Gunsan <i>군산</i></span><b>5</b></p>
+            <div class="bar" aria-hidden="true"><i style="width:25%"></i></div>
+          </div>
+          <div class="region">
+            <p class="region-nm"><span>Iksan <i>익산</i></span><b>2</b></p>
+            <div class="bar" aria-hidden="true"><i style="width:10%"></i></div>
+          </div>
+          <div class="region">
+            <p class="region-nm"><span>Jeongeup <i>정읍</i></span><b>2</b></p>
+            <div class="bar" aria-hidden="true"><i style="width:10%"></i></div>
+          </div>
+          <div class="region">
+            <p class="region-nm"><span>Gimje <i>김제</i></span><b>1</b></p>
+            <div class="bar" aria-hidden="true"><i style="width:5%"></i></div>
+          </div>
+          <div class="region">
+            <p class="region-nm"><span>Wanju <i>완주</i></span><b>1</b></p>
+            <div class="bar" aria-hidden="true"><i style="width:5%"></i></div>
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section surface ruled" id="tips" aria-labelledby="tips-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Good to know</p>
+            <h2 id="tips-title">Three things before you go</h2>
+          </div>
+          <p>Small, independent shops — a few local habits make a visit easy.</p>
+        </div>
+        <div class="tips-grid">
+          <div class="tip"><small>01</small><h3>Tray and tongs</h3><p>Take a tray and tongs at the door, pick out what you like, and bring the tray to the counter to pay.</p></div>
+          <div class="tip"><small>02</small><h3>Bring a card or cash</h3><p>These are small, independent neighbourhood bakeries. Bring a card or cash.</p></div>
+          <div class="tip"><small>03</small><h3>Popular loaves sell out early</h3><p>Breads and cakes can sell out. Each shop’s bread-out time is listed above — go near it for the freshest batch.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <p class="foot-brand">GOODBBANG</p>
+          <p class="tag">A visitor’s guide to the master bakeries of Jeonbuk, South Korea. Compiled from Goodbbang’s directory of 31 bakeries in six cities.</p>
+        </div>
+        <div>
+          <h3>On this page</h3>
+          <ul>
+            <li><a href="#korean-bread">Korean-style artisan bread</a></li>
+            <li><a href="#bakeries">8 bakeries to walk into</a></li>
+            <li><a href="#all-bakeries">All 31 bakeries</a></li>
+            <li><a href="#tips">Good to know</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Links</h3>
+          <ul>
+            <li><a href="https://goodbread.ai.kr/" target="_blank" rel="noopener noreferrer">goodbread.ai.kr (Korean) <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+            <li><a href="https://goodbbang.glide.page/dl/97848f" target="_blank" rel="noopener noreferrer">Goodbbang app <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+            <li><a href="mailto:kissthesky4103@gmail.com">kissthesky4103@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <p>© 2026 GOODBBANG · Jeonbuk, South Korea</p>
+        <p>Shop details from the Goodbbang directory. Hours can change — check before you travel.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var chips = document.querySelectorAll('.chip');
+      var cards = document.querySelectorAll('#store-grid .store');
+      var status = document.getElementById('filter-status');
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var f = chip.getAttribute('data-filter');
+          chips.forEach(function (c) {
+            var on = c === chip;
+            c.classList.toggle('is-active', on);
+            c.setAttribute('aria-pressed', on ? 'true' : 'false');
+          });
+          var shown = 0;
+          cards.forEach(function (card) {
+            var show = (f === 'all' || card.getAttribute('data-region') === f);
+            card.hidden = !show;
+            if (show) shown++;
+          });
+          status.textContent = f === 'all' ? 'Showing all 8 bakeries.' : 'Showing ' + shown + ' bakeries in ' + f + '.';
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
